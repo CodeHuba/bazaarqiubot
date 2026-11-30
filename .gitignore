@@ -24,6 +24,7 @@ plugins/bazaar_plugin/cache/
 # 数据库
 data/*.db
 data/*.db.bak*
+data/support_claims.sqlite3*
 
 # 备份文件
 *.bak
