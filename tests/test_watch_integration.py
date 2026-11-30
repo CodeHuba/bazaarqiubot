@@ -16,6 +16,10 @@ from test_bz_db_command import FakeEvent, load_plugin_module
 def setup_watch(monkeypatch, tmp_path):
     module = load_plugin_module(monkeypatch)
     service = importlib.import_module('plugins.bazaar_plugin.watch_service')
+    # The stored delivery keys in these October fixtures are for S19.
+    monkeypatch.setattr(service, 'CURRENT_SEASON_ID', 19)
+    monkeypatch.setattr(service, 'PLAYER_STAT_SEASON_ID', 20)
+    monkeypatch.setattr(service, 'goal_for_history', AsyncMock(return_value=None))
     monkeypatch.setattr(service.store, 'SUBS_FILE', tmp_path/'subscriptions.json')
     monkeypatch.setattr(service, 'OUTPUT', tmp_path/'images')
     plugin = module.BazaarPlugin()
@@ -131,14 +135,14 @@ def test_query_failure_does_not_prevent_other_players_rendering(setup_watch):
     assert len(paths) == 2
     assert 'Koucha_: 暂时无法更新' in text
     assert 'Hyx499: 967 分' in text
-    assert all(Image.open(path).size == (1080, 1305) for path in paths)
+    assert all(Image.open(path).width == 1080 and Image.open(path).height >= 1200 for path in paths)
 
 
 def test_detailed_report_paginates_three_players(setup_watch):
     _, service, plugin, _, _ = setup_watch
     paths, _ = asyncio.run(plugin._watch_service().report(['a', 'b', 'c'], datetime(2026, 10, 26, 10, 1, tzinfo=service.cards.CST)))
     assert len(paths) == 3
-    assert all(Image.open(path).size == (1080, 1305) for path in paths)
+    assert all(Image.open(path).width == 1080 and Image.open(path).height >= 1200 for path in paths)
 
 
 def test_sent_images_keep_identical_dimensions(setup_watch):
@@ -153,7 +157,7 @@ def test_sent_images_keep_identical_dimensions(setup_watch):
     assert plugin.api.post_group_msg.await_count == 2
     sizes = [Image.open(io.BytesIO(base64.b64decode(call.kwargs['image'][9:]))).size
              for call in plugin.api.post_group_msg.await_args_list]
-    assert sizes == [(1080, 1305), (1080, 1305)]
+    assert len(sizes) == 2 and len(set(sizes)) == 1 and sizes[0][0] == 1080
 
 
 def test_daily_missing_image_fallback_matches_each_player_page(setup_watch, monkeypatch, tmp_path):
@@ -303,3 +307,46 @@ def test_closed_loader_loop_is_reported_instead_of_silently_dropping_ticks(setup
     plugin._schedule_daily_watch()
     plugin._schedule_daily_watch()
     assert capsys.readouterr().out.count('尚未派发定时任务') == 1
+
+
+def test_report_passes_its_own_cutoff_and_goal_into_image(setup_watch, monkeypatch):
+    _, service, plugin, _, _ = setup_watch
+    goals = importlib.import_module('plugins.bazaar_plugin.player_goals')
+    end = datetime(2026,10,26,10,tzinfo=service.cards.CST)
+    rows = [dict(type=tier,rating=score,timestamp='2026-10-26 09:55:00') for tier,score in
+            [('top1000',964),('top100',1057),('top10',1088)]]
+    goal = goals.build_goal('Koucha_',967,19,rows,end,delta=29)
+    service.goal_for_history.return_value = goal
+    paths, text = asyncio.run(plugin._watch_service().report(['Koucha_'],end))
+    service.goal_for_history.assert_awaited_once_with('Koucha_',plugin.client.get_player_stat.return_value['ratingHistory'],19,end,29)
+    assert len(paths) == 1 and '下一目标 Top 100' in text
+    assert Image.open(paths[0]).height > 1400
+
+
+def test_thirteen_daily_games_stay_in_one_sent_image(setup_watch, monkeypatch):
+    import base64
+    import io
+    _, service, plugin, _, _ = setup_watch
+    raw = [dict(timestamp='2026-10-25 09:55:00', rating=900, position=1000)]
+    raw += [dict(timestamp=f'2026-10-25 {hour+10:02d}:15:00', rating=900+hour*5,
+                 position=1000-hour) for hour in range(1, 14)]
+    raw += [dict(timestamp='2026-10-26 10:00:00', rating=965, position=987)]
+    plugin.client.get_player_stat.return_value = {'ratingHistory': raw}
+    labels = []
+    original = service.cards.Canvas.text
+    def capture(self, x, y, value, *args, **kwargs):
+        labels.append(str(value))
+        return original(self, x, y, value, *args, **kwargs)
+    monkeypatch.setattr(service.cards.Canvas, 'text', capture)
+    async def run():
+        watch = plugin._watch_service()
+        paths, text = await watch.report(['Koucha_'], datetime(2026, 10, 26, 10, 1, tzinfo=service.cards.CST))
+        assert len(paths) == 1
+        assert '近24小时 13 局（估算）' in text
+        assert '23:15' in text
+        await watch.send(123, paths, text)
+    asyncio.run(run())
+    assert plugin.api.post_group_msg.await_count == 1
+    image = Image.open(io.BytesIO(base64.b64decode(plugin.api.post_group_msg.await_args.kwargs['image'][9:])))
+    assert image.width == 1080 and image.height > 1500
+    assert [label for label in labels if label.startswith('第 ') and label.endswith(' 局')] == [f'第 {i} 局' for i in range(1, 14)]
