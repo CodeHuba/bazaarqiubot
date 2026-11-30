@@ -149,7 +149,9 @@ def _bilingual_name(name_en: str) -> str:
 def format_help(*, is_admin=False) -> str:
     if is_admin:
         return (
-            "赞赏管理（仅机器人管理员）\n"
+            "管理员命令（仅机器人管理员）\n"
+            "#bz refresh          强制刷新百科缓存\n"
+            "#bz testpush         测试当前群玩家战报推送（仅群聊）\n"
             "#bz 支持 待核对 [编号]  私聊查看赞赏登记\n"
             "#bz 支持 确认 <编号>  核对微信后向登记群发送感谢海报\n"
             "#bz 支持 驳回 <编号>  驳回未核实登记\n"
@@ -173,7 +175,7 @@ def format_help(*, is_admin=False) -> str:
         "#bz unwatch <用户名> 取消订阅\n"
         "#bz watchlist        本群订阅名单图\n"
         "━━━━━━━━━━━━━━\n"
-        "示例: #bz watch qifeiovo    #bz db 万剑之王"
+        "示例: #bz db 船锚"
     )
 
 

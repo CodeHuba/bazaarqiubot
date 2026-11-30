@@ -203,13 +203,14 @@ class BazaarPlugin(NcatBotPlugin):
         body = CQ_ANY_RE.sub("", body).strip()
 
         if not body:
-            await event.reply(fmt.format_help())
-            return
+            body = "help"
 
         # 解析子命令
         parts = body.split(maxsplit=1)
         sub = parts[0].lower()
         arg = parts[1].strip() if len(parts) > 1 else ""
+        reply_options = ({"at": False} if sub in {"help", "帮助", "?"}
+                         and getattr(event, "message_type", None) == "group" else {})
 
         user_id = getattr(event, "user_id", 0)
 
@@ -224,7 +225,7 @@ class BazaarPlugin(NcatBotPlugin):
                 if fallback:
                     await event.reply(fallback)
                 return
-            await event.reply(f"指令冷却中，{remain}s 后再试")
+            await event.reply(f"指令冷却中，{remain}s 后再试", **reply_options)
             return
 
         try:
@@ -241,7 +242,7 @@ class BazaarPlugin(NcatBotPlugin):
                 reply = reply[:MAX_REPLY_LEN] + "\n...(已截断)"
             print(f"[{self.name}] bz {sub} reply({len(reply)}chars): {reply[:200]!r}")
             try:
-                await event.reply(reply)
+                await event.reply(reply, **reply_options)
             except Exception as reply_error:
                 import traceback as _tb2
                 print(f"[{self.name}] event.reply 失败: {reply_error}\n{_tb2.format_exc()}")
@@ -297,7 +298,8 @@ class BazaarPlugin(NcatBotPlugin):
             return await handle_thanks(self, arg, event)
 
         if sub in {"help", "帮助", "?"}:
-            return fmt.format_help(
+            return await self._cmd_help(
+                event,
                 is_admin=sub == "help" and arg == "-admin" and self._is_bot_admin(event)
             )
 
@@ -369,9 +371,42 @@ class BazaarPlugin(NcatBotPlugin):
                 return await self._watch_service().status(event, "无法测试推送", "只有管理员能触发测试推送")
             return await self._cmd_testpush(event)
 
-        return f"未知子命令: {sub}\n\n" + fmt.format_help()
+        return await self._cmd_help(event, prefix=f"未知子命令: {sub}")
 
     # ===== 各子命令 =====
+    async def _cmd_help(self, event, *, is_admin=False, prefix=""):
+        """Send a help card or return the authorized text for the caller to send."""
+        is_admin = bool(is_admin and self._is_bot_admin(event))
+        help_text = fmt.format_help(is_admin=is_admin)
+        fallback = (prefix + "\n\n" if prefix else "") + help_text
+        if getattr(self, '_help_image_busy', False):
+            return fallback
+
+        is_group = getattr(event, 'message_type', None) == 'group'
+        conversation = (f"group:{event.group_id}" if is_group
+                        else f"private:{getattr(event, 'user_id', 0)}")
+        reply_options = {"at": False} if is_group and not prefix else {}
+        self._help_image_busy = True
+        try:
+            from .help_image import render_help
+            from .qq_images import upload_value
+
+            def prepare():
+                return upload_value(render_help(help_text, conversation, is_admin=is_admin))
+
+            value = await asyncio.to_thread(prepare)
+            message = (prefix + "\n" if prefix else "") + f"[CQ:image,file={value}]"
+            response = await event.reply(message, **reply_options)
+            if isinstance(response, dict) and (response.get('status') in {'failed', 'error'}
+                                               or response.get('retcode', 0) != 0):
+                raise RuntimeError('help image delivery failed')
+            return None
+        except Exception as error:
+            print(f'[{self.name}] 帮助图片降级为文字: {type(error).__name__}', flush=True)
+            return fallback
+        finally:
+            self._help_image_busy = False
+
     async def _cmd_player(self, username: str) -> str:
         # 用户名安全：只允许常见字符 + 中文
         if len(username) > 30 or any(c in username for c in "<>\"'\\"):
