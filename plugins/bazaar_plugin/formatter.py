@@ -146,7 +146,17 @@ def _bilingual_name(name_en: str) -> str:
     return name_en
 
 
-def format_help() -> str:
+def format_help(*, is_admin=False) -> str:
+    if is_admin:
+        return (
+            "赞赏管理（仅机器人管理员）\n"
+            "#bz 支持 待核对 [编号]  私聊查看赞赏登记\n"
+            "#bz 支持 确认 <编号>  核对微信后向登记群发送感谢海报\n"
+            "#bz 支持 驳回 <编号>  驳回未核实登记\n"
+            "#bz 支持 结案 <编号>  确认群里已收到后标记送达\n"
+            "#bz thanks preview <赞赏人ID> [称呼]  在当前会话预览\n"
+            "#bz thanks <QQ群号> <赞赏人ID> [称呼]  向指定群发送感谢海报"
+        )
     return (
         "🛒 大巴扎 (The Bazaar) 指令\n"
         "━━━━━━━━━━━━━━\n"
@@ -157,6 +167,7 @@ def format_help() -> str:
         "#bz winrate <卡牌>   查卡牌/组合10胜率\n"
         "#bz 阵容 <物品名>    查核心组合及搭配（出场局数优先）\n"
         "#bz 副角色 [主角色] [胜率]  赛季末活动选取率/10胜率图片\n"
+        "#bz 支持            查看微信赞赏码和服务器续费倒计时\n"
         "─ 群订阅(仅群聊)\n"
         "#bz watch <用户名>   订阅每日北京时间 10:00 图片战报\n"
         "#bz unwatch <用户名> 取消订阅\n"

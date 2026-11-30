@@ -273,9 +273,33 @@ class BazaarPlugin(NcatBotPlugin):
             return parts[0].strip(), season + 1, None
         return username, None, None
 
-    async def _dispatch(self, sub: str, arg: str, event: BaseMessageEvent) -> str:
+    @staticmethod
+    def _is_bot_admin(event: BaseMessageEvent) -> bool:
+        return bool(ADMIN_QQ and str(getattr(event, "user_id", "")) == ADMIN_QQ)
+
+    def _image_api(self):
+        from .qq_images import ImageApi
+
+        cached = getattr(self, "_image_api_cache", None)
+        if cached is None or cached.api is not self.api:
+            cached = self._image_api_cache = ImageApi(self.api)
+        return cached
+
+    async def _dispatch(self, sub: str, arg: str, event: BaseMessageEvent) -> str | None:
+        if sub == "支持":
+            from .support_invite import handle_support
+
+            return await handle_support(self, arg, event)
+
+        if sub == "thanks":
+            from .support_thanks import handle_thanks
+
+            return await handle_thanks(self, arg, event)
+
         if sub in {"help", "帮助", "?"}:
-            return fmt.format_help()
+            return fmt.format_help(
+                is_admin=sub == "help" and arg == "-admin" and self._is_bot_admin(event)
+            )
 
         if sub == "refresh":
             user_id = getattr(event, "user_id", 0)
