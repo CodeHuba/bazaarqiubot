@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh the BazaarQiuBot composition board every 15 minutes
+
+[Timer]
+OnCalendar=*-*-* *:05,20,35,50:00
+AccuracySec=10s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

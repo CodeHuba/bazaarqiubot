@@ -1,0 +1,31 @@
+[Unit]
+Description=Refresh the current BazaarQiuBot composition board
+StartLimitIntervalSec=10min
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/qiubot
+StateDirectory=qiubot-comp-board
+StateDirectoryMode=0750
+ExecStart=/usr/bin/flock --nonblock --conflict-exit-code 75 %S/qiubot-comp-board/refresh.lock /opt/qiubot/venv/bin/python -m tools.refresh_comp_board --output %S/qiubot-comp-board/boards.json --defer-while-unit qiubot-comp-family.service
+EnvironmentFile=-/opt/qiubot/.env
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+Restart=on-failure
+RestartSec=2min
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=75%
+MemoryHigh=600M
+MemoryMax=640M
+MemorySwapMax=0
+TimeoutStartSec=255
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+# Read-only SQLite connections can still need to create WAL coordination files.
+ReadWritePaths=/opt/qiubot/data
+ReadOnlyPaths=/opt/qiubot/data/bazaar_runs.db

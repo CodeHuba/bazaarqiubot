@@ -971,7 +971,7 @@ class RunsQuery:
              min_config_count: int = 5,
              all_phases: bool = False,
              rank_filter: str = "all",
-             required_card: str = None) -> dict:
+             required_card: str = None, *, use_cache: bool = True) -> dict:
         """四层嵌套阵容榜 L1(2张)→L2(3张)→L3(4张)→具体配置
         required_card: 若指定，只统计包含该 cardId 的 runs"""
         import json as _json
@@ -988,7 +988,7 @@ class RunsQuery:
 
         global _comp_cache, _comp_cache_ttl
         cache_key = (hero, 'v4-current-phase', CURRENT_PHASE, rank_filter, required_card)
-        cached_comp = _comp_cache.get(cache_key)
+        cached_comp = _comp_cache.get(cache_key) if use_cache else None
         if cached_comp is not None:
             cached, exp = cached_comp
             if time.time() < exp:
@@ -1376,7 +1376,8 @@ class RunsQuery:
             'phase': CURRENT_PHASE,
             'season': RUNS_SEASON_ID,
         }
-        _comp_cache[cache_key] = (result, time.time() + _comp_cache_ttl)
+        if use_cache:
+            _comp_cache[cache_key] = (result, time.time() + _comp_cache_ttl)
         return result
 
 

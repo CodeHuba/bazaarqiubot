@@ -16,12 +16,17 @@ def unavailable(reason):
     return response
 
 
-def install_resource_guard(app, admission=controller):
+def install_resource_guard(app, admission=controller, *, comp_board_snapshot=None):
+    if comp_board_snapshot is not None:
+        app.extensions['comp_board_snapshot'] = comp_board_snapshot
+
     @app.before_request
     def admit_query():
         # Flask executes GET handlers for HEAD too; protect both entry methods.
         if request.method not in ('GET', 'HEAD') or request.path not in HEAVY_PATHS:
             return None
+        if comp_board_snapshot is not None and request.path == '/api/comp':
+            return None  # The route reads a precomputed result after rate limiting.
         try:
             budget = admission.acquire(label=request.path)
         except BudgetExceeded as exc:
