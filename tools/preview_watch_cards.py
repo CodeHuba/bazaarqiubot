@@ -5,16 +5,20 @@ python tools/preview_watch_cards.py --username Koucha_ --username Hyx499 --refre
 from __future__ import annotations
 import argparse
 from datetime import datetime
-import importlib.util
+from importlib import import_module
 import json
 from pathlib import Path
+import sys
+from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/charts/watch-preview-koucha'
 # Load the shared renderer without importing the live QQ plugin runtime.
-_spec = importlib.util.spec_from_file_location('watch_preview_cards', ROOT/'plugins/bazaar_plugin/watch_cards.py')
-_cards = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_cards)
+_package = ModuleType('watch_preview_package')
+_package.__path__ = [str(ROOT/'plugins/bazaar_plugin')]
+sys.modules[_package.__name__] = _package
+_cards = import_module('.watch_cards', _package.__name__)
+_history = import_module('.history_chart', _package.__name__)
 CST = _cards.CST
 report_window = _cards.report_window
 summarize = _cards.summarize
@@ -57,7 +61,9 @@ def main():
             folder = args.output  # Read the original single-player preview cache.
         profile = json.loads((folder/'profile.json').read_text(encoding='utf-8'))['data']
         data = json.loads((folder/'stat.json').read_text(encoding='utf-8'))['data']
-        players.append(dict(username=username, current=profile['currentRating'], summary=summarize(data['ratingHistory'], start, end)))
+        points = data['ratingHistory']
+        players.append(dict(username=username, current=profile['currentRating'], summary=summarize(points, start, end),
+                            history=_cards.window_history(points, start, end, _history._infer_wins)))
     newest = players[-1]
     files = [
         subscription_card(newest['username'], newest['current'], now, args.output/'01-subscription.png', count=len(players)),

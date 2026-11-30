@@ -9,6 +9,8 @@ import httpx
 
 from . import subscriptions as store, watch_cards as cards
 from .data_client import CURRENT_SEASON_ID, PLAYER_STAT_SEASON_ID
+from .history_chart import _infer_wins
+from .player_goals import goal_for_history, goal_text
 
 OUTPUT = Path(__file__).resolve().parents[2]/'data/charts/watch'
 
@@ -172,6 +174,9 @@ class WatchService:
             if player.get('error'):
                 summary['state'] = 'query_failed'
             player['summary'] = summary
+            player['history'] = cards.window_history(player['data'].get('ratingHistory') or [], start, end, _infer_wins)
+            player['goal'] = await goal_for_history(name, player['data'].get('ratingHistory') or [],
+                                                  CURRENT_SEASON_ID, end, summary['rating_delta'] or 0)
             players.append(player)
         players.sort(key=lambda p: (p['summary']['rating_delta'] is None, -(p['summary']['rating_delta'] or 0)))
         text = [f'大巴扎近24小时战报 {start:%m/%d %H:%M} → {end:%m/%d %H:%M}（北京时间）']
@@ -184,6 +189,14 @@ class WatchService:
             else:
                 labels = {'query_failed': '暂时无法更新', 'no_records': '本赛季无记录', 'no_new_records': '窗口内无新增记录', 'baseline_missing': '起点数据不足'}
                 text.append(f"{player['username']}: {labels[result['state']]}")
+            history = player['history']
+            count = len(history['games'])
+            if count:
+                prefix = '' if history['covered'] else '至少 '
+                details = '；'.join(f"{g['timestamp']:%m/%d %H:%M} {g['wins']}胜 {g['delta']:+d}分" for g in history['games'])
+                text[-1] += f"。近24小时 {prefix}{count} 局（估算），{history['ten_wins']} 局10胜，净分 {history['total_delta']:+d}；胜场反推：{details}"
+            if player.get('goal'):
+                text[-1] += '。'+goal_text(player['goal'])
         fallback = '\n'.join(text)
         try:
             paths = await self.render(cards.render_pages, 'daily', players, now, OUTPUT,

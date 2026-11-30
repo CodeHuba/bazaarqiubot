@@ -10,11 +10,11 @@ from test_bz_db_command import FakeEvent, load_plugin_module
 @pytest.mark.parametrize(
     "command,argument,api_season",
     [
-        ("stat", "Koucha_", 20),
-        ("history", "Koucha_", 20),
-        ("hist", "Koucha_", 20),
-        ("历史", "Koucha_", 20),
-        ("history", "Koucha_ --cb", 20),
+        ("stat", "Koucha_", None),
+        ("history", "Koucha_", None),
+        ("hist", "Koucha_", None),
+        ("历史", "Koucha_", None),
+        ("history", "Koucha_ --cb", None),
         ("stat", "Koucha_ 19", 20),
         ("history", "Koucha_ 19", 20),
         ("hist", "Koucha_ 19", 20),
@@ -23,7 +23,7 @@ from test_bz_db_command import FakeEvent, load_plugin_module
         ("stat", "Koucha_ 18", 19),
         ("history", "Koucha_ 20 --cb", 21),
         ("stat", "Player Name 19", 20),
-        ("stat", "12345", 20),
+        ("stat", "12345", None),
     ],
 )
 def test_player_command_reaches_api(command, argument, api_season, monkeypatch):
@@ -47,7 +47,8 @@ def test_player_command_reaches_api(command, argument, api_season, monkeypatch):
     asyncio.run(plugin.handle(event))
 
     username = "Player Name" if argument.startswith("Player Name") else argument.split()[0]
-    assert requests == [{"username": username, "seasonId": str(api_season)}]
+    expected_season = module.CURRENT_SEASON_ID + 1 if api_season is None else api_season
+    assert requests == [{"username": username, "seasonId": str(expected_season)}]
     assert len(event.replies) == 1
     assert "本赛季无记录" in event.replies[0]
 

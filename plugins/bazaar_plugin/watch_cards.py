@@ -61,6 +61,58 @@ def summarize(history, start, end):
     )
 
 
+def yesterday_history(history, report_end, infer_wins):
+    """Calendar yesterday, separate from the report's rolling 10:00-to-10:00 window.
+
+    A change is a sampled rating transition, not proof of an individual match.
+    The source may miss zero-change matches or combine several matches in a sample.
+    """
+    end = report_end.astimezone(CST).replace(hour=0, minute=0, second=0, microsecond=0)
+    start = end-timedelta(days=1)
+    by_time = {}
+    for point in history:
+        try:
+            stamp = parse_time(point['timestamp'])
+            by_time[stamp] = dict(timestamp=stamp, rating=int(point['rating']))
+        except (KeyError, ValueError, TypeError):
+            continue
+    points = sorted(by_time.values(), key=lambda p: p['timestamp'])
+    games = []
+    for previous, current in zip(points, points[1:]):
+        delta = current['rating']-previous['rating']
+        if start <= current['timestamp'] < end and delta:
+            games.append(dict(timestamp=current['timestamp'], delta=delta,
+                              wins=infer_wins(previous['rating'], delta)))
+    covered = any(p['timestamp'] < start for p in points) and any(p['timestamp'] >= end for p in points)
+    return dict(start=start, end=end, games=games, covered=covered,
+                total_delta=sum(g['delta'] for g in games),
+                ten_wins=sum(g['wins'] >= 10 for g in games))
+
+
+def window_history(history, start, end, infer_wins):
+    """All observed score transitions in the same (start, end] daily window."""
+    by_time = {}
+    for row in history:
+        try:
+            stamp = parse_time(row['timestamp'])
+            by_time[stamp] = dict(timestamp=stamp, rating=int(row['rating']))
+        except (KeyError, ValueError, TypeError):
+            continue
+    points = sorted(by_time.values(), key=lambda row: row['timestamp'])
+    games = []
+    for previous, current in zip(points, points[1:]):
+        delta = current['rating']-previous['rating']
+        if start < current['timestamp'] <= end and delta:
+            games.append(dict(timestamp=current['timestamp'], delta=delta,
+                              prev_r=previous['rating'], cur_r=current['rating'],
+                              wins=infer_wins(previous['rating'], delta)))
+    covered = any(row['timestamp'] <= start for row in points) and any(row['timestamp'] >= end for row in points)
+    return dict(start=start, end=end, games=games, covered=covered,
+                total_delta=sum(game['delta'] for game in games),
+                ten_wins=sum(game['wins'] >= 10 for game in games))
+
+
+
 class Canvas:
     def __init__(self, height, preview=True):
         self.image = Image.new('RGB', (IMAGE_WIDTH, height), BG)
@@ -198,59 +250,86 @@ def trend(c, points, baseline, start, end, box):
     c.text(x+w, y+h+15, end.strftime('%m/%d %H:%M'), 20, MUTED, right=True)
 
 
-def daily_card(players, start, end, generated, path, preview=True, season=19, page=1, pages=1, totals=None, test=False):
-    players = sorted(players, key=lambda p: (p['summary']['rating_delta'] is None, -(p['summary']['rating_delta'] or 0)))
-    footer = 363+len(players)*764
-    c = Canvas(footer+178, preview)
-    c.header('每日战报' + (' · 测试预览' if test else ''), f"{start:%m月%d日 %H:%M} — {end:%m月%d日 %H:%M}  ·  北京时间")
-    c.panel(48, 225, 984, 108)
-    c.text(78, 244, '订阅玩家', 22, MUTED)
-    totals = totals or report_totals(players)
-    c.text(78, 278, f"{totals['count']} 位", 28, TEXT, True)
-    c.text(406, 244, '分数上涨', 22, MUTED)
-    rising = totals['rising']
-    c.text(406, 278, f'{rising} 位', 28, GREEN, True)
-    c.text(730, 244, '数据异常', 22, MUTED)
-    missing = totals['missing']
-    c.text(730, 278, f'{missing} 位', 28, TEXT, True)
-    for index, player in enumerate(players):
-        daily_player(c, player, start, end, 363+index*764, season)
-    c.text(50, footer+10, '分数持平也可能发生排名变化 · 排名以截止记录为准', 22, MUTED)
-    c.line(footer+57)
-    c.text(50, footer+78, '订阅管理  #bz watch <用户名>  /  #bz watchlist', 23)
-    c.text(50, footer+123, f"{'验收预览 · ' if preview else ''}数据 / mrmao · 生成于 {generated:%m/%d %H:%M}", 20, MUTED)
-    c.text(1030, footer+123, f'{page} / {pages}', 20, MUTED, right=True)
-    return c.save(path)
-
-
-def daily_player(c, player, start, end, top, season=19):
-    username, result = player['username'], player['summary']
-    gain = result['rating_delta']
-    c.panel(48, top, 984, 740)
-    c.avatar(78, top+32, username)
-    c.fit(174, top+32, username, 570, 42)
-    c.text(1002, top+50, f'S{season} · 近 24 小时', 22, MUTED, right=True)
-    c.text(80, top+144, '分数变化', 24, MUTED)
-    c.text(559, top+144, '排名变化', 24, MUTED)
-    base, latest = result['baseline'], result['latest']
-    if result['state'] == 'ok':
-        rank = result['rank_gain']
-        c.text(76, top+182, f'{gain:+d}' if gain else '持平', 78, GREEN if gain > 0 else RED if gain < 0 else GOLD, True)
-        c.text(555, top+188, ('↑ ' if rank > 0 else '↓ ' if rank < 0 else '→ ') + str(abs(rank)), 66, GREEN if rank > 0 else RED if rank < 0 else GOLD, True)
-        c.text(80, top+297, f"{base['rating']} → {latest['rating']} 分", 28)
-        c.text(560, top+297, f"#{base['position']} → #{latest['position']}", 28)
+def daily_card(players, start, end, generated, path, preview=True, season=19,
+               page=1, pages=1, totals=None, test=False):
+    """One player/window per image, retaining every available game."""
+    from .player_goals import draw_goal, cutoff_stamp
+    if len(players) != 1:
+        raise ValueError('Daily images contain exactly one player')
+    player = players[0]
+    username, summary = player['username'], player['summary']
+    history = player.get('history') or dict(start=start, end=end, games=[], covered=False, ten_wins=0, total_delta=0)
+    games = history['games']
+    columns = min(4, max(1, len(games)))
+    rows = max(1, (len(games)+columns-1)//columns)
+    c = Canvas(1700+rows*163, preview=preview)
+    c.header('每日战报 · 完整对局'+(' · 测试' if test else ''), f"{start:%m/%d %H:%M} — {end:%m/%d %H:%M}  ·  北京时间")
+    c.panel(48, 227, 984, 280)
+    c.avatar(78, 250, username)
+    c.fit(174, 254, username, 570, 42)
+    c.text(1002, 267, f'S{season} · 近 24 小时', 22, MUTED, right=True)
+    c.text(78, 343, '分数变化', 23, MUTED)
+    c.text(558, 343, '排名变化', 23, MUTED)
+    if summary['state'] == 'ok':
+        delta, gain = summary['rating_delta'], summary['rank_gain']
+        color = GREEN if delta > 0 else RED if delta < 0 else GOLD
+        rank_color = GREEN if gain > 0 else RED if gain < 0 else GOLD
+        c.text(75, 375, f'{delta:+d}' if delta else '持平', 65, color, True)
+        c.text(554, 379, ('↑ ' if gain > 0 else '↓ ' if gain < 0 else '→ ')+str(abs(gain)), 61, rank_color, True)
+        c.text(78, 464, f"{summary['baseline']['rating']} → {summary['latest']['rating']} 分", 25)
+        c.text(558, 464, f"#{summary['baseline']['position']} → #{summary['latest']['position']}", 25)
     else:
         message = {'no_new_records': '窗口内无新增记录', 'no_records': '本赛季暂无记录',
-                   'query_failed': '暂时无法更新，稍后再试'}.get(result['state'], '起点数据不足，暂不计算变化')
-        c.text(80, top+204, message, 34, GOLD, True)
-        if latest:
-            c.text(80, top+297, f"最近记录 {latest['rating']} 分 · #{latest['position']}", 28)
-    c.text(80, top+366, '窗口内分数走势', 23, MUTED)
-    trend(c, result['points'], base, start, end, (82, top+427, 916, 140))
-    if base:
-        c.text(80, top+635, f"起点记录 {base['timestamp']:%m/%d %H:%M:%S}", 22, MUTED)
-    if latest:
-        c.text(80, top+673, f"截止记录 {latest['timestamp']:%m/%d %H:%M:%S}", 22, MUTED)
+                   'query_failed': '暂时无法更新，稍后再试'}.get(summary['state'], '起点数据不足，暂不计算变化')
+        c.text(78, 396, message, 33, GOLD, True)
+        if summary['latest']:
+            latest = summary['latest']
+            c.text(78, 464, f"最近记录 {latest['rating']} 分 · #{latest['position']}", 25)
+    goal = player.get('goal')
+    records_top = 530+draw_goal(c, goal, 530, dark=True)
+    c.text(52, records_top+8, '近 24 小时对战战绩', 31, GOLD, True)
+    c.text(1028, records_top+15, '全部记录', 23, MUTED, right=True)
+    labels = ['对局（估算）', '10 胜（估算）', '窗口净分']
+    count = len(history['games'])
+    values = [f'{count} 局' if history['covered'] else f'至少 {count} 局',
+              f"{history['ten_wins']} 局", f"{history['total_delta']:+d} 分"]
+    colors = [TEXT, GOLD,
+              GREEN if history['total_delta'] > 0 else RED if history['total_delta'] < 0 else GOLD]
+    if not count:
+        values[0] = '查询失败' if summary['state'] == 'query_failed' else '未识别到' if history['covered'] else '记录不足'
+        values[1:] = ['—', '—']
+    for x, label, value, color in zip([78, 404, 730], labels, values, colors):
+        c.text(x, records_top+65, label, 22, MUTED)
+        c.fit(x, records_top+100, value, 270, 36, color)
+    if games:
+        c.text(52, records_top+161, '每局胜场（反推）', 23, MUTED)
+        c.text(1028, records_top+161, f'共 {count} 局 · 按时间排列', 22, MUTED, right=True)
+        gap, columns = 16, min(4, len(games))
+        width = (924-gap*(columns-1))/columns
+        for index, game in enumerate(games):
+            x, y = 78+(index%columns)*(width+gap), records_top+205+(index//columns)*163
+            color = GREEN if game['delta'] > 0 else RED
+            fill = '#17302e' if game['delta'] > 0 else '#35262d'
+            c.panel(x, y, width, 147, fill)
+            c.text(x+16, y+12, f'第 {index+1} 局', 21, MUTED)
+            c.text(x+width-16, y+40, f"{game['wins']} 胜", 37, color, True, right=True)
+            c.text(x+16, y+90, f"{game['delta']:+d} 分", 24, color)
+            c.text(x+width-16, y+118, f"{game['timestamp']:%m/%d %H:%M}", 20, MUTED, right=True)
+    else:
+        c.text(78, records_top+215, '窗口内未检测到变分记录' if history['covered'] else '历史记录不足，暂无法还原对局', 29, MUTED)
+    bottom = records_top+205+rows*163
+    c.text(52, bottom+8, '局数按变分记录估算；胜场由积分反推，时间为采样时间。', 21, MUTED)
+    c.text(52, bottom+65, '近 24 小时分数走势', 24, MUTED)
+    trend(c, summary['points'], summary['baseline'], start, end, (80, bottom+115, 920, 70))
+    c.line(bottom+245)
+    stamp = cutoff_stamp(goal) if goal else '数据来源 / mrmao'
+    c.text(52, bottom+270, stamp, 21, MUTED)
+    if summary['latest']:
+        c.text(52, bottom+307, f"截止记录 {summary['latest']['timestamp']:%m/%d %H:%M} · 生成于 {generated:%m/%d %H:%M}", 21, MUTED)
+    c.text(1028, bottom+307, f'{page} / {pages}', 21, MUTED, right=True)
+    c.image = c.image.crop((0, 0, IMAGE_WIDTH, bottom+355))
+    return c.save(path)
+
 
 
 def report_totals(players):
@@ -279,7 +358,7 @@ def status_card(title, message, path, preview=False):
 
 
 def render_pages(kind, players, generated, output, *, start=None, end=None, season=19, test=False, preview=False):
-    """One player per daily page; equal-size canvases avoid narrow long-image previews."""
+    """One player per daily image; fixed width and enough height for every daily game."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     per_page = REPORT_PLAYERS_PER_PAGE if kind == 'daily' else 6

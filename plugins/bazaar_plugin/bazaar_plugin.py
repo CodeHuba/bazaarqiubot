@@ -23,7 +23,7 @@ from dotenv import load_dotenv
 from ncatbot.plugin_system import NcatBotPlugin, on_message
 from ncatbot.core.event import BaseMessageEvent
 
-from .data_client import BazaarDataClient
+from .data_client import BazaarDataClient, CURRENT_SEASON_ID
 from . import formatter as fmt, tooltip_translations as tt_trans
 from . import chart as chart_mod
 from . import history_chart as hist_chart_mod
@@ -372,8 +372,12 @@ class BazaarPlugin(NcatBotPlugin):
 
         # 生成图表
         try:
+            from .player_goals import goal_for_history
+            actual_season = season_id-1 if season_id is not None else CURRENT_SEASON_ID
+            goal = await goal_for_history(username, rh, actual_season)
             img_path = await asyncio.get_event_loop().run_in_executor(
-                None, chart_mod.generate_stat_chart, username, rh
+                None, chart_mod.generate_stat_chart, username, rh,
+                actual_season, goal,
             )
         except Exception as e:
             print(f"[{self.name}] 图表生成失败，fallback 文字: {e}")
@@ -410,8 +414,12 @@ class BazaarPlugin(NcatBotPlugin):
             return f"📊 {username} · 本赛季无记录"
 
         try:
-            img_path = await asyncio.get_event_loop().run_in_executor(
-                None, hist_chart_mod.generate_history_chart, username, rh, colorblind
+            from .player_goals import goal_for_history
+            actual_season = season_id-1 if season_id is not None else CURRENT_SEASON_ID
+            goal = await goal_for_history(username, rh, actual_season)
+            img_paths = await asyncio.get_event_loop().run_in_executor(
+                None, hist_chart_mod.generate_history_charts, username, rh, colorblind,
+                actual_season, goal,
             )
         except Exception as e:
             print(f"[{self.name}] history图表生成失败: {e}")
@@ -419,15 +427,18 @@ class BazaarPlugin(NcatBotPlugin):
 
         is_private = getattr(event, "message_type", None) == "private"
         try:
-            image_value = _image_upload_value(img_path)
-            if image_value is None:
+            if not img_paths:
+                return f"📊 {username} · 暂无积分变化记录"
+            images = [_image_upload_value(path) for path in img_paths]
+            if any(image is None for image in images):
                 return "[巴扎] 图片文件生成失败"
-            if is_private:
-                user_id = getattr(event, "user_id", 0)
-                await self.api.post_private_msg(user_id=user_id, image=image_value)
-            else:
-                group_id = getattr(event, "group_id", 0)
-                await self.api.post_group_msg(group_id=group_id, image=image_value)
+            for image_value in images:
+                if is_private:
+                    user_id = getattr(event, "user_id", 0)
+                    await self.api.post_private_msg(user_id=user_id, image=image_value)
+                else:
+                    group_id = getattr(event, "group_id", 0)
+                    await self.api.post_group_msg(group_id=group_id, image=image_value)
         except Exception as e:
             print(f"[{self.name}] history图片发送失败: {e}")
             return f"[巴扎] 图片发送失败: {e}"
