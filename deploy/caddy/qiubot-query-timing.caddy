@@ -1,0 +1,9 @@
+# Import inside the production site's final reverse_proxy handle.
+# The existing access-log filter continues to remove parameters and headers.
+@qiubot_query_timing {
+	method GET
+	path /api/comp /api/comp/card /api/winrate
+}
+log_append @qiubot_query_timing query_server_timing {http.response.header.Server-Timing}
+log_append @qiubot_query_timing query_upstream_header_ms {rp.upstream.latency_ms}
+log_append @qiubot_query_timing query_encoding {http.response.header.Content-Encoding}

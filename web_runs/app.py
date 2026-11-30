@@ -53,7 +53,7 @@ from ocr_worker import start_worker, enqueue_run
 # 启动 OCR 后台线程
 # start_worker()  # 已改为凌晨批量处理
 
-from plugins.bazaar_plugin.runs_query import RunsQuery
+from plugins.bazaar_plugin.runs_query import HERO_EN_TO_ZH, RunsQuery
 from plugins.bazaar_plugin.run_card_filters import normalize_run_card_filters
 from plugins.bazaar_plugin.data_client import RUNS_SEASON_ID, CURRENT_PHASE
 from plugins.bazaar_plugin.query_budget import checkpoint
@@ -63,6 +63,7 @@ from day_stats_builder import (
     _build_daily_route_direction_details,
 )
 from web_runs.day_snapshot_store import DaySnapshotStore
+from web_runs.comp_board_snapshot import CompBoardSnapshot, algorithm_version
 from card_preview_api import create_card_preview_blueprint
 
 INGEST_TOKEN = os.getenv('BAZAAR_INGEST_TOKEN', '')
@@ -885,6 +886,8 @@ def _feature_outcome(response):
 @app.before_request
 def before_request():
     g.start_time = time.time()
+    if request.method == 'GET' and request.path == '/api/comp':
+        g.comp_board_started_at = time.perf_counter()
     g.fingerprint = request.headers.get('X-Fingerprint', '')
     if ROUTES_MAINTENANCE and (request.path == '/routes' or request.path.startswith('/api/routes/')):
         if request.path.startswith('/api/'):
@@ -974,12 +977,23 @@ def after_request(response):
             response.cache_control.public = True
         elif ext == 'html':
             response.cache_control.no_cache = True        # HTML 不缓存
+    started = getattr(g, 'comp_board_started_at', None)
+    if started is not None:
+        timing = [f'app;dur={(time.perf_counter() - started) * 1000:.1f}']
+        source = getattr(g, 'comp_board_source', None)
+        if source is not None:
+            timing.append(f'board;desc="{source}"')
+        response.headers.add('Server-Timing', ', '.join(timing))
     return response
 
 # Flask runs after_request callbacks in reverse registration order. Translate
 # overload/timeout responses before the existing analytics callback records them.
 from resource_guard import install_resource_guard
-install_resource_guard(app)
+_comp_board_path = os.getenv('COMP_BOARD_SNAPSHOT_PATH')
+_comp_board_snapshot = (CompBoardSnapshot(_comp_board_path, RUNS_SEASON_ID, CURRENT_PHASE,
+                                         algorithm_version(RunsQuery.comp), HERO_EN_TO_ZH)
+                        if _comp_board_path else None)
+install_resource_guard(app, comp_board_snapshot=_comp_board_snapshot)
 
 
 @app.route('/api/stats/resources', methods=['GET'])
@@ -1140,14 +1154,14 @@ def _init_stats_db():
 
 def _log_query(query_type, params, ip, result_count, success):
     try:
-        conn = _sqlite3.connect(QUERY_STATS_DB)
-        conn.execute(
-            'INSERT INTO query_log (query_type, params_json, ip, result_count, success, created_at) VALUES (?,?,?,?,?,?)',
-            (query_type, json.dumps(params, ensure_ascii=False), ip,
-             result_count, 1 if success else 0, datetime.utcnow().isoformat())
-        )
-        conn.commit()
-        conn.close()
+        timeout = 0.05 if query_type == 'comp' else 5
+        with closing(_sqlite3.connect(QUERY_STATS_DB, timeout=timeout)) as conn:
+            conn.execute(
+                'INSERT INTO query_log (query_type, params_json, ip, result_count, success, created_at) VALUES (?,?,?,?,?,?)',
+                (query_type, json.dumps(params, ensure_ascii=False), ip,
+                 result_count, 1 if success else 0, datetime.utcnow().isoformat())
+            )
+            conn.commit()
     except Exception:
         pass
 
@@ -2664,13 +2678,13 @@ def api_topcard():
 @app.route('/api/comp', methods=['GET'])
 @rate_limit
 def api_comp():
-    from plugins.bazaar_plugin.runs_query import RunsQuery, HERO_ZH_TO_EN
     hero_raw = request.args.get('hero', '').strip()
-    n = min(max(int(request.args.get('n', 3)), 2), 4)
-    top_k = min(int(request.args.get('top', 10)), 20)
+    try:
+        n = min(max(int(request.args.get('n', 3)), 2), 4)
+        top_k = min(int(request.args.get('top', 10)), 20)
+    except ValueError:
+        return jsonify({'error': 'n 和 top 必须为整数'}), 400
     all_phases = request.args.get('all_phases') == 'true'
-    sort_by = request.args.get('sort_by', 'total')  # total/rate/ten_win
-    rank_filter = request.args.get('rank', 'legendary')  # legendary/all
     ip = _mask_ip(request.headers.get('X-Forwarded-For', request.remote_addr))
     if not hero_raw:
         return jsonify({'error': '请指定职业'}), 400
@@ -2679,6 +2693,25 @@ def api_comp():
         hero = query.resolve_hero(hero_raw)
         if not hero:
             return jsonify({'error': f'未知职业: {hero_raw}'}), 400
+        snapshot = app.extensions.get('comp_board_snapshot')
+        if snapshot is not None:
+            item = snapshot.get(hero)
+            if item is None:
+                g.comp_board_source = 'unavailable'
+                app.logger.warning('comp_board_unavailable reason=missing_or_expired')
+                response = jsonify(error='阵容榜数据正在更新，请稍后重试', code='query_board_unavailable', retryable=True)
+                response.status_code = 503
+                response.headers['Retry-After'] = '30'
+                response.cache_control.no_store = True
+                return response
+            result, age = item
+            g.comp_board_source = 'snapshot'
+            _log_query('comp', {'hero': hero_raw, 'n': n}, ip, len(result['layers']), True)
+            response = jsonify(result)
+            response.headers['X-QiuBot-Result-Age'] = str(age)
+            response.cache_control.no_store = True
+            return response
+        g.comp_board_source = 'live'
         result = query.comp(hero=hero, n=n, top_k=top_k, all_phases=all_phases)
         _log_query('comp', {'hero': hero_raw, 'n': n}, ip, len(result.get('groups', [])), True)
         return jsonify(result)

@@ -1785,7 +1785,6 @@ input[type="range"]::-moz-range-thumb{width:18px;height:18px;background:var(--ne
   <div class="nav-tabs">
     <a class="nav-tab" href="/runs">阵容查询</a>
     <a class="nav-tab" href="/library/">图鉴构筑</a>
-    <a class="nav-tab" href="/routes">阵容路线</a>
     <a class="nav-tab" href="/winrate">胜率查询</a>
     <a class="nav-tab" href="/partner">搭档查询</a>
     <a class="nav-tab active" href="/topcard">职业榜单</a>
@@ -1964,7 +1963,7 @@ let currentHero = 'Vanessa';
 let currentContent = 'topcard';
 // compN已移除
 const _topcardCache = {};
-const _compCache = {};
+let compRequestId = 0;
 const TIER_COLOR = {Diamond:'#26D9F2',Gold:'#F5C76A',Silver:'#B5B3D7',Bronze:'#cd7f32',Legendary:'#F438B8'};
 
 function rateColor(r){
@@ -2163,7 +2162,6 @@ function jumpToHero(heroEn) {
   
   // 清除该职业缓存并加载卡牌榜
   delete _topcardCache[heroEn];
-  delete _compCache[heroEn];
   if (currentContent === 'topcard') {
     loadTopcard();
   } else {
@@ -2422,13 +2420,12 @@ async function shareTierTable(){
 // ── 阵容榜 ──
 async function loadComp(){
   const rank=document.getElementById('comp-rank')?.value||'legendary';
-  const key=currentHero+'_'+rank;
-  if(_compCache[key]){renderComp(_compCache[key]);return;}
+  const requestId=++compRequestId;
 
   // 进度条
   const el=document.getElementById('comp-result');
   el.innerHTML=`<div class="comp-progress-wrap">
-    <div class="comp-progress-label">正在挖掘阵容数据，请稍候...</div>
+    <div class="comp-progress-label">正在加载阵容榜...</div>
     <div class="comp-progress-bar-bg"><div class="comp-progress-bar" id="comp-pbar"></div></div>
     <div class="comp-progress-label" id="comp-pct">0%</div>
   </div>`;
@@ -2436,6 +2433,7 @@ async function loadComp(){
   // 模拟进度（实际是单次请求，用定时器推进）
   let pct=0;
   const timer=setInterval(()=>{
+    if(requestId!==compRequestId){clearInterval(timer);return;}
     // 前80%匀速推进，留20%给实际返回
     if(pct<80){
       pct += pct<30 ? 3 : pct<60 ? 1.5 : 0.5;
@@ -2451,17 +2449,12 @@ async function loadComp(){
     const r=await fetch('/api/comp?'+p);
     const d=await r.json();
     clearInterval(timer);
-    // 完成动画
-    const bar=document.getElementById('comp-pbar');
-    const lbl=document.getElementById('comp-pct');
-    if(bar) bar.style.width='100%';
-    if(lbl) lbl.textContent='100%';
-    await new Promise(res=>setTimeout(res,300));
+    if(requestId!==compRequestId)return;
     if(d.error){el.innerHTML='<div class="error-msg">'+d.error+'</div>';return;}
-    _compCache[key]=d;
     renderComp(d);
   }catch(e){
     clearInterval(timer);
+    if(requestId!==compRequestId)return;
     el.innerHTML='<div class="error-msg">请求失败: '+e.message+'</div>';
   }
 }

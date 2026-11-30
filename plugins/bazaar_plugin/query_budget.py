@@ -84,8 +84,7 @@ class Budget:
         if self.reason is None and now >= self.next_memory_check:
             self.next_memory_check = now + .5
             available = self.controller.memory()
-            if (available is not None and self.controller.min_memory_mb > 0
-                    and available < self.controller.min_memory_mb / 2):
+            if available is not None and available < self.controller.interrupt_memory_mb:
                 self.reason = 'memory'
         if self.reason:
             raise BudgetExceeded(self.reason)
@@ -123,10 +122,13 @@ class Budget:
 
 
 class QueryController:
-    def __init__(self, limit=2, seconds=20, min_memory_mb=384, memory=available_memory_mb):
+    def __init__(self, limit=2, seconds=20, min_memory_mb=384, memory=available_memory_mb,
+                 *, interrupt_memory_mb=None):
         self.limit = max(1, int(limit))
         self.seconds = max(.01, float(seconds))
         self.min_memory_mb = max(0, float(min_memory_mb))
+        self.interrupt_memory_mb = (self.min_memory_mb / 2 if interrupt_memory_mb is None
+                                    else max(0, float(interrupt_memory_mb)))
         self.memory = memory
         self.lock = threading.Lock()
         self.active = 0
