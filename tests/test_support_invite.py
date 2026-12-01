@@ -112,6 +112,7 @@ def test_admin_help_is_only_available_to_bot_admin(support):
     plugin, _, _ = support
     private, admin = FakeEvent(), FakeEvent()
     admin.user_id = 20002
+    plugin._help_image_busy = True
     assert '#bz 支持 确认' not in asyncio.run(plugin._dispatch('help', '-admin', private))
     help_text = asyncio.run(plugin._dispatch('help', '-admin', admin))
     assert '#bz 支持 确认' in help_text and '#bz thanks' in help_text
