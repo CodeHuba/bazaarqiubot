@@ -17,6 +17,10 @@ RUN_DATA_TABLES = {
     "run_snapshot_jobs",
     "run_combat_snapshots",
     "run_combat_player_cards",
+    # Derived lookup tables maintained by runs INSERT/UPDATE/DELETE triggers.
+    # Preserve the lookup and readiness schemas without copying old rows.
+    "runs_query_cards_v1",
+    "runs_query_cards_ready_v1",
 }
 SUPPORTED_TABLES = RUN_DATA_TABLES | {"phases"}
 
