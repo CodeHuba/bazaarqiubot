@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import sqlite3
 from pathlib import Path
@@ -81,3 +82,39 @@ def test_empty_online_database_rejects_unknown_schema_table(tmp_path: Path):
     else:
         raise AssertionError("unknown schema table must be rejected")
     assert not destination.exists()
+
+
+def test_query_index_retains_triggers_without_copying_previous_phase_rows(tmp_path: Path):
+    source = tmp_path / "old.db"
+    destination = tmp_path / "new.db"
+    make_source_db(source)
+    fixture = Path(__file__).parent / "fixtures" / "runs_query_index_v1.sql"
+    with sqlite3.connect(source) as conn:
+        conn.execute("ALTER TABLE runs ADD COLUMN items_json TEXT")
+        conn.execute("ALTER TABLE runs ADD COLUMN skills_json TEXT")
+        conn.executescript(fixture.read_text(encoding="utf-8"))
+        conn.execute("INSERT INTO runs_query_cards_ready_v1 VALUES (1)")
+        conn.execute("UPDATE runs SET items_json=?", ('[{"cardId":"old-card"}]',))
+        assert conn.execute("SELECT run_id FROM runs_query_cards_v1").fetchall() == [("r1",)]
+    original_hash = hashlib.sha256(source.read_bytes()).hexdigest()
+
+    counts = module.create_empty_online_database(
+        source, destination, "2026-12-01T22:00:00+00:00", 20, "20.3"
+    )
+    assert counts["runs_query_cards_v1"] == counts["runs_query_cards_ready_v1"] == 0
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == original_hash
+    with sqlite3.connect(destination) as conn:
+        assert conn.execute("SELECT * FROM phases").fetchall() == [(20, "20.3", "2026-12-01T22:00:00+00:00")]
+        conn.execute(
+            "INSERT INTO runs(id, items_json, skills_json) VALUES (?, ?, ?)",
+            ("new-run", '[{"cardId":"new-card","enchantment":"Golden"}]', '[{"skillId":"new-skill"}]'),
+        )
+        assert set(conn.execute("SELECT * FROM runs_query_cards_v1")) == {
+            ("new-card", "Golden", "new-run"), ("new-skill", "", "new-run"),
+        }
+        conn.execute("UPDATE runs SET id='renamed', items_json='invalid', skills_json='[42]' WHERE id='new-run'")
+        assert conn.execute("SELECT COUNT(*) FROM runs_query_cards_v1").fetchone() == (0,)
+        conn.execute("UPDATE runs SET items_json=?", ('[{"cardId":"updated-card"}]',))
+        assert conn.execute("SELECT * FROM runs_query_cards_v1").fetchall() == [("updated-card", "", "renamed")]
+        conn.execute("DELETE FROM runs")
+        assert conn.execute("SELECT COUNT(*) FROM runs_query_cards_v1").fetchone() == (0,)
