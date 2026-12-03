@@ -147,7 +147,7 @@ def fit_quote(quote):
 def parse_commands(help_text):
     commands = []
     for raw in help_text.splitlines():
-        if raw.startswith('#bz '):
+        if raw.startswith(('#bz ', '抽老婆  ')):
             pair = re.split(r'\s{2,}', raw, maxsplit=1)
             if len(pair) != 2:
                 match = re.match(r'^(#bz\s+\S+(?:\s+<[^>]+>|\s+\[[^\]]+\])*)\s+(.+)$', raw)
@@ -163,7 +163,7 @@ def parse_commands(help_text):
 def groups(help_text, is_admin):
     result = OrderedDict()
     for command, description in parse_commands(help_text):
-        word = command.split()[1]
+        word = command.removeprefix('#bz ').split()[0]
         if is_admin:
             title = ('职业播报管理' if word == '职业播报' else '赞赏登记（私聊）' if word == '支持'
                      else '赞赏鸣谢' if word == 'thanks' else '缓存与推送')
@@ -171,10 +171,10 @@ def groups(help_text, is_admin):
             title = ('看玩家与战绩' if word in {'me', 'stat', 'history'} else '订阅每日战报（仅群聊）'
                      if word in {'watch', 'unwatch', 'watchlist'} else '物品别名'
                      if word in {'别名', '删别名', 'alias', 'delalias'} else '支持丘Bot'
-                     if word == '支持' else '查卡牌与搭配')
+                     if word == '支持' else '群聊互动' if word == '抽老婆' else '查卡牌与搭配')
         result.setdefault(title, []).append((command, description))
     order = (['缓存与推送', '职业播报管理', '赞赏鸣谢', '赞赏登记（私聊）'] if is_admin else
-             ['查卡牌与搭配', '看玩家与战绩', '物品别名', '订阅每日战报（仅群聊）', '支持丘Bot'])
+             ['查卡牌与搭配', '看玩家与战绩', '物品别名', '群聊互动', '订阅每日战报（仅群聊）', '支持丘Bot'])
     return [(title, result[title]) for title in order if title in result]
 
 

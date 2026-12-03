@@ -75,7 +75,11 @@ def test_background_preserves_all_commands_and_is_not_mutated(cards):
     for admin in (False, True):
         text = scope['format_help'](is_admin=admin)
         expected = cards.parse_commands(text)
-        assert sorted(expected) == sorted(pair for _, commands in cards.groups(text,admin) for pair in commands)
+        sections = cards.groups(text, admin)
+        assert sorted(expected) == sorted(pair for _, commands in sections for pair in commands)
+        if not admin:
+            (command, description), = dict(sections)['群聊互动']
+            assert command == '抽老婆' and '直接发' in description
         image, _ = cards.body(text,admin)
         before = image.tobytes()
         with Image.open(BytesIO(cards.render_help(text,'test',is_admin=admin))) as rendered:
