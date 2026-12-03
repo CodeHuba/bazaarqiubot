@@ -192,9 +192,13 @@ class BazaarPlugin(NcatBotPlugin):
     @on_message
     async def handle(self, event: BaseMessageEvent):
         raw = event.raw_message or ""
-        # 剥掉 @CQ 码（群里被 @ 也允许，但纯文本要带 /bz）
+        # 剥掉 @CQ 码，保留图片等其他消息段。
         text = CQ_AT_ANY_RE.sub("", raw).strip()
-        # 不剥其他 CQ（图片之类）→ 直接看是否以前缀开头
+        if text == '抽老婆':
+            if getattr(event, 'message_type', None) == 'group':
+                await self._cmd_npc_spouse(event)
+            return
+        # 常规查询继续按前缀分发。
         m = TRIGGER_RE.match(text)
         if not m:
             return
@@ -374,6 +378,23 @@ class BazaarPlugin(NcatBotPlugin):
         return await self._cmd_help(event, prefix=f"未知子命令: {sub}")
 
     # ===== 各子命令 =====
+    async def _cmd_npc_spouse(self, event):
+        from .npc_spouse import draw_npc, render_card
+        from .qq_images import upload_value
+
+        def prepare():
+            return upload_value(render_card(*draw_npc(event.user_id)))
+
+        try:
+            value = await asyncio.to_thread(prepare)
+            response = await event.reply(f'[CQ:image,file={value}]', at=False)
+            if isinstance(response, dict) and (response.get('status') in {'failed', 'error'}
+                                               or response.get('retcode') not in (None, 0, '0')):
+                raise RuntimeError('NPC 图片发送失败')
+        except Exception as error:
+            print(f'[{self.name}] 抽老婆图片发送失败: {type(error).__name__}', flush=True)
+            await event.reply('[巴扎] 图片暂时发不出来，请稍后再抽。', at=False)
+
     async def _cmd_help(self, event, *, is_admin=False, prefix=""):
         """Send a help card or return the authorized text for the caller to send."""
         is_admin = bool(is_admin and self._is_bot_admin(event))
