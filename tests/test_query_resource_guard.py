@@ -174,8 +174,9 @@ def test_redis_winrate_batches_keep_exact_counts_and_bound_response_size():
     namespace = dict(_redis_client=Redis(), _WINRATE_CACHE_KEY='test',
                      _pickle=pickle, checkpoint=checkpoint)
     tree = ast.parse((ROOT/'web_runs/app.py').read_text(encoding='utf-8'))
-    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == '_winrate_from_cache')
-    exec(compile(ast.Module(body=[fn], type_ignores=[]), 'app.py', 'exec'), namespace)
+    functions = [n for n in tree.body if isinstance(n, ast.FunctionDef)
+                 and n.name in ('_iter_cached_winrate_runs', '_winrate_from_cache')]
+    exec(compile(ast.Module(body=functions, type_ignores=[]), 'app.py', 'exec'), namespace)
     total, wins = namespace['_winrate_from_cache']([{'a'}])
     assert total == 700
     assert wins == sum(i%2 == 1 and i%3 != 0 for i in range(1400))
