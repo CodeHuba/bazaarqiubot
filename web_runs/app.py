@@ -367,22 +367,64 @@ def _winrate_cache_append(items_json: str, stat_wins: int):
     except Exception:
         pass
 
-def _winrate_from_cache(card_ids_sets: list, min_wins: int = 10) -> tuple:
-    """从 Redis 缓存计算胜率，返回 (total, ten_win)。"""
-    total = ten_win = 0
+def _iter_cached_winrate_runs():
     count = _redis_client.llen(_WINRATE_CACHE_KEY)
     for offset in range(0, count, 512):
         checkpoint()
         for raw in _redis_client.lrange(_WINRATE_CACHE_KEY, offset, min(offset + 511, count - 1)):
             try:
                 card_ids, wins = _pickle.loads(raw)
-                if all(card_ids & s for s in card_ids_sets):
-                    total += 1
-                    if wins >= min_wins:
-                        ten_win += 1
             except Exception:
-                pass
+                continue
+            if isinstance(card_ids, (set, frozenset)):
+                yield card_ids, wins
+
+
+def _winrate_batch_from_cache(groups, min_wins=10):
+    """Scan cached runs once and count only the groups a run can match."""
+    totals = [[0, 0] for _ in groups]
+    by_card = {}
+    required = []
+    for index, selectors in enumerate(groups):
+        required.append((1 << len(selectors)) - 1)
+        for part, alternatives in enumerate(selectors):
+            for card_id in alternatives:
+                links = by_card.setdefault(card_id, {})
+                links[index] = links.get(index, 0) | (1 << part)
+    if not by_card:
+        return totals
+
+    for card_ids, wins in _iter_cached_winrate_runs():
+        matched = {}
+        for card_id in card_ids:
+            links = by_card.get(card_id)
+            if links:
+                for index, parts in links.items():
+                    matched[index] = matched.get(index, 0) | parts
+        for index, parts in matched.items():
+            if parts != required[index]:
+                continue
+            totals[index][0] += 1
+            if isinstance(wins, (int, float)) and wins >= min_wins:
+                totals[index][1] += 1
+    return totals
+
+
+def _winrate_from_cache(card_ids_sets: list, min_wins: int = 10) -> tuple:
+    total = ten_win = 0
+    for card_ids, wins in _iter_cached_winrate_runs():
+        if all(card_ids & alternatives for alternatives in card_ids_sets):
+            total += 1
+            if isinstance(wins, (int, float)) and wins >= min_wins:
+                ten_win += 1
     return total, ten_win
+
+
+def _fill_cached_winrates(results, groups):
+    started = time.perf_counter()
+    for result, (total, wins) in zip(results, _winrate_batch_from_cache(groups)):
+        result.update(total=total, ten_win=wins, rate=wins / total if total else 0.0)
+    g.winrate_batch_ms = (time.perf_counter() - started) * 1000
 
 _threading.Thread(target=_build_winrate_cache, daemon=True).start()
 
@@ -984,6 +1026,9 @@ def after_request(response):
         if source is not None:
             timing.append(f'board;desc="{source}"')
         response.headers.add('Server-Timing', ', '.join(timing))
+    winrate_batch_ms = getattr(g, 'winrate_batch_ms', None)
+    if winrate_batch_ms is not None:
+        response.headers.add('Server-Timing', f'winrate_batch;dur={winrate_batch_ms:.1f}')
     return response
 
 # Flask runs after_request callbacks in reverse registration order. Translate
@@ -2210,6 +2255,7 @@ def api_winrate():
         if multi:
             card_list = [c.strip() for c in cards_raw.split(',') if c.strip()]
             results = []
+            cache_groups = []
             for card in card_list:
                 cards = [c.strip() for c in card.split('+') if c.strip()]
                 if use_cache:
@@ -2227,17 +2273,14 @@ def api_winrate():
                             display = client.card_display_info(primary_id)
                             card_names.append(display['name'])
                             card_details.append(display)
-                    if card_ids_sets:
-                        total, ten_win = _winrate_from_cache(card_ids_sets)
-                    else:
-                        total, ten_win = 0, 0
-                    rate = ten_win / total if total > 0 else 0.0
-                    r = {'total': total, 'ten_win': ten_win, 'rate': rate,
-                         'card_names': card_names, 'card_details': card_details, 'not_found': not_found, 'tag': card}
+                    cache_groups.append(card_ids_sets)
+                    r = {'card_names': card_names, 'card_details': card_details, 'not_found': not_found, 'tag': card}
                 else:
                     r = client.winrate(cards=cards, hero=hero, days=days, rank_filter=rank_filter)
                     r['tag'] = card
                 results.append(r)
+            if use_cache:
+                _fill_cached_winrates(results, cache_groups)
             _log_query('winrate', {'cards': card_list, 'hero': hero_raw, 'days': days, 'rank': rank_filter}, ip, len(results), True)
             return jsonify({'results': results, 'phase': CURRENT_PHASE})
         else:
