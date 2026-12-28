@@ -162,9 +162,11 @@ class BazaarPlugin(NcatBotPlugin):
             return
         self._watch_event_loop = loop
         self._watch_schedule_warning = False
+        from .daywin import maintain_index
         self._watch_runtime_tasks = [
             loop.create_task(self._init_data()),
             loop.create_task(self._daily_watch_task()),
+            loop.create_task(maintain_index()),
         ]
         print(f"[{self.name}] 图片推送已绑定客户端事件循环，北京时间每日 10:00 自动播报", flush=True)
 
@@ -570,56 +572,8 @@ class BazaarPlugin(NcatBotPlugin):
         return None
 
     async def _cmd_winrate(self, arg: str, event=None) -> str | None:
-        """Query a validated combination of 1–5 distinct items."""
-        from .runs_query import RunsQuery
-        from .winrate_command import parse_winrate_args, resolve_cards, WinrateInputError
-        try:
-            parsed = parse_winrate_args(arg)
-        except WinrateInputError as error:
-            return str(error)
-        days, rank_filter = parsed['days'], parsed['rank_filter']
-
-        def query():
-            rq = RunsQuery()
-            try:
-                cards = resolve_cards(rq, parsed['cards'], space_mode=parsed['space_mode'])
-                hero = rq.resolve_hero(parsed['hero']) if parsed['hero'] else None
-                if parsed['hero'] and hero is None:
-                    raise WinrateInputError('无法识别英雄: '+parsed['hero'])
-                return rq.winrate(cards=cards, hero=hero, days=days, rank_filter=rank_filter,
-                                  include_terminal_days=True), hero
-            finally:
-                if rq.conn is not None:
-                    rq.conn.close()
-
-        try:
-            result, hero = await asyncio.to_thread(query)
-        except WinrateInputError as error:
-            return str(error)
-        except Exception as e:
-            return f"[巴扎] 胜率查询失败: {e}"
-
-        fallback = fmt.format_winrate(result, hero=hero, days=days, rank_filter=rank_filter)
-        if event is None or result.get('not_found') or not result.get('card_names'):
-            return fallback
-        try:
-            from .winrate_image import render_winrate
-            if not hasattr(self, '_winrate_render_slots'):
-                self._winrate_render_slots = asyncio.Semaphore(2)
-            async with self._winrate_render_slots:
-                path = await asyncio.to_thread(render_winrate, result)
-            upload = _image_upload_value(path)
-            if upload is None:
-                return fallback
-            if getattr(event, 'message_type', None) == 'private':
-                await self.api.post_private_msg(user_id=event.user_id, image=upload)
-            else:
-                await self.api.post_group_msg(group_id=event.group_id, image=upload)
-        except Exception as error:
-            print(f'[{self.name}] 胜率图片失败，fallback 文字: {error}')
-            return fallback
-        return None
-
+        from .daywin import handle
+        return await handle(self, arg, event)
 
     async def _cmd_monster_db(self, matches, repository, event=None):
         from .monster_data import day_label, format_monster_text

@@ -16,13 +16,14 @@ def setup(monkeypatch):
     records={'ship':('Shipwreck','船骸','Item'),'anchor':('Anchor','船锚','Item'),
         'event':('Library','图书馆','EventEncounter'),'library':('Library','图书馆','Item'),
         'skill':('Library Arsonist','图书馆纵火者','Skill'),
-        'debug':('[DEBUG] Shipwreck','船骸','Item'),'clock':('Atomic Clock','原子钟','Item')}
+        'debug':('[DEBUG] Shipwreck','船骸','Item'),'clock':('Atomic Clock','原子钟','Item'),
+        'piranha':('Piranha','食人鱼','Item')}
     helper._load=lambda:{'cards':{cid:dict(internalName=en,name=zh,type=kind) for cid,(en,zh,kind) in records.items()}}
     def display(cid):
         en,zh,kind=records[cid];return dict(name_en=en,name=zh)
     q=SimpleNamespace(conn=object(),name_to_ids={'shipwreck':['ship','debug'],'anchor':['anchor'],
         'library':['event','library'],'library arsonist':['skill'],'[DEBUG] Shipwreck':['debug'],
-        'atomic clock':['clock']},card_mapping={cid:dict(name=en,type=kind) for cid,(en,zh,kind) in records.items()},
+        'atomic clock':['clock'],'piranha':['piranha']},card_mapping={cid:dict(name=en,type=kind) for cid,(en,zh,kind) in records.items()},
         card_aliases={'破船':'船骸','纵火':'Library Arsonist'},card_display_info=display)
     return mod,q
 
@@ -58,9 +59,16 @@ def test_mixed_combination_stops_and_keeps_other_conditions_in_instruction(setup
     with pytest.raises(mod.WinrateInputError,match='保留组合中的其他物品及筛选参数'):
         mod.resolve_cards(q,['图书馆','船'])
 
-def test_combination_auto_resolves_unique_candidates_and_deduplicates(setup):
+def test_combination_keeps_each_copy_after_resolving_fuzzy_and_exact_names(setup):
     mod,q=setup
-    assert mod.resolve_cards(q,['船骸','原子','Atomic Clock'])==['Shipwreck','Atomic Clock']
+    assert mod.resolve_cards(q,['船骸','原子','Atomic Clock'])==['Shipwreck','Atomic Clock','Atomic Clock']
+
+
+def test_duplicate_copies_count_towards_the_five_item_limit(setup):
+    mod, q = setup
+    assert mod.resolve_cards(q, ['食人鱼']*5) == ['Piranha']*5
+    with pytest.raises(mod.WinrateInputError, match='最多查询5件'):
+        mod.resolve_cards(q, ['食人鱼']*6)
 
 def test_candidate_selection_considers_all_matches_before_display_limit(setup):
     mod,q=setup
@@ -76,7 +84,7 @@ def test_candidate_selection_considers_all_matches_before_display_limit(setup):
 def test_exact_english_name_and_duplicates_still_work(setup):
     mod,q=setup
     assert mod.resolve_cards(q,['Atomic','Clock'],space_mode=True)==['Atomic Clock']
-    assert mod.resolve_cards(q,['船骸','Shipwreck','破船'])==['Shipwreck']
+    assert mod.resolve_cards(q,['船骸','Shipwreck','破船'])==['Shipwreck']*3
 
 
 @pytest.mark.parametrize('kind',['Skill','TCardSkill','EventEncounter','Monster','Merchant','other',''])
@@ -156,18 +164,20 @@ def test_old_and_current_names_for_one_id_are_one_candidate(setup,word):
     original=q.card_display_info
     q.card_display_info=lambda cid:dict(name_en='Freezer',name='冷库') if cid=='freezer' else original(cid)
     assert mod.resolve_cards(q,[word])==['Freezer']
-    assert mod.resolve_cards(q,['冷库','Freezer','Walk-In Freezer'])==['Freezer']
+    assert mod.resolve_cards(q,['冷库','Freezer','Walk-In Freezer'])==['Freezer']*3
 
 
 def test_overlapping_alias_id_sets_merge_transitively(setup):
     mod,q=setup
     # Aliases with shared identities must not become independent candidates.
     q.name_to_ids.update({'old ship':['ship'],'shipwreck':['ship','anchor'],'older ship':['anchor']})
-    assert mod.resolve_cards(q,['船骸','old ship','older ship'])==['Shipwreck']
+    assert mod.resolve_cards(q,['船骸','old ship','older ship'])==['Shipwreck']*3
+    assert q.name_to_ids['old ship']==q.name_to_ids['older ship']==['ship','anchor']
 
 
 @pytest.mark.parametrize('arg,expected',[
     ('船骸+原子',['Shipwreck','Atomic Clock']),
+    ('食人鱼+食人鱼',['Piranha','Piranha']),
     ('图书馆',['Library']),
     ('"Atomic Clock" + 船锚 --hero 海盗 --days 3 --legendary',['Atomic Clock','Anchor']),
     ('船骸+图书馆纵火者',None),
@@ -178,18 +188,23 @@ def test_plugin_uses_item_resolver_before_statistics(setup,monkeypatch,arg,expec
     from test_bz_db_command import load_plugin_module
     _,q=setup
     plugin_module=load_plugin_module(monkeypatch)
-    queries=importlib.import_module('plugins.bazaar_plugin.runs_query')
+    command=importlib.import_module('plugins.bazaar_plugin.daywin')
+    command.RESOLVED.clear()
     helper=importlib.import_module('plugins.bazaar_plugin.card_image_helper')
     monkeypatch.setattr(helper,'_load',sys.modules['items_test.card_image_helper']._load)
     closed=[];calls=[]
     q.conn=SimpleNamespace(close=lambda:closed.append(True))
     q.resolve_hero=lambda name:'Vanessa' if name=='海盗' else None
-    def winrate(**kwargs):
-        calls.append(kwargs)
-        if kwargs['cards']==['Library']:assert q.name_to_ids['library']==['library']
-        return dict(card_names=['测试物品'],total=2,ten_win=1,rate=.5)
-    q.winrate=winrate
-    monkeypatch.setattr(queries,'RunsQuery',lambda:q)
+    q.db_path = 'mock.db'
+    q.metadata_version = lambda: ('fixture',)
+    q.find_card_ids = lambda name: q.name_to_ids[name.lower()]
+    def query(groups, season, phase, **kwargs):
+        calls.append(dict(cards=[q.card_display_info(group[0])['name_en'] for group in groups], **kwargs))
+        if calls[-1]['cards']==['Library']:assert q.name_to_ids['library']==['library']
+        return dict(total=2, wins=1, day_battles=[dict(day=1,total=2,wins=1)],
+                    received='2026-12-25T00:15:00+00:00', scope=dict(season=season,phase=phase))
+    monkeypatch.setattr(command,'RunsQuery',lambda:q)
+    monkeypatch.setattr(command.daywin_store,'DaywinStore',lambda:SimpleNamespace(query=query))
     reply=asyncio.run(plugin_module.BazaarPlugin()._cmd_winrate(arg))
     assert closed==[True]
     if expected is None:

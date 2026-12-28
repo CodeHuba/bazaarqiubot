@@ -14,10 +14,11 @@ from test_bz_db_command import load_plugin_module
 def setup_winrate(monkeypatch, tmp_path):
     plugin_module = load_plugin_module(monkeypatch)
     renderer = importlib.import_module('plugins.bazaar_plugin.winrate_image')
-    queries = importlib.import_module('plugins.bazaar_plugin.runs_query')
-    command = importlib.import_module('plugins.bazaar_plugin.winrate_command')
+    command_module = importlib.import_module('plugins.bazaar_plugin.daywin')
+    command_module.RESOLVED.clear()
+    command_module.IMAGES.clear()
     # Keep upload tests independent of metadata; the resolver has its own suite.
-    monkeypatch.setattr(command, 'resolve_cards', lambda query, cards, **kwargs: cards)
+    monkeypatch.setattr(command_module, 'resolve_cards', lambda query, cards, **kwargs: cards)
     result = dict(card_names=['原子钟'], card_details=[dict(name='原子钟', name_en='Atomic Clock',
                   img='https://s.bazaardb.gg/v1/test@400.webp', size='Medium')],
                   total=431, ten_win=273, rate=273/431, not_found=[])
@@ -27,17 +28,30 @@ def setup_winrate(monkeypatch, tmp_path):
     connections = []
 
     class Query:
+        db_path = 'mock.db'
         def __init__(self):
             self.conn = SimpleNamespace(close=lambda: connections.append('closed'))
 
-        def winrate(self, **kwargs):
-            calls.append(kwargs)
-            return result
+        def metadata_version(self):
+            return ('fixture',)
+
+        def find_card_ids(self, name):
+            return [name] if name == '原子钟' else []
+
+        def card_display_info(self, cid):
+            return result['card_details'][0]
 
         def resolve_hero(self, hero):
             return hero
 
-    monkeypatch.setattr(queries, 'RunsQuery', Query)
+    def daily_query(groups, season, phase, **kwargs):
+        calls.append(dict(groups=groups, **kwargs))
+        return dict(total=431, wins=273, day_battles=[dict(day=6, total=431, wins=273)],
+                    received='2026-12-25T00:15:00+00:00', scope=dict(season=season, phase=phase),
+                    coverage=dict(checked=1000, phase_total=2000))
+
+    monkeypatch.setattr(command_module, 'RunsQuery', Query)
+    monkeypatch.setattr(command_module.daywin_store, 'DaywinStore', lambda: SimpleNamespace(query=daily_query))
     plugin = plugin_module.BazaarPlugin()
     plugin.api = SimpleNamespace(post_group_msg=AsyncMock(), post_private_msg=AsyncMock())
     event = SimpleNamespace(message_type='group', group_id=123, user_id=456)
@@ -111,37 +125,37 @@ def test_dispatch_sends_actual_image_bytes_to_matching_destination(setup_winrate
     assert kwargs['user_id' if kind == 'private' else 'group_id'] == (456 if kind == 'private' else 123)
     assert kwargs['image'].startswith('base64://')
     with Image.open(io.BytesIO(base64.b64decode(kwargs['image'][9:]))) as image:
-        assert image.size == (1080, 1200)
+        assert image.width == 1080 and 900 <= image.height < 1200
+        image.verify()
     other.assert_not_called()
-    assert calls[0]['cards'] == ['原子钟'] and connections == ['closed']
+    assert calls[0]['groups'] == [['原子钟']] and connections == ['closed']
 
 
-@pytest.mark.parametrize('failure', ['render', 'upload', 'file'])
+@pytest.mark.parametrize('failure', ['render', 'upload', 'rejected'])
 def test_image_failures_preserve_full_text_result(setup_winrate, monkeypatch, failure):
     module, renderer, _, plugin, event, _, _ = setup_winrate
     if failure == 'render':
-        monkeypatch.setattr(renderer, 'render_winrate', lambda *a, **k: (_ for _ in ()).throw(OSError('font failure')))
+        monkeypatch.setattr(importlib.import_module('plugins.bazaar_plugin.winrate_day_image'), 'render',
+                            lambda *a, **k: (_ for _ in ()).throw(OSError('font failure')))
     elif failure == 'upload':
         plugin.api.post_group_msg.side_effect = RuntimeError('upload rejected')
     else:
-        monkeypatch.setattr(module, '_image_upload_value', lambda path: None)
+        plugin.api.post_group_msg.return_value = {'status':'failed', 'retcode':1}
     result = asyncio.run(plugin._cmd_winrate('原子钟', event))
-    assert '63.3%' in result and '273 / 431' in result
+    assert '63.3%' in result and '273 胜 / 431 场' in result
 
 
 @pytest.mark.parametrize('options', ['--hero Dooley --days 7 --legendary', '--days 7 --legendary --hero Dooley'])
 def test_filter_combinations_are_removed_without_corrupting_card_query(setup_winrate, options):
     _, _, _, plugin, event, calls, _ = setup_winrate
     asyncio.run(plugin._cmd_winrate('原子钟 '+options, event))
-    assert calls == [dict(cards=['原子钟'], hero='Dooley', days=7, rank_filter='legendary',
-                          include_terminal_days=True)]
+    assert calls == [dict(groups=[['原子钟']], hero='Dooley', days=7, rank_filter='legendary')]
 
 
 def test_unknown_card_never_sends_partial_combination_image(setup_winrate):
     _, _, result, plugin, event, _, _ = setup_winrate
-    result['not_found'] = ['不存在的卡']
     text = asyncio.run(plugin._cmd_winrate('原子钟 不存在的卡', event))
-    assert '找不到卡牌' in text
+    assert '未识别完整物品组合' in text
     plugin.api.post_group_msg.assert_not_called()
 
 

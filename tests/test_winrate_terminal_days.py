@@ -90,6 +90,35 @@ def test_existing_card_index_matches_scan_results_for_a_combination(setup):
     assert indexed['total'] == scan['total'] == 1
 
 
+@pytest.mark.parametrize('indexed', [False, True])
+def test_duplicate_items_match_minimum_copies_in_each_run(setup, indexed):
+    runs = [
+        ('single', 'a b', 10, 10),
+        ('two', 'a a b', 10, 10),
+        ('variant', 'a a-variant b', 8, 12),
+        ('three', 'a-variant a a b', 10, 14),
+        ('without_b', 'a a', 10, 16),
+    ]
+    for run_id, cards, wins, day in runs:
+        setup.insert(run_id, ids=cards, wins=wins, combats=[{'d': day}])
+    if indexed:
+        setup.conn.execute('CREATE TABLE runs_query_cards_ready_v1(version INTEGER)')
+        setup.conn.execute('CREATE TABLE runs_query_cards_v1(card_id TEXT, run_id TEXT, PRIMARY KEY(card_id, run_id))')
+        setup.conn.executemany('INSERT INTO runs_query_cards_v1 VALUES(?,?)', [
+            (card_id, run_id) for run_id, cards, _, _ in runs for card_id in set(cards.split())
+        ])
+        setup.conn.commit()
+
+    assert setup.run(['a', 'b'])['total'] == 4
+    result = setup.run(['a', 'a', 'b'])
+    assert (result['total'], result['ten_win'], result['card_names']) == (3, 2, ['a', 'a', 'b'])
+    assert [(row['day'], row['total'], row['ten_win']) for row in result['day_distribution']] == [
+        (10, 1, 1), (12, 1, 0), (14, 1, 1),
+    ]
+    assert setup.run(['b', 'a', 'a'])['scope'] == result['scope']
+    assert setup.run(['a', 'a', 'a', 'b'])['total'] == 1
+
+
 def test_filters_and_threshold_apply_to_both_totals(setup):
     setup.insert('keep', wins=9)
     setup.insert('hero', hero='Dooley')

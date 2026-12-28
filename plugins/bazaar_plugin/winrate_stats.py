@@ -1,5 +1,5 @@
 """Bounded, shared terminal-day statistics; only matching runs decode combats."""
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from concurrent.futures import Future
 from copy import deepcopy
 from fractions import Fraction
@@ -30,12 +30,12 @@ def terminal_day(raw):
                 and type(c.get('d')) is int and c['d'] > 0), default=None)
 
 
-def highlights(rows):
-    rows = [row for row in rows if row['day'] >= MIN_TERMINAL_DAY and row['total'] > 0]
+def highlights(rows, *, min_day=MIN_TERMINAL_DAY, wins_key="ten_win"):
+    rows = [row for row in rows if row['day'] >= min_day and row['total'] > 0]
     if not rows:
         return [], []
     peak = max(row['total'] for row in rows)
-    rates = [Fraction(row['ten_win'], row['total']) for row in rows]
+    rates = [Fraction(row[wins_key], row['total']) for row in rows]
     best = max(rates)
     return ([row for row in rows if row['total'] == peak],
             [row for row, rate in zip(rows, rates) if rate == best])
@@ -111,6 +111,8 @@ def aggregate(query, sql, params, groups, threshold, scope, filters):
 def _compute(conn, sql, params, groups, threshold, scope):
     counts = {}
     unknown = {'total': 0, 'ten_win': 0}
+    requirements = Counter(frozenset(group) for group in groups)
+    count_copies = len(requirements) < len(groups)
     # Both reads must describe the same database snapshot while ingestion runs.
     conn.execute('SAVEPOINT winrate_terminal_days')
     try:
@@ -118,10 +120,10 @@ def _compute(conn, sql, params, groups, threshold, scope):
                                    "AND name='runs_query_cards_ready_v1'").fetchone()
         if index_ready:
             # Existing runs deployments maintain a card-to-run index at ingest.
-            # Intersect the candidate sets, then validate their stored card IDs.
+            # The index records presence. Check the copy counts from the run.
             candidate_sql = []
             candidate_params = []
-            for group in groups:
+            for group in requirements:
                 marks = ','.join('?' for _ in group)
                 candidate_sql.append(f'SELECT run_id FROM runs_query_cards_v1 WHERE card_id IN ({marks})')
                 candidate_params.extend(sorted(group))
@@ -132,9 +134,16 @@ def _compute(conn, sql, params, groups, threshold, scope):
         for run_id, text, wins in budgeted_rows(conn.execute(sql, params)):
             if not text:
                 continue
-            ids = set(text.split())
-            if all(ids.intersection(group) for group in groups):
-                matched[run_id] = int((wins or 0) >= threshold)
+            if count_copies:
+                copies = Counter(text.split())
+                if any(sum(copies[card_id] for card_id in group) < required
+                       for group, required in requirements.items()):
+                    continue
+            else:
+                ids = set(text.split())
+                if not all(ids.intersection(group) for group in requirements):
+                    continue
+            matched[run_id] = int((wins or 0) >= threshold)
         run_ids = list(matched)
         for offset in range(0, len(run_ids), 300):
             checkpoint()

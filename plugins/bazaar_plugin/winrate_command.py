@@ -1,9 +1,10 @@
-"""Parse and resolve 1–5 distinct cards without silently dropping conditions."""
+"""Parse and resolve 1–5 item slots, preserving repeated items."""
 import shlex
 from difflib import SequenceMatcher
 
 HELP = ('用法: #bz winrate <物品1>+<物品2>（1–5件物品） [--hero 英雄] [--days N] [--legendary]\n'
-        '示例: #bz winrate 船骸+船锚\n中文卡名也可用空格分隔；英文卡名可用 + 分隔或加双引号。')
+        '示例: #bz winrate 食人鱼+食人鱼（开战时至少有两张食人鱼）\n'
+        '中文卡名也可用空格分隔；英文卡名可用 + 分隔或加双引号。')
 
 
 class WinrateInputError(ValueError):
@@ -159,11 +160,13 @@ def resolve_cards(query, cards, *, space_mode=False):
     combined = ' '.join(cards)
     if space_mode and len(cards) > 1 and normalize(combined) in inputs:
         cards = [combined]
+    if len(cards) > 5:
+        raise WinrateInputError('一次最多查询5件物品，同名物品按张数计入。')
 
     def candidate_order(value):
         return groups[value]['display'], groups[value]['name']
 
-    resolved, seen = [], set()
+    resolved = []
     for name in cards:
         key = normalize(name)
         exact = inputs.get(key, set())
@@ -197,12 +200,8 @@ def resolve_cards(query, cards, *, space_mode=False):
                     +'\n请用候选的完整物品名替换后重试，中文同名时请用英文名。保留组合中的其他物品及筛选参数。')
             exact = set(matches)
         canonical = next(iter(exact))
-        if canonical not in seen:
-            seen.add(canonical)
-            resolved.append(groups[canonical]['name'])
-        if len(resolved) > 5:
-            raise WinrateInputError('一次最多查询5件不同物品，请缩减组合后重试。')
-    # Request-local metadata is copied by RunsQuery. Prevent its later name
-    # lookup from adding same-name skills/encounters back into the query.
-    query.name_to_ids = item_index
+        resolved.append(groups[canonical]['name'])
+    # Keep the same complete identity group for every alias. The run query
+    # counts copies across those IDs, without including same-name non-items.
+    query.name_to_ids = {key: groups[root(ids[0])]['ids'] for key, ids in item_index.items()}
     return resolved
