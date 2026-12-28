@@ -189,10 +189,11 @@ def body(help_text, is_admin=False):
         y += 69
         for command, description in commands:
             command_lines = wrap(command, 916, 30, True)
-            available = 916 - font(30, True).getlength(command) - 36
+            badge = command.startswith(('#bz 阶段榜 ', '#bz 阶段 '))
+            available = 916 - font(30, True).getlength(command) - 36 - (98 if badge else 0)
             inline = len(command_lines) == 1 and font(26).getlength(description) <= available
             descriptions = [description] if inline else wrap(description, 898, 26)
-            rows.append(('command', y, command_lines, descriptions, inline))
+            rows.append(('command', y, command_lines, descriptions, inline, badge))
             y += 57 if inline else len(command_lines)*42 + len(descriptions)*37 + 12
         rows.append(('line', y+3))
         y += 38
@@ -230,7 +231,11 @@ def body(help_text, is_admin=False):
         elif kind == 'line':
             d.line((64,yy,1016,yy),fill=LINE,width=2)
         else:
-            _, _, command_lines, descriptions, inline = row
+            _, _, command_lines, descriptions, inline, badge = row
+            if badge:
+                x = 98 + round(font(30, True).getlength(command_lines[0]))
+                d.rounded_rectangle((x, yy-2, x+82, yy+32), radius=10, fill='#ba482e')
+                text(x+41, yy+6, 'NEW', 20, '#fff8e8', True, 'mt')
             for value in command_lines:
                 text(82,yy,value,30,ink,True)
                 yy += 42

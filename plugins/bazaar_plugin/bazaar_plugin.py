@@ -163,10 +163,12 @@ class BazaarPlugin(NcatBotPlugin):
         self._watch_event_loop = loop
         self._watch_schedule_warning = False
         from .daywin import maintain_index
+        from .stage_board import maintain as maintain_stage_board
         self._watch_runtime_tasks = [
             loop.create_task(self._init_data()),
             loop.create_task(self._daily_watch_task()),
             loop.create_task(maintain_index()),
+            loop.create_task(maintain_stage_board()),
         ]
         print(f"[{self.name}] 图片推送已绑定客户端事件循环，北京时间每日 10:00 自动播报", flush=True)
 
@@ -361,6 +363,10 @@ class BazaarPlugin(NcatBotPlugin):
 
         if sub == "watchlist":
             return await self._cmd_watchlist(event)
+
+        if sub in {'阶段榜', 'stage', '阶段'}:
+            from .stage_board import handle as handle_stage
+            return await handle_stage(self, arg, event, single=sub == '阶段')
 
         if sub in {"winrate", "胜率"}:
             return await self._cmd_winrate(arg, event)
