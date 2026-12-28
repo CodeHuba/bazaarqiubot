@@ -293,6 +293,9 @@ def _get_encounter_name(encounter_id: str, db_path: "str | Path") -> str:
 
 def build_tier_attrs(item_data: dict, tier_name: str) -> dict:
     """构建某个 tier 的完整属性（累加 Bronze→目标tier）"""
+    # IHasTierData.TryGetTierTemplate maps Legendary to Diamond in the client.
+    if tier_name == 'Legendary':
+        tier_name = 'Diamond'
     tier_order = ["Bronze", "Silver", "Gold", "Diamond", "Legendary"]
     base: dict = {}
     for t in tier_order:
@@ -301,6 +304,7 @@ def build_tier_attrs(item_data: dict, tier_name: str) -> dict:
         if t == tier_name:
             break
     return base
+
 
 
 def render_tooltip(
@@ -355,13 +359,38 @@ def render_tooltip(
             # custom_0 → Custom_0
             for try_key in (key, key.capitalize(), "Custom_" + key.split("_")[-1] if "_" in key else ""):
                 if try_key and try_key in tier_attrs:
-                    return fmt_val(tier_attrs[try_key])
-            # TempoCost 大小写精确匹配
-            if key in tier_attrs:
-                return fmt_val(tier_attrs[key])
+                    return fmt_val(tier_attrs[try_key], try_key)
             return None
         prefix, ab_id = parts[0], parts[1]
         sub = parts[2] if len(parts) > 2 else ""
+
+        if sub == "mod" and prefix in ("ability", "aura"):
+            # A per-card duration is known even when the card count is not.
+            # Resolve only the modifier operand, never the live total.
+            collection = abilities if prefix == "ability" else auras
+            action = (collection.get(ab_id) or {}).get("Action") or {}
+            base = action.get("Value")
+            if not isinstance(base, dict) or not isinstance(base.get("Modifier"), dict):
+                return None
+            modifier = base["Modifier"]
+            operand = modifier.get("Value")
+            if not isinstance(operand, dict) or (strict_static and _preview_requires_context(operand)):
+                return None
+            if (strict_static and operand.get("$type") == "TReferenceValueCardAttribute"
+                    and operand.get("AttributeType") not in tier_attrs):
+                return None
+            value, _ = _resolve_value_object(operand, tier_attrs)
+            if value is None:
+                return None
+            attr = action.get("AttributeType") or ACTION_ATTR_MAP.get(action.get("$type"), "")
+            # Multipliers on a duration itself are dimensionless.
+            duration = attr in MS_ATTRS and (
+                modifier.get("ModifyMode") in ("Add", "Subtract")
+                or (base.get("$type") == "TReferenceValueCardCount" and modifier.get("ModifyMode") == "Multiply")
+            )
+            if strict_static and base.get("$type") != "TReferenceValueCardCount" and _preview_requires_context(action):
+                return None
+            return fmt_val(value, attr if duration else "")
 
         if prefix == "ability":
             ab = abilities.get(ab_id)
@@ -383,21 +412,6 @@ def render_tooltip(
                     if value is not None:
                         return fmt_val(value, attr_key)
                 return None
-            if sub == "mod":
-                # ability.X.mod → action.Value.Modifier.Value（逆向 GetModifierValue）
-                val = action.get("Value", {})
-                if isinstance(val, dict):
-                    mod = val.get("Modifier", {})
-                    if isinstance(mod, dict):
-                        mv = mod.get("Value", {})
-                        if isinstance(mv, dict) and mv.get("$type") == "TFixedValue":
-                            return fmt_val(mv.get("Value"))
-                        # modifier.Value 是 TReferenceValueCardAttribute
-                        if isinstance(mv, dict) and "ReferenceValue" in mv.get("$type", ""):
-                            value, _ = _resolve_value_object(mv, tier_attrs)
-                            if value is not None:
-                                return fmt_val(value)
-                return None
             v, ak = extract_value(action, tier_attrs)
             if v is None:
                 # 原版 GetValue() 对未知/缺失属性通过 TryGetAttributeValue(...).GetValueOrDefault() 返回 0。
@@ -415,21 +429,6 @@ def render_tooltip(
             if sub == "targets":
                 # 原版 TooltipComponentAura.Resolve() 对 Targets 明确返回 null，
                 # 由组件渲染为空字符串，而不是保留占位符。
-                return ""
-            if sub == "mod":
-                # aura.X.mod → action.Value.Modifier.Value（逆向 GetModifierValue）
-                val = action.get("Value", {})
-                if isinstance(val, dict):
-                    mod = val.get("Modifier", {})
-                    if isinstance(mod, dict):
-                        mv = mod.get("Value", {})
-                        if isinstance(mv, dict) and mv.get("$type") == "TFixedValue":
-                            return fmt_val(mv.get("Value"))
-                        # modifier.Value 是 TReferenceValueCardAttribute
-                        if isinstance(mv, dict) and "ReferenceValue" in mv.get("$type", ""):
-                            value, _ = _resolve_value_object(mv, tier_attrs)
-                            if value is not None:
-                                return fmt_val(value)
                 return ""
             v, ak = extract_value(action, tier_attrs)
             if v is None:
@@ -476,7 +475,6 @@ def render_tooltip(
         return r + unit if should_add_implicit_units and unit and not has_explicit_unit(m.start(), m.end()) else r
 
     return re.sub(r"\{([^}]+)\}", replace_ph, text)
-
 
 
 def _preview_requires_context(value: Any) -> bool:
@@ -894,6 +892,12 @@ def format_card_from_raw(raw: dict, zh_name: str = "", db_path: str = "", show_e
     # 按 tier 展示 tooltips
     tier_order = [t for t in ("Bronze", "Silver", "Gold", "Diamond", "Legendary")
                   if t in (raw.get("Tiers") or {})]
+    if starting_tier == 'Legendary':
+        tier_order = ['Legendary'] if 'Diamond' in (raw.get('Tiers') or {}) else []
+    else:
+        order = ('Bronze', 'Silver', 'Gold', 'Diamond', 'Legendary')
+        minimum = order.index(starting_tier) if starting_tier in order else 0
+        tier_order = [t for t in tier_order if t in order[minimum:4]]
     abilities = raw.get("Abilities") or {}
     auras = raw.get("Auras") or {}
 
@@ -981,6 +985,7 @@ def format_card_from_raw(raw: dict, zh_name: str = "", db_path: str = "", show_e
 
 
 
+
 _CARD_NAME_INDEX_CACHE: dict[str, tuple[tuple[int, int], dict[str, list[dict]]]] = {}
 
 
@@ -1017,6 +1022,28 @@ def build_card_name_index(db_path: str | Path) -> dict[str, list[dict]]:
                 index[key].append(card)
     _CARD_NAME_INDEX_CACHE[str(path)] = (signature, index)
     return index
+
+
+def query_card_by_localized_name(name: str, db_path: "str | Path", translate_title, kind: str = '') -> dict | None:
+    """Match every official card title, without a lossy Chinese-to-English inverse."""
+    query = normalize_card_name(name)
+    if not query:
+        return None
+    seen = set()
+    for cards in build_card_name_index(db_path).values():
+        for card in cards:
+            identity = card.get('Id') or id(card)
+            if identity in seen:
+                continue
+            seen.add(identity)
+            if card.get('Type') not in ('Item', 'Skill'):
+                continue
+            if kind and card['Type'].lower() != kind:
+                continue
+            if normalize_card_name(translate_title(card)) == query:
+                return card
+    return None
+
 
 
 def suggest_cards(name: str, db_path: "str | Path", limit: int = 10, kind: str = '') -> list[dict]:
@@ -1073,6 +1100,7 @@ def query_raw_by_name(name: str, db_path: "str | Path", kind: str = '') -> dict 
             fallback = card
             fallback_is_internal = is_internal
     return fallback
+
 
 
 

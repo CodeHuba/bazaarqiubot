@@ -6,6 +6,7 @@ import uuid
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps, PngImagePlugin
 import qrcode
+from .qq_images import LABEL, MARKER, MARKER_KEY
 from .monster_image import _font_path, load_art
 from .comp_command import selected_groups, website_link, scope_label
 
@@ -157,7 +158,7 @@ def render_comp(data, output=None, *, preview=False):
     qr_image = qr.make_image(fill_color='black', back_color='white').convert('RGB')
     qr_image = qr_image.resize((128,128),Image.Resampling.NEAREST)
     im.paste(qr_image,(904,y+112))
-    text(48, y+127, 'bazaarqiubot.com', 26, GOLD, True)
+    text(48, y+127, LABEL, 26, GOLD, True)
     text(48, y+168, fit('#bz 阵容 '+anchor['name'], 690, 22, 1)[0], 22, TEXT)
     captured = datetime.fromisoformat(scope['captured_at'].replace('Z','+00:00')).astimezone(timezone(timedelta(hours=8)))
     text(48, y+207, '数据快照 '+captured.strftime('%Y-%m-%d %H:%M')+' · 北京时间', 20, MUTED)
@@ -171,7 +172,7 @@ def _save(image, output):
     folder.mkdir(parents=True, exist_ok=True)
     target = folder/('comp-'+uuid.uuid4().hex+'.png')
     metadata = PngImagePlugin.PngInfo()
-    metadata.add_text('qiubot_watermark', 'bazaarqiubot.com|single-footer-v1')
+    metadata.add_text(MARKER_KEY, MARKER)
     image.save(target, pnginfo=metadata)
     return str(target.resolve())
 
@@ -303,5 +304,5 @@ def _render_families(data, output, *, preview):
     if not groups:
         text(48, y+10, '当前筛选下暂无足够样本的核心组合' if data['baseline']['count'] else
              '当前版本及筛选条件下暂无数据', 29, MUTED)
-    text(1036, bottom+13, 'bazaarqiubot.com', 23, MUTED, True, 'rt')
+    text(48, bottom+13, LABEL, 23, MUTED, True)
     return _save(canvas, output)

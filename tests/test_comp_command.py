@@ -139,7 +139,7 @@ def test_image_keeps_accepted_metrics_spacing_and_single_watermark(modules, monk
     monkeypatch.setattr(ImageDraw.ImageDraw, 'text', capture)
     monkeypatch.setattr(renderer, 'load_comp_art', lambda _: None)
     path = renderer.render_comp(sample(), tmp_path)
-    assert Image.open(path).info['qiubot_watermark'] == 'bazaarqiubot.com|single-footer-v1'
+    assert Image.open(path).info['qiubot_watermark'] == '巴扎丘 bazaarqiubot.com|single-footer-v2'
     assert Image.open(path).size == (1080, 2442)
     assert not any(t in ('本地效果预览', '效果预览', '35.4%', '23.1%', '18.5%') for t, _ in labels)
     for value in ('138 局', '90 局', '72 局'):

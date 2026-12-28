@@ -175,6 +175,36 @@ def test_contextual_self_auras_do_not_leave_a_false_base_value(card, context):
     assert not any(a["key"] == "DamageAmount" for a in result["attributes"])
 
 
+def test_per_card_duration_is_static_but_the_total_depends_on_the_board(card):
+    card["Tiers"]["Silver"]["AuraIds"] = ["a"]
+    card["Auras"] = {"a": {"Action": {
+        "$type": "TAuraActionCardModifyAttribute", "AttributeType": "FlatCooldownReduction",
+        "Operation": "Add", "Target": {"$type": "TTargetCardSelf"},
+        "Value": {"$type": "TReferenceValueCardCount", "Modifier": {
+            "ModifyMode": "Multiply", "Value": {"$type": "TFixedValue", "Value": 1000}}}}}}
+    card["Localization"]["Tooltips"] = [
+        {"Content": {"Text": "每件缩短{aura.a.mod}秒"}}, {"Content": {"Text": "合计{aura.a}秒"}}]
+    per_card, total = render(card)["effects"]
+    assert per_card["text"] == "每件缩短1秒" and not per_card["dynamic"]
+    assert total["dynamic"]
+
+
+def test_conditional_double_charge_keeps_the_base_duration_and_condition(card):
+    tier = card["Tiers"]["Silver"]
+    tier["Attributes"]["ChargeAmount"] = 2000
+    tier["AuraIds"] = ["a"]
+    card["Abilities"]["0"]["Action"]["$type"] = "TActionCardCharge"
+    card["Auras"] = {"a": {"Prerequisites": [{"$type": "TPrerequisitePlayerIsEnraged"}], "Action": {
+        "$type": "TAuraActionCardModifyAttribute", "AttributeType": "ChargeAmount",
+        "Operation": "Multiply", "Target": {"$type": "TTargetCardSelf"},
+        "Value": {"$type": "TFixedValue", "Value": 2}}}}
+    card["Localization"]["Tooltips"] = [
+        {"Content": {"Text": "充能{ability.0}秒"}}, {"Content": {"Text": "Double Charge while enraged."}}]
+    assert [e["text"] for e in render(card)["effects"]] == ["充能2秒", "Double Charge while enraged."]
+    tier["TooltipIds"] = [0]
+    assert render(card)["effects"][0]["dynamic"]
+
+
 def test_reload_is_ammo_not_time_while_cooldown_is_seconds(card):
     card["Tiers"]["Silver"]["Attributes"]["ReloadAmount"] = 1
     card["Abilities"]["0"]["Action"] = {"$type": "TActionCardReload"}
@@ -214,6 +244,25 @@ def test_quest_goals_and_quality_specific_rewards_are_included(card):
     assert quest[0]["condition"] == "任务 1 目标"
     assert quest[1]["text"] == "Deal 50 Damage"
     assert quest[1]["condition"] == "任务 1 奖励"
+    assert [effect["quest"]["role"] for effect in quest] == ["goal", "reward"]
+
+
+def test_dog_quest_cooldown_uses_its_own_aura_and_preserves_multicast(card):
+    card["Id"] = "6965d291-610d-46b7-a10d-83578b0e1981"
+    def entry(index, attribute, value, text):
+        action = {"$type": "TAuraActionCardModifyAttribute", "AttributeType": attribute,
+                  "Operation": "Add", "Value": {"$type": "TFixedValue", "Value": value}}
+        return {"AttributeType": f"Quest_{index}", "Target": index*12,
+                "Reward": {"Auras": {f"q{index}": {"Action": action}},
+                           "Localization": {"Tooltips": [{"Content": {"Text": text}}]}}}
+    card["Quests"] = [
+        {"Entries": [entry(2, "FlatCooldownReduction", 2000, "此物品的冷却时间缩短{aura.q3}秒")]},
+        {"Entries": [entry(3, "Multicast", 1, "此物品+{aura.q3}多重释放")]},
+    ]
+    original = copy.deepcopy(card)
+    rewards = [e for e in render(card)["effects"] if e.get("quest", {}).get("role") == "reward"]
+    assert [e["text"] for e in rewards] == ["此物品的冷却时间缩短2秒", "此物品+1多重释放"]
+    assert card == original
 
 
 @pytest.fixture

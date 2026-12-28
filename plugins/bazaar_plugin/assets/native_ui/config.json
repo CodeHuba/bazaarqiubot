@@ -1,0 +1,5459 @@
+{
+  "version": "native-ui-6",
+  "sprites": {
+    "Tooltip_Diamond_Gradient_TUI": {
+      "file": "sprites/Tooltip_Diamond_Gradient_TUI.png",
+      "border": [
+        80.0,
+        0.0,
+        80.0,
+        0.0
+      ],
+      "size": [
+        820,
+        196
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -7921633582865479326,
+        "name": "Tooltip_Diamond_Gradient_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Silver_Clock_TUI": {
+      "file": "sprites/Tooltip_Silver_Clock_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        224,
+        204
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -7789314063574430491,
+        "name": "Tooltip_Silver_Clock_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Diamond_Frame_Main_TUI": {
+      "file": "sprites/Tooltip_Diamond_Frame_Main_TUI.png",
+      "border": [
+        80.0,
+        48.0,
+        80.0,
+        113.0
+      ],
+      "size": [
+        818,
+        511
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -7507070214323202150,
+        "name": "Tooltip_Diamond_Frame_Main_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Gold_Clock_TUI": {
+      "file": "sprites/Tooltip_Gold_Clock_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        224,
+        204
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -6905226708968417922,
+        "name": "Tooltip_Gold_Clock_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_BG_Overlay_Bloom_TUI": {
+      "file": "sprites/Tooltip_BG_Overlay_Bloom_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        684,
+        596
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -6182619582862743611,
+        "name": "Tooltip_BG_Overlay_Bloom_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Bronze_Frame_Active_TUI": {
+      "file": "sprites/Tooltip_Bronze_Frame_Active_TUI.png",
+      "border": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "size": [
+        1732,
+        664
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -5186469512203413321,
+        "name": "Tooltip_Bronze_Frame_Active_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Silver_Frame_Active_TUI": {
+      "file": "sprites/Tooltip_Silver_Frame_Active_TUI.png",
+      "border": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "size": [
+        1732,
+        664
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -4694746481914137260,
+        "name": "Tooltip_Silver_Frame_Active_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_BG_Overlay_Shadow_TUI": {
+      "file": "sprites/Tooltip_BG_Overlay_Shadow_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        246,
+        256
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -4000253677820568130,
+        "name": "Tooltip_BG_Overlay_Shadow_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Legendary_Frame_Main_TUI": {
+      "file": "sprites/Tooltip_Legendary_Frame_Main_TUI.png",
+      "border": [
+        80.0,
+        110.0,
+        80.0,
+        97.0
+      ],
+      "size": [
+        820,
+        511
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -3670748388795469821,
+        "name": "Tooltip_Legendary_Frame_Main_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Gold_Gradient_TUI": {
+      "file": "sprites/Tooltip_Gold_Gradient_TUI.png",
+      "border": [
+        80.0,
+        0.0,
+        80.0,
+        0.0
+      ],
+      "size": [
+        820,
+        196
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -3514085013748182490,
+        "name": "Tooltip_Gold_Gradient_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Bronze_Frame_Main_TUI": {
+      "file": "sprites/Tooltip_Bronze_Frame_Main_TUI.png",
+      "border": [
+        80.0,
+        47.0,
+        80.0,
+        46.0
+      ],
+      "size": [
+        820,
+        512
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -2360310498721547201,
+        "name": "Tooltip_Bronze_Frame_Main_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Diamond_Divider_TUI": {
+      "file": "sprites/Tooltip_Diamond_Divider_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        816,
+        24
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -2187466068653677794,
+        "name": "Tooltip_Diamond_Divider_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Mask_TUI": {
+      "file": "sprites/Tooltip_Mask_TUI.png",
+      "border": [
+        34.0,
+        42.0,
+        34.0,
+        42.0
+      ],
+      "size": [
+        126,
+        126
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -2184867888199187662,
+        "name": "Tooltip_Mask_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_BG_TUI": {
+      "file": "sprites/Tooltip_BG_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -2140655008503113786,
+        "name": "Tooltip_BG_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Bronze_Gradient_TUI": {
+      "file": "sprites/Tooltip_Bronze_Gradient_TUI.png",
+      "border": [
+        80.0,
+        0.0,
+        80.0,
+        0.0
+      ],
+      "size": [
+        820,
+        196
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -1783043785306229508,
+        "name": "Tooltip_Bronze_Gradient_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Legendary_Gradient_TUI": {
+      "file": "sprites/Tooltip_Legendary_Gradient_TUI.png",
+      "border": [
+        80.0,
+        0.0,
+        80.0,
+        0.0
+      ],
+      "size": [
+        820,
+        196
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -1705544869643210048,
+        "name": "Tooltip_Legendary_Gradient_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Silver_Tag_TUI": {
+      "file": "sprites/Tooltip_Silver_Tag_TUI.png",
+      "border": [
+        25.0,
+        22.0,
+        25.0,
+        22.0
+      ],
+      "size": [
+        266,
+        110
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -1158101781526699942,
+        "name": "Tooltip_Silver_Tag_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Diamond_Clock_TUI": {
+      "file": "sprites/Tooltip_Diamond_Clock_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        224,
+        204
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -1021556148294742459,
+        "name": "Tooltip_Diamond_Clock_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Gold_Tag_TUI": {
+      "file": "sprites/Tooltip_Gold_Tag_TUI.png",
+      "border": [
+        25.0,
+        22.0,
+        25.0,
+        22.0
+      ],
+      "size": [
+        266,
+        110
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -529959324471753424,
+        "name": "Tooltip_Gold_Tag_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Diamond_Tag_TUI": {
+      "file": "sprites/Tooltip_Diamond_Tag_TUI.png",
+      "border": [
+        25.0,
+        22.0,
+        25.0,
+        22.0
+      ],
+      "size": [
+        266,
+        110
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -388447496151163832,
+        "name": "Tooltip_Diamond_Tag_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Silver_Gradient_TUI": {
+      "file": "sprites/Tooltip_Silver_Gradient_TUI.png",
+      "border": [
+        80.0,
+        0.0,
+        80.0,
+        0.0
+      ],
+      "size": [
+        820,
+        196
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 703128805078678534,
+        "name": "Tooltip_Silver_Gradient_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Gold_Frame_Main_TUI": {
+      "file": "sprites/Tooltip_Gold_Frame_Main_TUI.png",
+      "border": [
+        80.0,
+        113.0,
+        80.0,
+        112.0
+      ],
+      "size": [
+        818,
+        511
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 868146610047790335,
+        "name": "Tooltip_Gold_Frame_Main_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Diamond_Frame_Active_TUI": {
+      "file": "sprites/Tooltip_Diamond_Frame_Active_TUI.png",
+      "border": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "size": [
+        1732,
+        664
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 907352961079145053,
+        "name": "Tooltip_Diamond_Frame_Active_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Silver_Frame_Main_TUI": {
+      "file": "sprites/Tooltip_Silver_Frame_Main_TUI.png",
+      "border": [
+        80.0,
+        86.0,
+        80.0,
+        83.0
+      ],
+      "size": [
+        818,
+        511
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 948061298965381554,
+        "name": "Tooltip_Silver_Frame_Main_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Arrow_TUI": {
+      "file": "sprites/Tooltip_Arrow_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        87,
+        63
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 2139991372490125370,
+        "name": "Tooltip_Arrow_TUI"
+      },
+      "ppu": 200.0
+    },
+    "Tooltip_Gold_Frame_Active_TUI": {
+      "file": "sprites/Tooltip_Gold_Frame_Active_TUI.png",
+      "border": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "size": [
+        1732,
+        664
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 3120110850539763290,
+        "name": "Tooltip_Gold_Frame_Active_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Legendary_Frame_Active_TUI": {
+      "file": "sprites/Tooltip_Legendary_Frame_Active_TUI.png",
+      "border": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "size": [
+        1732,
+        664
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 3377195969305886984,
+        "name": "Tooltip_Legendary_Frame_Active_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Bronze_Tag_TUI": {
+      "file": "sprites/Tooltip_Bronze_Tag_TUI.png",
+      "border": [
+        25.0,
+        22.0,
+        25.0,
+        22.0
+      ],
+      "size": [
+        266,
+        110
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 3507580523950694242,
+        "name": "Tooltip_Bronze_Tag_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Legendary_Clock_TUI": {
+      "file": "sprites/Tooltip_Legendary_Clock_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        221,
+        204
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 3625918997820678008,
+        "name": "Tooltip_Legendary_Clock_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Silver_Divider_TUI": {
+      "file": "sprites/Tooltip_Silver_Divider_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        816,
+        24
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 7534974535457369426,
+        "name": "Tooltip_Silver_Divider_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Bronze_Clock_TUI": {
+      "file": "sprites/Tooltip_Bronze_Clock_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        224,
+        204
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 7778683126857540095,
+        "name": "Tooltip_Bronze_Clock_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Gold_Divider_TUI": {
+      "file": "sprites/Tooltip_Gold_Divider_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        816,
+        24
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 8144331744513589441,
+        "name": "Tooltip_Gold_Divider_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Bronze_Divider_TUI": {
+      "file": "sprites/Tooltip_Bronze_Divider_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        816,
+        24
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 8691113300259256415,
+        "name": "Tooltip_Bronze_Divider_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Legendary_Tag_TUI": {
+      "file": "sprites/Tooltip_Legendary_Tag_TUI.png",
+      "border": [
+        25.0,
+        22.0,
+        25.0,
+        22.0
+      ],
+      "size": [
+        266,
+        110
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 8908757806519199344,
+        "name": "Tooltip_Legendary_Tag_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Gold_Skill_TUI": {
+      "file": "sprites/Card_PreviewFrame_Gold_Skill_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        386,
+        384
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": -9003422980011821489,
+        "name": "Card_PreviewFrame_Gold_Skill_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Diamond_Medium_TUI": {
+      "file": "sprites/Card_PreviewFrame_Diamond_Medium_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        486,
+        507
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": -8291953478234046307,
+        "name": "Card_PreviewFrame_Diamond_Medium_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Gold_Small_TUI": {
+      "file": "sprites/Card_PreviewFrame_Gold_Small_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        246,
+        508
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": -7932501493276734894,
+        "name": "Card_PreviewFrame_Gold_Small_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Legendary_Medium_TUI": {
+      "file": "sprites/Card_PreviewFrame_Legendary_Medium_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        486,
+        512
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": -5451980022791367573,
+        "name": "Card_PreviewFrame_Legendary_Medium_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Gold_Medium_TUI": {
+      "file": "sprites/Card_PreviewFrame_Gold_Medium_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        486,
+        508
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": -5401403355889806002,
+        "name": "Card_PreviewFrame_Gold_Medium_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Diamond_Large_TUI": {
+      "file": "sprites/Card_PreviewFrame_Diamond_Large_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        728,
+        507
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": -4692148533946601621,
+        "name": "Card_PreviewFrame_Diamond_Large_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Silver_Small_TUI": {
+      "file": "sprites/Card_PreviewFrame_Silver_Small_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        246,
+        498
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": -3122055857996505866,
+        "name": "Card_PreviewFrame_Silver_Small_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Legendary_Skill_TUI": {
+      "file": "sprites/Card_PreviewFrame_Legendary_Skill_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        489,
+        460
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": -2036683556776573089,
+        "name": "Card_PreviewFrame_Legendary_Skill_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Silver_Large_TUI": {
+      "file": "sprites/Card_PreviewFrame_Silver_Large_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        730,
+        502
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": -223032751110960615,
+        "name": "Card_PreviewFrame_Silver_Large_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Legendary_Small_TUI": {
+      "file": "sprites/Card_PreviewFrame_Legendary_Small_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        246,
+        512
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": 2770197230673843121,
+        "name": "Card_PreviewFrame_Legendary_Small_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Bronze_Skill_TUI": {
+      "file": "sprites/Card_PreviewFrame_Bronze_Skill_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        390,
+        390
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": 3851734399529715507,
+        "name": "Card_PreviewFrame_Bronze_Skill_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Gold_Large_TUI": {
+      "file": "sprites/Card_PreviewFrame_Gold_Large_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        729,
+        510
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": 4017041439951744228,
+        "name": "Card_PreviewFrame_Gold_Large_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Bronze_Large_TUI": {
+      "file": "sprites/Card_PreviewFrame_Bronze_Large_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        730,
+        492
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": 4580868116514476848,
+        "name": "Card_PreviewFrame_Bronze_Large_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Diamond_Small_TUI": {
+      "file": "sprites/Card_PreviewFrame_Diamond_Small_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        246,
+        506
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": 4910116628514157093,
+        "name": "Card_PreviewFrame_Diamond_Small_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Silver_Skill_TUI": {
+      "file": "sprites/Card_PreviewFrame_Silver_Skill_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        454,
+        386
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": 5219354752546202332,
+        "name": "Card_PreviewFrame_Silver_Skill_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Silver_Medium_TUI": {
+      "file": "sprites/Card_PreviewFrame_Silver_Medium_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        486,
+        500
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": 5359521320494090015,
+        "name": "Card_PreviewFrame_Silver_Medium_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Bronze_Medium_TUI": {
+      "file": "sprites/Card_PreviewFrame_Bronze_Medium_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        486,
+        489
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": 5733764571493435896,
+        "name": "Card_PreviewFrame_Bronze_Medium_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Bronze_Small_TUI": {
+      "file": "sprites/Card_PreviewFrame_Bronze_Small_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        247,
+        490
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": 6774304537973188873,
+        "name": "Card_PreviewFrame_Bronze_Small_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Legendary_Large_TUI": {
+      "file": "sprites/Card_PreviewFrame_Legendary_Large_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        729,
+        512
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": 8126699492623286158,
+        "name": "Card_PreviewFrame_Legendary_Large_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Card_PreviewFrame_Diamond_Skill_TUI": {
+      "file": "sprites/Card_PreviewFrame_Diamond_Skill_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        466,
+        454
+      ],
+      "source": {
+        "bundle": "cardframes_assets_all.bundle",
+        "path_id": 8225406122992905801,
+        "name": "Card_PreviewFrame_Diamond_Skill_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Icon_FlatRough_KAR_TUI": {
+      "file": "sprites/Icon_FlatRough_KAR_TUI.png",
+      "border": [
+        230.0,
+        0.0,
+        230.0,
+        0.0
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "source": {
+        "bundle": "tooltips_assets_all.bundle",
+        "path_id": 2824917804719504470,
+        "name": "Icon_FlatRough_KAR_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Icon_FlatRough_DOO_TUI": {
+      "file": "sprites/Icon_FlatRough_DOO_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        253,
+        256
+      ],
+      "source": {
+        "bundle": "defaultlocalgroup_assets_icon_flatrough_doo_tui.bundle",
+        "path_id": 4728664105277879017,
+        "name": "Icon_FlatRough_DOO_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Icon_FlatRough_JUL_TUI": {
+      "file": "sprites/Icon_FlatRough_JUL_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "source": {
+        "bundle": "defaultlocalgroup_assets_icon_flatrough_jul_tui.bundle",
+        "path_id": 2915340158848667196,
+        "name": "Icon_FlatRough_JUL_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Icon_FlatRough_MAK_TUI": {
+      "file": "sprites/Icon_FlatRough_MAK_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "source": {
+        "bundle": "defaultlocalgroup_assets_icon_flatrough_mak_tui.bundle",
+        "path_id": -1186248974028132415,
+        "name": "Icon_FlatRough_MAK_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Icon_FlatRough_Monster_TUI": {
+      "file": "sprites/Icon_FlatRough_Monster_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        245,
+        256
+      ],
+      "source": {
+        "bundle": "defaultlocalgroup_assets_icon_flatrough_monster_tui.bundle",
+        "path_id": 1795129513480567253,
+        "name": "Icon_FlatRough_Monster_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Icon_FlatRough_PYG_TUI": {
+      "file": "sprites/Icon_FlatRough_PYG_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        255,
+        256
+      ],
+      "source": {
+        "bundle": "defaultlocalgroup_assets_icon_flatrough_pyg_tui.bundle",
+        "path_id": -8897452704496956816,
+        "name": "Icon_FlatRough_PYG_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Icon_FlatRough_STE_TUI": {
+      "file": "sprites/Icon_FlatRough_STE_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "source": {
+        "bundle": "defaultlocalgroup_assets_icon_flatrough_ste_tui.bundle",
+        "path_id": 180153234317206339,
+        "name": "Icon_FlatRough_STE_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Icon_FlatRough_VAN_TUI": {
+      "file": "sprites/Icon_FlatRough_VAN_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "source": {
+        "bundle": "defaultlocalgroup_assets_icon_flatrough_van_tui.bundle",
+        "path_id": -8328647434483615468,
+        "name": "Icon_FlatRough_VAN_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Icon_FlatRough_DRA_TUI": {
+      "file": "sprites/Icon_FlatRough_DRA_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "source": {
+        "bundle": "defaultlocalgroup_assets_assets_thebazaar_art_ui_icons_heros_rough_icon_flatrough_dra_tui.png.bundle",
+        "path_id": 1383548401643758175,
+        "name": "Icon_FlatRough_DRA_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Icon_Tooltip_Ammo_TUI": {
+      "file": "sprites/Icon_Tooltip_Ammo_TUI.png",
+      "size": [
+        101,
+        101
+      ],
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ppu": 200.0,
+      "source": {
+        "bundle": "defaultlocalgroup_assets_assets_thebazaar_art_ui_icons_attributestooltips_icon_tooltip_ammo_tui.png.bundle",
+        "path_id": 7721700167568780383,
+        "name": "Icon_Tooltip_Ammo_TUI"
+      }
+    },
+    "Tooltip_Bronze_Ammo_TUI": {
+      "file": "sprites/Tooltip_Bronze_Ammo_TUI.png",
+      "size": [
+        78,
+        117
+      ],
+      "border": [
+        19.0,
+        23.0,
+        19.0,
+        23.0
+      ],
+      "ppu": 100,
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 1579551973146748266,
+        "name": "Tooltip_Bronze_Ammo_TUI"
+      }
+    },
+    "Tooltip_Quest_Divider_TUI": {
+      "file": "sprites/Tooltip_Quest_Divider_TUI.png",
+      "border": [
+        31,
+        0,
+        34,
+        0
+      ],
+      "size": [
+        96,
+        24
+      ],
+      "source": {
+        "bundle": "tooltips_assets_all.bundle",
+        "path_id": -4571081641093027175,
+        "name": "Tooltip_Quest_Divider_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Quest_DividerOperator_TUI": {
+      "file": "sprites/Tooltip_Quest_DividerOperator_TUI.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        256,
+        16
+      ],
+      "source": {
+        "bundle": "tooltips_assets_all.bundle",
+        "path_id": 728548481802759771,
+        "name": "Tooltip_Quest_DividerOperator_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Quest_DividerVertical_TUI": {
+      "file": "sprites/Tooltip_Quest_DividerVertical_TUI.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        16,
+        64
+      ],
+      "source": {
+        "bundle": "tooltips_assets_all.bundle",
+        "path_id": -1101064949750732123,
+        "name": "Tooltip_Quest_DividerVertical_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Quest_Frame_TUI": {
+      "file": "sprites/Tooltip_Quest_Frame_TUI.png",
+      "border": [
+        22,
+        24,
+        3,
+        24
+      ],
+      "size": [
+        512,
+        128
+      ],
+      "source": {
+        "bundle": "defaultlocalgroup_assets_assets_thebazaar_art_ui_tooltip_quests_tooltip_quest_frame_tui.png.bundle",
+        "path_id": -5227143948978522373,
+        "name": "Tooltip_Quest_Frame_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_Quest_Lock": {
+      "file": "sprites/Tooltip_Quest_Lock.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        106,
+        128
+      ],
+      "source": {
+        "bundle": "defaultlocalgroup_assets_assets_thebazaar_art_ui_tooltip_quests_tooltip_quest_lock.png.bundle",
+        "path_id": 1646292173217088801,
+        "name": "Tooltip_Quest_Lock"
+      },
+      "ppu": 100.0
+    },
+    "Atlas_Common_BG_Center_TUI": {
+      "file": "sprites/Atlas_Common_BG_Center_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 5598303698007209494,
+        "name": "Atlas_Common_BG_Center_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Atlas_Common_Divider_02_TUI": {
+      "file": "sprites/Atlas_Common_Divider_02_TUI.png",
+      "border": [
+        50.0,
+        0.0,
+        50.0,
+        0.0
+      ],
+      "size": [
+        358,
+        58
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 6255991550309098778,
+        "name": "Atlas_Common_Divider_02_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Atlas_Page_Overlay_Darken_BlurredEdges_TUI": {
+      "file": "sprites/Atlas_Page_Overlay_Darken_BlurredEdges_TUI.png",
+      "border": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": 5571717150108599856,
+        "name": "Atlas_Page_Overlay_Darken_BlurredEdges_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Atlas_Cards_Item_Box_TUI": {
+      "file": "sprites/Atlas_Cards_Item_Box_TUI.png",
+      "border": [
+        45.0,
+        45.0,
+        45.0,
+        45.0
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "source": {
+        "bundle": "ui_sprite_atlas_assets_all.bundle",
+        "path_id": -5990002500191308220,
+        "name": "Atlas_Cards_Item_Box_TUI"
+      },
+      "ppu": 100.0
+    },
+    "Tooltip_EnchantBox_01_TUI": {
+      "file": "sprites/Tooltip_EnchantBox_01_TUI.png",
+      "border": [
+        15.0,
+        15.0,
+        15.0,
+        15.0
+      ],
+      "size": [
+        593,
+        200
+      ],
+      "source": {
+        "bundle": "tooltips_assets_all.bundle",
+        "path_id": 2778063052395890937,
+        "name": "Tooltip_EnchantBox_01_TUI"
+      },
+      "ppu": 100.0
+    }
+  },
+  "icons": {
+    "Ammo": {
+      "file": "icons/Ammo.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 259,
+        "m_Y": 149,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 10,
+        "name": "Ammo"
+      }
+    },
+    "Burn": {
+      "file": "icons/Burn.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 3,
+        "m_Y": 77,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 14,
+        "name": "Burn"
+      }
+    },
+    "Charge": {
+      "file": "icons/Charge.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 56.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 323,
+        "m_Y": 220,
+        "m_Width": 56,
+        "m_Height": 59
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 5,
+        "name": "Charge"
+      }
+    },
+    "Cooldown": {
+      "file": "icons/Cooldown.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 64,
+        "m_Y": 216,
+        "m_Width": 64,
+        "m_Height": 72
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 93,
+        "name": "Cooldown"
+      }
+    },
+    "CritChance": {
+      "file": "icons/CritChance.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 3.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 389,
+        "m_Y": 221,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 60,
+        "name": "CritChance"
+      }
+    },
+    "CurrencyGem": {
+      "file": "icons/CurrencyGem.png",
+      "metrics": {
+        "m_Width": 64.0,
+        "m_Height": 72.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 58.0,
+        "m_HorizontalAdvance": 60.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 0,
+        "m_Y": 215,
+        "m_Width": 64,
+        "m_Height": 72
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 94,
+        "name": "CurrencyGem"
+      }
+    },
+    "Damage": {
+      "file": "icons/Damage.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 47.0,
+        "m_HorizontalAdvance": 56.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 3,
+        "m_Y": 149,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 6,
+        "name": "Damage"
+      }
+    },
+    "Destroy": {
+      "file": "icons/Destroy.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 262,
+        "m_Y": 0,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 26,
+        "name": "Destroy"
+      }
+    },
+    "Fly": {
+      "file": "icons/Fly.png",
+      "metrics": {
+        "m_Width": 64.0,
+        "m_Height": 72.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 55.0,
+        "m_HorizontalAdvance": 64.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 128,
+        "m_Y": 216,
+        "m_Width": 64,
+        "m_Height": 72
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 92,
+        "name": "Fly"
+      }
+    },
+    "Freeze": {
+      "file": "icons/Freeze.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 66,
+        "m_Y": 72,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 15,
+        "name": "Freeze"
+      }
+    },
+    "Fusion": {
+      "file": "icons/Fusion.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 48.0,
+        "m_HorizontalAdvance": 56.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.100000023841858,
+      "glyph_rect": {
+        "m_X": 453,
+        "m_Y": 221,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 62,
+        "name": "Fusion"
+      }
+    },
+    "Haste": {
+      "file": "icons/Haste.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 325,
+        "m_Y": 77,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 19,
+        "name": "Haste"
+      }
+    },
+    "Health": {
+      "file": "icons/Health.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 56.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 133,
+        "m_Y": 76,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 16,
+        "name": "Health"
+      }
+    },
+    "Income": {
+      "file": "icons/Income.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": -0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 68,
+        "m_Y": 5,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 23,
+        "name": "Income"
+      }
+    },
+    "Joy": {
+      "file": "icons/Joy.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 389,
+        "m_Y": 5,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 28,
+        "name": "Joy"
+      }
+    },
+    "Lifesteal": {
+      "file": "icons/Lifesteal.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 192,
+        "m_Y": 144,
+        "m_Width": 64,
+        "m_Height": 72
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 83,
+        "name": "Lifesteal"
+      }
+    },
+    "Multicast": {
+      "file": "icons/Multicast.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 384,
+        "m_Y": 72,
+        "m_Width": 64,
+        "m_Height": 72
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 85,
+        "name": "Multicast"
+      }
+    },
+    "Poison": {
+      "file": "icons/Poison.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 133,
+        "m_Y": 5,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 24,
+        "name": "Poison"
+      }
+    },
+    "Rage": {
+      "file": "icons/Rage.png",
+      "metrics": {
+        "m_Width": 65.0,
+        "m_Height": 72.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 64.0,
+        "m_HorizontalAdvance": 72.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 326,
+        "m_Y": 10,
+        "m_Width": 49,
+        "m_Height": 55
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 57,
+        "name": "Rage"
+      }
+    },
+    "Regeneration": {
+      "file": "icons/Regeneration.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 386,
+        "m_Y": 149,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 12,
+        "name": "Regeneration"
+      }
+    },
+    "Shield": {
+      "file": "icons/Shield.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 44.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 67,
+        "m_Y": 144,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 7,
+        "name": "Shield"
+      }
+    },
+    "Slow": {
+      "file": "icons/Slow.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 453,
+        "m_Y": 6,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 29,
+        "name": "Slow"
+      }
+    },
+    "TempoSpend": {
+      "file": "icons/TempoSpend.png",
+      "metrics": {
+        "m_Width": 64.0,
+        "m_Height": 72.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 58.0,
+        "m_HorizontalAdvance": 60.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 0,
+        "m_Y": 288,
+        "m_Width": 64,
+        "m_Height": 72
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 95,
+        "name": "TempoSpend"
+      }
+    },
+    "Transform": {
+      "file": "icons/Transform.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 1.0,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 52.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 198,
+        "m_Y": 72,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 17,
+        "name": "Transform"
+      }
+    },
+    "Upgrade": {
+      "file": "icons/Upgrade.png",
+      "metrics": {
+        "m_Width": 56.0,
+        "m_Height": 58.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 46.0,
+        "m_HorizontalAdvance": 58.0
+      },
+      "m_scale": 1.0,
+      "sprite_scale": 1.0,
+      "glyph_rect": {
+        "m_X": 262,
+        "m_Y": 221,
+        "m_Width": 56,
+        "m_Height": 58
+      },
+      "source": {
+        "bundle": "fonts_assets_all.bundle",
+        "sprite_asset_path_id": -4859346131268118552,
+        "sprite_asset": "Text_Icon_Atlas_w_Shadows",
+        "texture_path_id": -6609437095476362521,
+        "glyph_index": 34,
+        "name": "Upgrade"
+      }
+    }
+  },
+  "attributes": {
+    "Ammo": {
+      "icon": "Ammo",
+      "color": "#fe8e00",
+      "source": {
+        "keyword_key": "{keyword.ammo}",
+        "text": "Ammo",
+        "attribute_keys": [
+          0,
+          1
+        ],
+        "attribute_id": 0
+      }
+    },
+    "AmmoMax": {
+      "icon": "Ammo",
+      "color": "#fe8e00",
+      "source": {
+        "keyword_key": "{keyword.ammo}",
+        "text": "Ammo",
+        "attribute_keys": [
+          0,
+          1
+        ],
+        "attribute_id": 1
+      }
+    },
+    "ReloadAmount": {
+      "icon": "Ammo",
+      "color": "#fe8e00",
+      "source": {
+        "keyword_key": "{keyword.reload}",
+        "text": "Reload",
+        "attribute_keys": [
+          2,
+          3
+        ],
+        "attribute_id": 2
+      }
+    },
+    "ReloadTargets": {
+      "icon": "Ammo",
+      "color": "#fe8e00",
+      "source": {
+        "keyword_key": "{keyword.reload}",
+        "text": "Reload",
+        "attribute_keys": [
+          2,
+          3
+        ],
+        "attribute_id": 3
+      }
+    },
+    "DamageAmount": {
+      "icon": "Damage",
+      "color": "#f3523c",
+      "source": {
+        "keyword_key": "{keyword.damage}",
+        "text": "Damage",
+        "attribute_keys": [
+          27,
+          28
+        ],
+        "attribute_id": 27
+      }
+    },
+    "DamageCrit": {
+      "icon": "Damage",
+      "color": "#f3523c",
+      "source": {
+        "keyword_key": "{keyword.damage}",
+        "text": "Damage",
+        "attribute_keys": [
+          27,
+          28
+        ],
+        "attribute_id": 28
+      }
+    },
+    "PoisonApplyAmount": {
+      "icon": "Poison",
+      "color": "#0ebe4e",
+      "source": {
+        "keyword_key": "{keyword.poison}",
+        "text": "Poison",
+        "attribute_keys": [
+          20,
+          21
+        ],
+        "attribute_id": 20
+      }
+    },
+    "PoisonRemoveAmount": {
+      "icon": "Poison",
+      "color": "#0ebe4e",
+      "source": {
+        "keyword_key": "{keyword.poison}",
+        "text": "Poison",
+        "attribute_keys": [
+          20,
+          21
+        ],
+        "attribute_id": 21
+      }
+    },
+    "Freeze": {
+      "icon": "Freeze",
+      "color": "#3ec8f8",
+      "source": {
+        "keyword_key": "{keyword.freeze}",
+        "text": "Freeze",
+        "attribute_keys": [
+          15,
+          16,
+          17
+        ],
+        "attribute_id": 15
+      }
+    },
+    "FreezeAmount": {
+      "icon": "Freeze",
+      "color": "#3ec8f8",
+      "source": {
+        "keyword_key": "{keyword.freeze}",
+        "text": "Freeze",
+        "attribute_keys": [
+          15,
+          16,
+          17
+        ],
+        "attribute_id": 16
+      }
+    },
+    "FreezeTargets": {
+      "icon": "Freeze",
+      "color": "#3ec8f8",
+      "source": {
+        "keyword_key": "{keyword.freeze}",
+        "text": "Freeze",
+        "attribute_keys": [
+          15,
+          16,
+          17
+        ],
+        "attribute_id": 17
+      }
+    },
+    "ChargeAmount": {
+      "icon": "Charge",
+      "color": "#00eac2",
+      "source": {
+        "keyword_key": "{keyword.charge}",
+        "text": "Charge",
+        "attribute_keys": [
+          6,
+          7
+        ],
+        "attribute_id": 6
+      }
+    },
+    "ChargeTargets": {
+      "icon": "Charge",
+      "color": "#00eac2",
+      "source": {
+        "keyword_key": "{keyword.charge}",
+        "text": "Charge",
+        "attribute_keys": [
+          6,
+          7
+        ],
+        "attribute_id": 7
+      }
+    },
+    "Cooldown": {
+      "icon": "Cooldown",
+      "color": "#00eac2",
+      "source": {
+        "keyword_key": "{keyword.cooldown}",
+        "text": "Cooldown",
+        "attribute_keys": [
+          4,
+          5
+        ],
+        "attribute_id": 4
+      }
+    },
+    "CooldownMax": {
+      "icon": "Cooldown",
+      "color": "#00eac2",
+      "source": {
+        "keyword_key": "{keyword.cooldown}",
+        "text": "Cooldown",
+        "attribute_keys": [
+          4,
+          5
+        ],
+        "attribute_id": 5
+      }
+    },
+    "Haste": {
+      "icon": "Haste",
+      "color": "#00eac2",
+      "source": {
+        "keyword_key": "{keyword.haste}",
+        "text": "Haste",
+        "attribute_keys": [
+          9,
+          10,
+          11
+        ],
+        "attribute_id": 9
+      }
+    },
+    "HasteAmount": {
+      "icon": "Haste",
+      "color": "#00eac2",
+      "source": {
+        "keyword_key": "{keyword.haste}",
+        "text": "Haste",
+        "attribute_keys": [
+          9,
+          10,
+          11
+        ],
+        "attribute_id": 10
+      }
+    },
+    "HasteTargets": {
+      "icon": "Haste",
+      "color": "#00eac2",
+      "source": {
+        "keyword_key": "{keyword.haste}",
+        "text": "Haste",
+        "attribute_keys": [
+          9,
+          10,
+          11
+        ],
+        "attribute_id": 11
+      }
+    },
+    "Slow": {
+      "icon": "Slow",
+      "color": "#cca06e",
+      "source": {
+        "keyword_key": "{keyword.slow}",
+        "text": "Slow",
+        "attribute_keys": [
+          12,
+          13,
+          14
+        ],
+        "attribute_id": 12
+      }
+    },
+    "SlowAmount": {
+      "icon": "Slow",
+      "color": "#cca06e",
+      "source": {
+        "keyword_key": "{keyword.slow}",
+        "text": "Slow",
+        "attribute_keys": [
+          12,
+          13,
+          14
+        ],
+        "attribute_id": 13
+      }
+    },
+    "SlowTargets": {
+      "icon": "Slow",
+      "color": "#cca06e",
+      "source": {
+        "keyword_key": "{keyword.slow}",
+        "text": "Slow",
+        "attribute_keys": [
+          12,
+          13,
+          14
+        ],
+        "attribute_id": 14
+      }
+    },
+    "CritChance": {
+      "icon": "CritChance",
+      "color": "#f5523c",
+      "source": {
+        "keyword_key": "{keyword.critchance}",
+        "text": "Crit Chance",
+        "attribute_keys": [
+          26
+        ],
+        "attribute_id": 26
+      }
+    },
+    "HealAmount": {
+      "icon": "Health",
+      "color": "#8fe931",
+      "source": {
+        "keyword_key": "{keyword.heal}",
+        "text": "Heal",
+        "attribute_keys": [
+          29,
+          30
+        ],
+        "attribute_id": 29
+      }
+    },
+    "HealCrit": {
+      "icon": "Health",
+      "color": "#8fe931",
+      "source": {
+        "keyword_key": "{keyword.heal}",
+        "text": "Heal",
+        "attribute_keys": [
+          29,
+          30
+        ],
+        "attribute_id": 30
+      }
+    },
+    "TempoCost": {
+      "icon": "Joy",
+      "color": "#cd5fe5",
+      "source": {
+        "keyword_key": "{keyword.tempo}",
+        "text": "Tempo",
+        "attribute_keys": [
+          101,
+          104
+        ],
+        "attribute_id": 101
+      }
+    },
+    "TempoApplyAmount": {
+      "icon": "Joy",
+      "color": "#cd5fe5",
+      "source": {
+        "keyword_key": "{keyword.tempo}",
+        "text": "Tempo",
+        "attribute_keys": [
+          101,
+          104
+        ],
+        "attribute_id": 104
+      }
+    },
+    "TempoRemoveAmount": {
+      "icon": "TempoSpend",
+      "color": "#cd5fe5",
+      "source": {
+        "keyword_key": "{keyword.tempospend}",
+        "text": "Tempo Spend",
+        "attribute_keys": [
+          105
+        ],
+        "attribute_id": 105
+      }
+    },
+    "ShieldApplyAmount": {
+      "icon": "Shield",
+      "color": "#f4cf21",
+      "source": {
+        "keyword_key": "{keyword.shield}",
+        "text": "Shield",
+        "attribute_keys": [
+          34,
+          35,
+          36
+        ],
+        "attribute_id": 34
+      }
+    },
+    "ShieldRemoveAmount": {
+      "icon": "Shield",
+      "color": "#f4cf21",
+      "source": {
+        "keyword_key": "{keyword.shield}",
+        "text": "Shield",
+        "attribute_keys": [
+          34,
+          35,
+          36
+        ],
+        "attribute_id": 35
+      }
+    },
+    "ShieldCrit": {
+      "icon": "Shield",
+      "color": "#f4cf21",
+      "source": {
+        "keyword_key": "{keyword.shield}",
+        "text": "Shield",
+        "attribute_keys": [
+          34,
+          35,
+          36
+        ],
+        "attribute_id": 36
+      }
+    },
+    "BurnApplyAmount": {
+      "icon": "Burn",
+      "color": "#fa943e",
+      "source": {
+        "keyword_key": "{keyword.burn}",
+        "text": "Burn",
+        "attribute_keys": [
+          18,
+          19
+        ],
+        "attribute_id": 18
+      }
+    },
+    "BurnRemoveAmount": {
+      "icon": "Burn",
+      "color": "#fa943e",
+      "source": {
+        "keyword_key": "{keyword.burn}",
+        "text": "Burn",
+        "attribute_keys": [
+          18,
+          19
+        ],
+        "attribute_id": 19
+      }
+    },
+    "RegenApplyAmount": {
+      "icon": "Regeneration",
+      "color": "#8fe930",
+      "source": {
+        "keyword_key": "{keyword.regen}",
+        "text": "Regen",
+        "attribute_keys": [
+          56
+        ],
+        "attribute_id": 56
+      }
+    },
+    "SellPrice": {
+      "icon": "Income",
+      "color": "#f5d021",
+      "source": {
+        "keyword_key": "{keyword.value}",
+        "text": "Value",
+        "attribute_keys": [
+          38
+        ],
+        "attribute_id": 38
+      }
+    },
+    "Custom_8": {
+      "icon": "",
+      "color": "#63ceec",
+      "source": {
+        "keyword_key": "{keyword.xp}",
+        "text": "XP",
+        "attribute_keys": [
+          48
+        ],
+        "attribute_id": 48
+      }
+    },
+    "Flying": {
+      "icon": "Fly",
+      "color": "#f5d021",
+      "source": {
+        "keyword_key": "{keyword.flying}",
+        "text": "Flying",
+        "attribute_keys": [
+          63,
+          64
+        ],
+        "attribute_id": 63
+      }
+    },
+    "FlyingTargets": {
+      "icon": "Fly",
+      "color": "#f5d021",
+      "source": {
+        "keyword_key": "{keyword.flying}",
+        "text": "Flying",
+        "attribute_keys": [
+          63,
+          64
+        ],
+        "attribute_id": 64
+      }
+    },
+    "Heated": {
+      "icon": "",
+      "color": "#ffa550",
+      "source": {
+        "keyword_key": "{keyword.heated}",
+        "text": "Heated",
+        "attribute_keys": [
+          90
+        ],
+        "attribute_id": 90
+      }
+    },
+    "Chilled": {
+      "icon": "",
+      "color": "#8ff5fc",
+      "source": {
+        "keyword_key": "{keyword.chilled}",
+        "text": "Chilled",
+        "attribute_keys": [
+          91
+        ],
+        "attribute_id": 91
+      }
+    },
+    "RepairTargets": {
+      "icon": "",
+      "color": "#8ffcbc",
+      "source": {
+        "keyword_key": "{keyword.repair}",
+        "text": "Repair",
+        "attribute_keys": [
+          99
+        ],
+        "attribute_id": 99
+      }
+    },
+    "RageApplyAmount": {
+      "icon": "Rage",
+      "color": "#f12261",
+      "source": {
+        "keyword_key": "{keyword.rage}",
+        "text": "Rage",
+        "attribute_keys": [
+          92
+        ],
+        "attribute_id": 92
+      }
+    },
+    "Multicast": {
+      "icon": "Multicast",
+      "color": "#f7c892",
+      "source": {
+        "keyword_key": "{keyword.multicast}",
+        "text": "Multicast",
+        "attribute_keys": [],
+        "lookup": "Text.Text matches ECardAttributeType.Multicast"
+      }
+    }
+  },
+  "keywords": {
+    "弹药": {
+      "icon": "Ammo",
+      "color": "#fe8e00",
+      "source": {
+        "keyword_key": "{keyword.ammo}",
+        "text": "Ammo",
+        "attribute_keys": [
+          0,
+          1
+        ]
+      }
+    },
+    "重新装填": {
+      "icon": "Ammo",
+      "color": "#fe8e00",
+      "source": {
+        "keyword_key": "{keyword.reload}",
+        "text": "Reload",
+        "attribute_keys": [
+          2,
+          3
+        ]
+      }
+    },
+    "伤害": {
+      "icon": "Damage",
+      "color": "#f3523c",
+      "source": {
+        "keyword_key": "{keyword.damage}",
+        "text": "Damage",
+        "attribute_keys": [
+          27,
+          28
+        ]
+      }
+    },
+    "剧毒": {
+      "icon": "Poison",
+      "color": "#0ebe4e",
+      "source": {
+        "keyword_key": "{keyword.poison}",
+        "text": "Poison",
+        "attribute_keys": [
+          20,
+          21
+        ]
+      }
+    },
+    "冻结": {
+      "icon": "Freeze",
+      "color": "#3ec8f8",
+      "source": {
+        "keyword_key": "{keyword.freeze}",
+        "text": "Freeze",
+        "attribute_keys": [
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    "充能": {
+      "icon": "Charge",
+      "color": "#00eac2",
+      "source": {
+        "keyword_key": "{keyword.charge}",
+        "text": "Charge",
+        "attribute_keys": [
+          6,
+          7
+        ]
+      }
+    },
+    "冷却": {
+      "icon": "Cooldown",
+      "color": "#00eac2",
+      "source": {
+        "keyword_key": "{keyword.cooldown}",
+        "text": "Cooldown",
+        "attribute_keys": [
+          4,
+          5
+        ]
+      }
+    },
+    "加速": {
+      "icon": "Haste",
+      "color": "#00eac2",
+      "source": {
+        "keyword_key": "{keyword.haste}",
+        "text": "Haste",
+        "attribute_keys": [
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    "减速": {
+      "icon": "Slow",
+      "color": "#cca06e",
+      "source": {
+        "keyword_key": "{keyword.slow}",
+        "text": "Slow",
+        "attribute_keys": [
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    "暴击率": {
+      "icon": "CritChance",
+      "color": "#f5523c",
+      "source": {
+        "keyword_key": "{keyword.critchance}",
+        "text": "Crit Chance",
+        "attribute_keys": [
+          26
+        ]
+      }
+    },
+    "暴击": {
+      "icon": "CritChance",
+      "color": "#f5523c",
+      "source": {
+        "keyword_key": "{keyword.crits}",
+        "text": "Crits",
+        "attribute_keys": []
+      }
+    },
+    "治疗": {
+      "icon": "Health",
+      "color": "#8fe931",
+      "source": {
+        "keyword_key": "{keyword.heal}",
+        "text": "Heal",
+        "attribute_keys": [
+          29,
+          30
+        ]
+      }
+    },
+    "生命值": {
+      "icon": "Health",
+      "color": "#8fe931",
+      "source": {
+        "keyword_key": "{keyword.health}",
+        "text": "Health",
+        "attribute_keys": []
+      }
+    },
+    "最大生命值": {
+      "icon": "Health",
+      "color": "#8fe931",
+      "source": {
+        "keyword_key": "{keyword.maxhealth}",
+        "text": "Max Health",
+        "attribute_keys": []
+      }
+    },
+    "消耗节奏": {
+      "icon": "TempoSpend",
+      "color": "#cd5fe5",
+      "source": {
+        "keyword_key": "{keyword.tempospend}",
+        "text": "Tempo Spend",
+        "attribute_keys": [
+          105
+        ]
+      }
+    },
+    "节奏": {
+      "icon": "Joy",
+      "color": "#cd5fe5",
+      "source": {
+        "keyword_key": "{keyword.tempo}",
+        "text": "Tempo",
+        "attribute_keys": [
+          101,
+          104
+        ]
+      }
+    },
+    "护盾": {
+      "icon": "Shield",
+      "color": "#f4cf21",
+      "source": {
+        "keyword_key": "{keyword.shield}",
+        "text": "Shield",
+        "attribute_keys": [
+          34,
+          35,
+          36
+        ]
+      }
+    },
+    "灼烧": {
+      "icon": "Burn",
+      "color": "#fa943e",
+      "source": {
+        "keyword_key": "{keyword.burn}",
+        "text": "Burn",
+        "attribute_keys": [
+          18,
+          19
+        ]
+      }
+    },
+    "生命再生": {
+      "icon": "Regeneration",
+      "color": "#8fe930",
+      "source": {
+        "keyword_key": "{keyword.regen}",
+        "text": "Regen",
+        "attribute_keys": [
+          56
+        ]
+      }
+    },
+    "价值": {
+      "icon": "Income",
+      "color": "#f5d021",
+      "source": {
+        "keyword_key": "{keyword.value}",
+        "text": "Value",
+        "attribute_keys": [
+          38
+        ]
+      }
+    },
+    "收入": {
+      "icon": "Income",
+      "color": "#f5d021",
+      "source": {
+        "keyword_key": "{keyword.income}",
+        "text": "Income",
+        "attribute_keys": []
+      }
+    },
+    "经验值": {
+      "icon": "",
+      "color": "#63ceec",
+      "source": {
+        "keyword_key": "{keyword.xp}",
+        "text": "XP",
+        "attribute_keys": [
+          48
+        ]
+      }
+    },
+    "工具": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.tool}",
+        "text": "Tool",
+        "attribute_keys": []
+      }
+    },
+    "食物": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.food}",
+        "text": "Food",
+        "attribute_keys": []
+      }
+    },
+    "炉灶": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.stove}",
+        "text": "Stove",
+        "attribute_keys": []
+      }
+    },
+    "冷藏箱": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.cooler}",
+        "text": "Cooler",
+        "attribute_keys": []
+      }
+    },
+    "武器": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.weapon}",
+        "text": "Weapon",
+        "attribute_keys": []
+      }
+    },
+    "水系": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.aquatic}",
+        "text": "Aquatic",
+        "attribute_keys": []
+      }
+    },
+    "地产": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.property}",
+        "text": "Property",
+        "attribute_keys": []
+      }
+    },
+    "伙伴": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.friend}",
+        "text": "Friend",
+        "attribute_keys": []
+      }
+    },
+    "载具": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.vehicle}",
+        "text": "Vehicle",
+        "attribute_keys": []
+      }
+    },
+    "科技": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.tech}",
+        "text": "Tech",
+        "attribute_keys": []
+      }
+    },
+    "射线（鳐）": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.ray}",
+        "text": "Ray",
+        "attribute_keys": []
+      }
+    },
+    "射线": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.rays}",
+        "text": "Rays",
+        "attribute_keys": []
+      }
+    },
+    "恐龙": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.dinosaur}",
+        "text": "Dinosaur",
+        "attribute_keys": []
+      }
+    },
+    "玩具": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.toy}",
+        "text": "Toy",
+        "attribute_keys": []
+      }
+    },
+    "乐器": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.instrument}",
+        "text": "Instrument",
+        "attribute_keys": []
+      }
+    },
+    "巨龙": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.dragon}",
+        "text": "Dragon",
+        "attribute_keys": []
+      }
+    },
+    "材料": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.ingredient}",
+        "text": "Ingredient",
+        "attribute_keys": []
+      }
+    },
+    "遗物": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.relic}",
+        "text": "Relic",
+        "attribute_keys": []
+      }
+    },
+    "服饰": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.apparel}",
+        "text": "Apparel",
+        "attribute_keys": []
+      }
+    },
+    "战利品": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.loot}",
+        "text": "Loot",
+        "attribute_keys": []
+      }
+    },
+    "核心": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.core}",
+        "text": "Core",
+        "attribute_keys": []
+      }
+    },
+    "药水": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.potion}",
+        "text": "Potion",
+        "attribute_keys": []
+      }
+    },
+    "原料": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.reagent}",
+        "text": "Reagent",
+        "attribute_keys": []
+      }
+    },
+    "转化": {
+      "icon": "Transform",
+      "color": "#5ae6e9",
+      "source": {
+        "keyword_key": "{keyword.transform}",
+        "text": "Transform",
+        "attribute_keys": []
+      }
+    },
+    "多重释放": {
+      "icon": "Multicast",
+      "color": "#f7c892",
+      "source": {
+        "keyword_key": "{keyword.multicast}",
+        "text": "Multicast",
+        "attribute_keys": []
+      }
+    },
+    "吸血": {
+      "icon": "Lifesteal",
+      "color": "#bd3e7a",
+      "source": {
+        "keyword_key": "{keyword.lifesteal}",
+        "text": "Lifesteal",
+        "attribute_keys": []
+      }
+    },
+    "摧毁": {
+      "icon": "Destroy",
+      "color": "#c52c41",
+      "source": {
+        "keyword_key": "{keyword.destroy}",
+        "text": "Destroy",
+        "attribute_keys": []
+      }
+    },
+    "毁灭": {
+      "icon": "Destroy",
+      "color": "#c52c41",
+      "source": {
+        "keyword_key": "{keyword.destroy}",
+        "text": "Destroy",
+        "attribute_keys": []
+      }
+    },
+    "飞行": {
+      "icon": "Fly",
+      "color": "#f5d021",
+      "source": {
+        "keyword_key": "{keyword.flying}",
+        "text": "Flying",
+        "attribute_keys": [
+          63,
+          64
+        ]
+      }
+    },
+    "无人机（雄蜂）": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.drone}",
+        "text": "Drone",
+        "attribute_keys": []
+      }
+    },
+    "地图": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.map}",
+        "text": "Map",
+        "attribute_keys": []
+      }
+    },
+    "钥匙": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.key}",
+        "text": "Key",
+        "attribute_keys": []
+      }
+    },
+    "升级": {
+      "icon": "Upgrade",
+      "color": "#b3e4e5",
+      "source": {
+        "keyword_key": "{keyword.upgrade}",
+        "text": "Upgrade",
+        "attribute_keys": []
+      }
+    },
+    "附魔": {
+      "icon": "",
+      "color": "#ffcd92",
+      "source": {
+        "keyword_key": "{keyword.enchant}",
+        "text": "Enchant",
+        "attribute_keys": []
+      }
+    },
+    "高温时:": {
+      "icon": "",
+      "color": "#ffa550",
+      "source": {
+        "keyword_key": "{keyword.heated}",
+        "text": "Heated",
+        "attribute_keys": [
+          90
+        ]
+      }
+    },
+    "高温时：": {
+      "icon": "",
+      "color": "#ffa550",
+      "source": {
+        "keyword_key": "{keyword.heated}",
+        "text": "Heated",
+        "attribute_keys": [
+          90
+        ]
+      }
+    },
+    "霜冻时:": {
+      "icon": "",
+      "color": "#8ff5fc",
+      "source": {
+        "keyword_key": "{keyword.chilled}",
+        "text": "Chilled",
+        "attribute_keys": [
+          91
+        ]
+      }
+    },
+    "霜冻时：": {
+      "icon": "",
+      "color": "#8ff5fc",
+      "source": {
+        "keyword_key": "{keyword.chilled}",
+        "text": "Chilled",
+        "attribute_keys": [
+          91
+        ]
+      }
+    },
+    "修复": {
+      "icon": "",
+      "color": "#8ffcbc",
+      "source": {
+        "keyword_key": "{keyword.repair}",
+        "text": "Repair",
+        "attribute_keys": [
+          99
+        ]
+      }
+    },
+    "怒火": {
+      "icon": "Rage",
+      "color": "#f12261",
+      "source": {
+        "keyword_key": "{keyword.rage}",
+        "text": "Rage",
+        "attribute_keys": [
+          92
+        ]
+      }
+    },
+    "暴怒": {
+      "icon": "",
+      "color": "#f12261",
+      "source": {
+        "keyword_key": "{keyword.enraged}",
+        "text": "Enraged",
+        "attribute_keys": []
+      }
+    },
+    "陷阱": {
+      "icon": "",
+      "color": "#98a8fe",
+      "source": {
+        "keyword_key": "{keyword.trap}",
+        "text": "Trap",
+        "attribute_keys": []
+      }
+    }
+  },
+  "number": {
+    "atlas": "number/BazaarNumbers_Regular_SDF.png",
+    "file": "number/data.json",
+    "glyphs": [
+      {
+        "m_Index": 3,
+        "m_Metrics": {
+          "m_Width": 0.0,
+          "m_Height": 0.0,
+          "m_HorizontalBearingX": 0.0,
+          "m_HorizontalBearingY": 0.0,
+          "m_HorizontalAdvance": 16.203125
+        },
+        "m_GlyphRect": {
+          "m_X": 0,
+          "m_Y": 0,
+          "m_Width": 0,
+          "m_Height": 0
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 4,
+        "m_Metrics": {
+          "m_Width": 38.640625,
+          "m_Height": 44.453125,
+          "m_HorizontalBearingX": 1.625,
+          "m_HorizontalBearingY": 43.5,
+          "m_HorizontalAdvance": 42.0
+        },
+        "m_GlyphRect": {
+          "m_X": 130,
+          "m_Y": 31,
+          "m_Width": 40,
+          "m_Height": 45
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 5,
+        "m_Metrics": {
+          "m_Width": 15.0,
+          "m_Height": 50.8125,
+          "m_HorizontalBearingX": 1.265625,
+          "m_HorizontalBearingY": 44.875,
+          "m_HorizontalAdvance": 17.765625
+        },
+        "m_GlyphRect": {
+          "m_X": 124,
+          "m_Y": 143,
+          "m_Width": 16,
+          "m_Height": 51
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 6,
+        "m_Metrics": {
+          "m_Width": 15.0,
+          "m_Height": 50.8125,
+          "m_HorizontalBearingX": 2.28125,
+          "m_HorizontalBearingY": 44.875,
+          "m_HorizontalAdvance": 20.21875
+        },
+        "m_GlyphRect": {
+          "m_X": 201,
+          "m_Y": 137,
+          "m_Width": 16,
+          "m_Height": 51
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 7,
+        "m_Metrics": {
+          "m_Width": 23.640625,
+          "m_Height": 22.3125,
+          "m_HorizontalBearingX": 0.65625,
+          "m_HorizontalBearingY": 32.15625,
+          "m_HorizontalAdvance": 26.34375
+        },
+        "m_GlyphRect": {
+          "m_X": 31,
+          "m_Y": 452,
+          "m_Width": 25,
+          "m_Height": 24
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 8,
+        "m_Metrics": {
+          "m_Width": 5.28125,
+          "m_Height": 7.859375,
+          "m_HorizontalBearingX": 0.953125,
+          "m_HorizontalBearingY": 5.09375,
+          "m_HorizontalAdvance": 7.203125
+        },
+        "m_GlyphRect": {
+          "m_X": 201,
+          "m_Y": 464,
+          "m_Width": 7,
+          "m_Height": 9
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 9,
+        "m_Metrics": {
+          "m_Width": 23.640625,
+          "m_Height": 5.28125,
+          "m_HorizontalBearingX": 0.65625,
+          "m_HorizontalBearingY": 23.640625,
+          "m_HorizontalAdvance": 26.34375
+        },
+        "m_GlyphRect": {
+          "m_X": 456,
+          "m_Y": 126,
+          "m_Width": 25,
+          "m_Height": 6
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 10,
+        "m_Metrics": {
+          "m_Width": 5.28125,
+          "m_Height": 5.28125,
+          "m_HorizontalBearingX": 0.953125,
+          "m_HorizontalBearingY": 5.28125,
+          "m_HorizontalAdvance": 7.203125
+        },
+        "m_GlyphRect": {
+          "m_X": 269,
+          "m_Y": 464,
+          "m_Width": 7,
+          "m_Height": 6
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 11,
+        "m_Metrics": {
+          "m_Width": 36.296875,
+          "m_Height": 50.640625,
+          "m_HorizontalBearingX": 2.765625,
+          "m_HorizontalBearingY": 44.875,
+          "m_HorizontalAdvance": 41.515625
+        },
+        "m_GlyphRect": {
+          "m_X": 31,
+          "m_Y": 31,
+          "m_Width": 38,
+          "m_Height": 51
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 12,
+        "m_Metrics": {
+          "m_Width": 26.234375,
+          "m_Height": 42.0,
+          "m_HorizontalBearingX": 2.453125,
+          "m_HorizontalBearingY": 42.0,
+          "m_HorizontalAdvance": 31.5625
+        },
+        "m_GlyphRect": {
+          "m_X": 123,
+          "m_Y": 255,
+          "m_Width": 27,
+          "m_Height": 42
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 13,
+        "m_Metrics": {
+          "m_Width": 11.8125,
+          "m_Height": 42.0,
+          "m_HorizontalBearingX": 1.6875,
+          "m_HorizontalBearingY": 42.0,
+          "m_HorizontalAdvance": 16.734375
+        },
+        "m_GlyphRect": {
+          "m_X": 300,
+          "m_Y": 332,
+          "m_Width": 13,
+          "m_Height": 42
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 14,
+        "m_Metrics": {
+          "m_Width": 29.515625,
+          "m_Height": 42.0,
+          "m_HorizontalBearingX": 1.6875,
+          "m_HorizontalBearingY": 42.0,
+          "m_HorizontalAdvance": 32.8125
+        },
+        "m_GlyphRect": {
+          "m_X": 31,
+          "m_Y": 246,
+          "m_Width": 31,
+          "m_Height": 42
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 15,
+        "m_Metrics": {
+          "m_Width": 26.9375,
+          "m_Height": 42.0,
+          "m_HorizontalBearingX": 1.625,
+          "m_HorizontalBearingY": 42.0,
+          "m_HorizontalAdvance": 30.953125
+        },
+        "m_GlyphRect": {
+          "m_X": 122,
+          "m_Y": 358,
+          "m_Width": 28,
+          "m_Height": 42
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 16,
+        "m_Metrics": {
+          "m_Width": 28.984375,
+          "m_Height": 42.0,
+          "m_HorizontalBearingX": 1.140625,
+          "m_HorizontalBearingY": 42.0,
+          "m_HorizontalAdvance": 31.203125
+        },
+        "m_GlyphRect": {
+          "m_X": 31,
+          "m_Y": 349,
+          "m_Width": 30,
+          "m_Height": 42
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 17,
+        "m_Metrics": {
+          "m_Width": 26.21875,
+          "m_Height": 42.0,
+          "m_HorizontalBearingX": 1.984375,
+          "m_HorizontalBearingY": 42.0,
+          "m_HorizontalAdvance": 30.953125
+        },
+        "m_GlyphRect": {
+          "m_X": 278,
+          "m_Y": 126,
+          "m_Width": 28,
+          "m_Height": 42
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 18,
+        "m_Metrics": {
+          "m_Width": 26.21875,
+          "m_Height": 42.0,
+          "m_HorizontalBearingX": 1.921875,
+          "m_HorizontalBearingY": 42.0,
+          "m_HorizontalAdvance": 30.125
+        },
+        "m_GlyphRect": {
+          "m_X": 367,
+          "m_Y": 126,
+          "m_Width": 28,
+          "m_Height": 42
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 19,
+        "m_Metrics": {
+          "m_Width": 30.78125,
+          "m_Height": 42.0,
+          "m_HorizontalBearingX": 1.3125,
+          "m_HorizontalBearingY": 42.0,
+          "m_HorizontalAdvance": 33.421875
+        },
+        "m_GlyphRect": {
+          "m_X": 31,
+          "m_Y": 143,
+          "m_Width": 32,
+          "m_Height": 42
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 20,
+        "m_Metrics": {
+          "m_Width": 26.890625,
+          "m_Height": 42.0,
+          "m_HorizontalBearingX": 2.453125,
+          "m_HorizontalBearingY": 42.0,
+          "m_HorizontalAdvance": 31.734375
+        },
+        "m_GlyphRect": {
+          "m_X": 211,
+          "m_Y": 361,
+          "m_Width": 28,
+          "m_Height": 42
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 21,
+        "m_Metrics": {
+          "m_Width": 26.21875,
+          "m_Height": 42.0,
+          "m_HorizontalBearingX": 2.578125,
+          "m_HorizontalBearingY": 42.0,
+          "m_HorizontalAdvance": 31.375
+        },
+        "m_GlyphRect": {
+          "m_X": 287,
+          "m_Y": 229,
+          "m_Width": 27,
+          "m_Height": 42
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 22,
+        "m_Metrics": {
+          "m_Width": 5.28125,
+          "m_Height": 21.0,
+          "m_HorizontalBearingX": 0.953125,
+          "m_HorizontalBearingY": 21.0,
+          "m_HorizontalAdvance": 7.203125
+        },
+        "m_GlyphRect": {
+          "m_X": 442,
+          "m_Y": 341,
+          "m_Width": 7,
+          "m_Height": 21
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 23,
+        "m_Metrics": {
+          "m_Width": 5.28125,
+          "m_Height": 23.578125,
+          "m_HorizontalBearingX": 0.953125,
+          "m_HorizontalBearingY": 21.0,
+          "m_HorizontalAdvance": 7.203125
+        },
+        "m_GlyphRect": {
+          "m_X": 374,
+          "m_Y": 341,
+          "m_Width": 7,
+          "m_Height": 24
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 24,
+        "m_Metrics": {
+          "m_Width": 22.328125,
+          "m_Height": 17.03125,
+          "m_HorizontalBearingX": 1.3125,
+          "m_HorizontalBearingY": 29.515625,
+          "m_HorizontalAdvance": 26.34375
+        },
+        "m_GlyphRect": {
+          "m_X": 117,
+          "m_Y": 461,
+          "m_Width": 23,
+          "m_Height": 18
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 25,
+        "m_Metrics": {
+          "m_Width": 29.890625,
+          "m_Height": 33.421875,
+          "m_HorizontalBearingX": 2.09375,
+          "m_HorizontalBearingY": 36.65625,
+          "m_HorizontalAdvance": 33.84375
+        },
+        "m_GlyphRect": {
+          "m_X": 451,
+          "m_Y": 229,
+          "m_Width": 30,
+          "m_Height": 34
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 26,
+        "m_Metrics": {
+          "m_Width": 32.46875,
+          "m_Height": 33.359375,
+          "m_HorizontalBearingX": 1.796875,
+          "m_HorizontalBearingY": 36.546875,
+          "m_HorizontalAdvance": 36.0
+        },
+        "m_GlyphRect": {
+          "m_X": 333,
+          "m_Y": 31,
+          "m_Width": 34,
+          "m_Height": 34
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 27,
+        "m_Metrics": {
+          "m_Width": 39.953125,
+          "m_Height": 33.359375,
+          "m_HorizontalBearingX": 0.90625,
+          "m_HorizontalBearingY": 36.546875,
+          "m_HorizontalAdvance": 42.125
+        },
+        "m_GlyphRect": {
+          "m_X": 231,
+          "m_Y": 31,
+          "m_Width": 41,
+          "m_Height": 34
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 28,
+        "m_Metrics": {
+          "m_Width": 31.5,
+          "m_Height": 33.421875,
+          "m_HorizontalBearingX": 2.046875,
+          "m_HorizontalBearingY": 36.71875,
+          "m_HorizontalAdvance": 35.28125
+        },
+        "m_GlyphRect": {
+          "m_X": 428,
+          "m_Y": 31,
+          "m_Width": 32,
+          "m_Height": 34
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 29,
+        "m_Metrics": {
+          "m_Width": 13.921875,
+          "m_Height": 50.75,
+          "m_HorizontalBearingX": 1.140625,
+          "m_HorizontalBearingY": 44.875,
+          "m_HorizontalAdvance": 16.4375
+        },
+        "m_GlyphRect": {
+          "m_X": 211,
+          "m_Y": 249,
+          "m_Width": 15,
+          "m_Height": 51
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      },
+      {
+        "m_Index": 30,
+        "m_Metrics": {
+          "m_Width": 13.921875,
+          "m_Height": 50.75,
+          "m_HorizontalBearingX": 1.140625,
+          "m_HorizontalBearingY": 44.875,
+          "m_HorizontalAdvance": 16.3125
+        },
+        "m_GlyphRect": {
+          "m_X": 375,
+          "m_Y": 229,
+          "m_Width": 15,
+          "m_Height": 51
+        },
+        "m_Scale": 1.0,
+        "m_AtlasIndex": 0,
+        "m_ClassDefinitionType": 0
+      }
+    ],
+    "characters": [
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 32,
+        "m_GlyphIndex": 3,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 37,
+        "m_GlyphIndex": 4,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 40,
+        "m_GlyphIndex": 5,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 41,
+        "m_GlyphIndex": 6,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 43,
+        "m_GlyphIndex": 7,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 44,
+        "m_GlyphIndex": 8,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 45,
+        "m_GlyphIndex": 9,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 46,
+        "m_GlyphIndex": 10,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 47,
+        "m_GlyphIndex": 11,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 48,
+        "m_GlyphIndex": 12,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 49,
+        "m_GlyphIndex": 13,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 50,
+        "m_GlyphIndex": 14,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 51,
+        "m_GlyphIndex": 15,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 52,
+        "m_GlyphIndex": 16,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 53,
+        "m_GlyphIndex": 17,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 54,
+        "m_GlyphIndex": 18,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 55,
+        "m_GlyphIndex": 19,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 56,
+        "m_GlyphIndex": 20,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 57,
+        "m_GlyphIndex": 21,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 58,
+        "m_GlyphIndex": 22,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 59,
+        "m_GlyphIndex": 23,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 61,
+        "m_GlyphIndex": 24,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 66,
+        "m_GlyphIndex": 25,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 75,
+        "m_GlyphIndex": 26,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 77,
+        "m_GlyphIndex": 27,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 84,
+        "m_GlyphIndex": 28,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 91,
+        "m_GlyphIndex": 29,
+        "m_Scale": 1.0
+      },
+      {
+        "m_ElementType": 1,
+        "m_Unicode": 93,
+        "m_GlyphIndex": 30,
+        "m_Scale": 1.0
+      }
+    ],
+    "face": {
+      "m_FaceIndex": 0,
+      "m_FamilyName": "Bazaar Numbers",
+      "m_StyleName": "Regular",
+      "m_PointSize": 60.0,
+      "m_Scale": 1.0,
+      "m_UnitsPerEM": 1000,
+      "m_LineHeight": 66.0,
+      "m_AscentLine": 45.0,
+      "m_CapLine": 0.0,
+      "m_MeanLine": 0.0,
+      "m_Baseline": 0.0,
+      "m_DescentLine": -15.000000953674316,
+      "m_SuperscriptOffset": 45.0,
+      "m_SuperscriptSize": 0.5,
+      "m_SubscriptOffset": -15.000000953674316,
+      "m_SubscriptSize": 0.5,
+      "m_UnderlineOffset": -7.500000476837158,
+      "m_UnderlineThickness": 3.0,
+      "m_StrikethroughOffset": 0.0,
+      "m_StrikethroughThickness": 3.0,
+      "m_TabWidth": 16.0
+    },
+    "material": {
+      "m_Name": "BazaarNumbers_Regular_SDF_OutlineTooltip_M",
+      "m_Shader": {
+        "m_FileID": 10,
+        "m_PathID": 683148379888368288
+      },
+      "m_ValidKeywords": [
+        "UNDERLAY_ON"
+      ],
+      "m_InvalidKeywords": [],
+      "m_LightmapFlags": 4,
+      "m_EnableInstancingVariants": false,
+      "m_DoubleSidedGI": false,
+      "m_CustomRenderQueue": -1,
+      "stringTagMap": [],
+      "disabledShaderPasses": [],
+      "m_SavedProperties": {
+        "m_TexEnvs": [
+          [
+            "_BumpMap",
+            {
+              "m_Texture": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "m_Scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "m_Offset": {
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          [
+            "_Cube",
+            {
+              "m_Texture": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "m_Scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "m_Offset": {
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          [
+            "_FaceTex",
+            {
+              "m_Texture": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "m_Scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "m_Offset": {
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          [
+            "_MainTex",
+            {
+              "m_Texture": {
+                "m_FileID": 3,
+                "m_PathID": 1332800278658541877
+              },
+              "m_Scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "m_Offset": {
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          [
+            "_OutlineTex",
+            {
+              "m_Texture": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "m_Scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "m_Offset": {
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ]
+        ],
+        "m_Ints": [],
+        "m_Floats": [
+          [
+            "_Ambient",
+            0.5
+          ],
+          [
+            "_Bevel",
+            0.5
+          ],
+          [
+            "_BevelClamp",
+            0.0
+          ],
+          [
+            "_BevelOffset",
+            0.0
+          ],
+          [
+            "_BevelRoundness",
+            0.0
+          ],
+          [
+            "_BevelWidth",
+            0.0
+          ],
+          [
+            "_BumpFace",
+            0.0
+          ],
+          [
+            "_BumpOutline",
+            0.0
+          ],
+          [
+            "_ColorMask",
+            15.0
+          ],
+          [
+            "_CullMode",
+            0.0
+          ],
+          [
+            "_Diffuse",
+            0.5
+          ],
+          [
+            "_FaceDilate",
+            0.05999999865889549
+          ],
+          [
+            "_FaceUVSpeedX",
+            0.0
+          ],
+          [
+            "_FaceUVSpeedY",
+            0.0
+          ],
+          [
+            "_GlowInner",
+            0.05000000074505806
+          ],
+          [
+            "_GlowOffset",
+            0.0
+          ],
+          [
+            "_GlowOuter",
+            0.05000000074505806
+          ],
+          [
+            "_GlowPower",
+            0.75
+          ],
+          [
+            "_GradientScale",
+            31.0
+          ],
+          [
+            "_LightAngle",
+            3.1415998935699463
+          ],
+          [
+            "_MaskSoftnessX",
+            0.0
+          ],
+          [
+            "_MaskSoftnessY",
+            0.0
+          ],
+          [
+            "_OutlineSoftness",
+            0.0
+          ],
+          [
+            "_OutlineUVSpeedX",
+            0.0
+          ],
+          [
+            "_OutlineUVSpeedY",
+            0.0
+          ],
+          [
+            "_OutlineWidth",
+            0.03700000047683716
+          ],
+          [
+            "_PerspectiveFilter",
+            0.875
+          ],
+          [
+            "_Reflectivity",
+            10.0
+          ],
+          [
+            "_ScaleRatioA",
+            0.9677419066429138
+          ],
+          [
+            "_ScaleRatioB",
+            0.8854839205741882
+          ],
+          [
+            "_ScaleRatioC",
+            0.8854839205741882
+          ],
+          [
+            "_ScaleX",
+            1.0
+          ],
+          [
+            "_ScaleY",
+            1.0
+          ],
+          [
+            "_ShaderFlags",
+            0.0
+          ],
+          [
+            "_Sharpness",
+            0.0
+          ],
+          [
+            "_SpecularPower",
+            2.0
+          ],
+          [
+            "_Stencil",
+            0.0
+          ],
+          [
+            "_StencilComp",
+            8.0
+          ],
+          [
+            "_StencilOp",
+            0.0
+          ],
+          [
+            "_StencilReadMask",
+            255.0
+          ],
+          [
+            "_StencilWriteMask",
+            255.0
+          ],
+          [
+            "_TextureHeight",
+            512.0
+          ],
+          [
+            "_TextureWidth",
+            512.0
+          ],
+          [
+            "_UnderlayDilate",
+            0.008999999612569809
+          ],
+          [
+            "_UnderlayOffsetX",
+            0.10499999672174454
+          ],
+          [
+            "_UnderlayOffsetY",
+            -0.12099999934434891
+          ],
+          [
+            "_UnderlaySoftness",
+            0.0
+          ],
+          [
+            "_VertexOffsetX",
+            0.0
+          ],
+          [
+            "_VertexOffsetY",
+            0.0
+          ],
+          [
+            "_WeightBold",
+            0.10000000149011612
+          ],
+          [
+            "_WeightNormal",
+            0.0
+          ]
+        ],
+        "m_Colors": [
+          [
+            "_ClipRect",
+            {
+              "r": -32767.0,
+              "g": -32767.0,
+              "b": 32767.0,
+              "a": 32767.0
+            }
+          ],
+          [
+            "_EnvMatrixRotation",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 0.0
+            }
+          ],
+          [
+            "_FaceColor",
+            {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          ],
+          [
+            "_GlowColor",
+            {
+              "r": 0.0,
+              "g": 1.0,
+              "b": 0.0,
+              "a": 0.5
+            }
+          ],
+          [
+            "_MaskCoord",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 32767.0,
+              "a": 32767.0
+            }
+          ],
+          [
+            "_OutlineColor",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 1.0
+            }
+          ],
+          [
+            "_ReflectFaceColor",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 1.0
+            }
+          ],
+          [
+            "_ReflectOutlineColor",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 1.0
+            }
+          ],
+          [
+            "_SpecularColor",
+            {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          ],
+          [
+            "_UnderlayColor",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 0.8745098114013672
+            }
+          ]
+        ]
+      },
+      "m_BuildTextureStacks": []
+    },
+    "source": {
+      "bundle": "fonts_assets_all.bundle",
+      "font_path_id": -2438212282589189835,
+      "material_bundle": "tooltips_assets_all.bundle",
+      "material_path_id": 1860050802063975187
+    }
+  },
+  "fonts": {
+    "body": "fonts/NotoSansSC-Bold.ttf",
+    "title": "fonts/NotoSerifSC-SemiBold.ttf"
+  },
+  "bodyFaceInfo": {
+    "m_FaceIndex": 0,
+    "m_FamilyName": "Noto Sans",
+    "m_StyleName": "Bold",
+    "m_PointSize": 64.0,
+    "m_Scale": 1.0,
+    "m_UnitsPerEM": 1000,
+    "m_LineHeight": 87.16799926757812,
+    "m_AscentLine": 68.41600036621094,
+    "m_CapLine": 46.0,
+    "m_MeanLine": 35.0,
+    "m_Baseline": 0.0,
+    "m_DescentLine": -18.75200080871582,
+    "m_SuperscriptOffset": 68.41600036621094,
+    "m_SuperscriptSize": 0.5,
+    "m_SubscriptOffset": -18.75200080871582,
+    "m_SubscriptSize": 0.5,
+    "m_UnderlineOffset": -8.0,
+    "m_UnderlineThickness": 3.200000047683716,
+    "m_StrikethroughOffset": 14.0,
+    "m_StrikethroughThickness": 3.200000047683716,
+    "m_TabWidth": 17.0
+  },
+  "typography": {
+    "iconScale": 1.45,
+    "voffset": -4,
+    "spriteFace": {
+      "m_FaceIndex": 0,
+      "m_FamilyName": "",
+      "m_StyleName": "",
+      "m_PointSize": 0.0,
+      "m_Scale": 0.0,
+      "m_UnitsPerEM": 0,
+      "m_LineHeight": 0.0,
+      "m_AscentLine": 0.0,
+      "m_CapLine": 0.0,
+      "m_MeanLine": 0.0,
+      "m_Baseline": 0.0,
+      "m_DescentLine": 0.0,
+      "m_SuperscriptOffset": 0.0,
+      "m_SuperscriptSize": 0.0,
+      "m_SubscriptOffset": 0.0,
+      "m_SubscriptSize": 0.0,
+      "m_UnderlineOffset": 0.0,
+      "m_UnderlineThickness": 0.0,
+      "m_StrikethroughOffset": 0.0,
+      "m_StrikethroughThickness": 0.0,
+      "m_TabWidth": 0.0
+    }
+  },
+  "heroes": {
+    "卡诺克": "sprites/Icon_FlatRough_KAR_TUI.png",
+    "杜利": "sprites/Icon_FlatRough_DOO_TUI.png",
+    "朱尔斯": "sprites/Icon_FlatRough_JUL_TUI.png",
+    "马克": "sprites/Icon_FlatRough_MAK_TUI.png",
+    "中立": "sprites/Icon_FlatRough_Monster_TUI.png",
+    "皮格马利翁": "sprites/Icon_FlatRough_PYG_TUI.png",
+    "斯黛尔": "sprites/Icon_FlatRough_STE_TUI.png",
+    "瓦内莎": "sprites/Icon_FlatRough_VAN_TUI.png",
+    "双龙": "sprites/Icon_FlatRough_DRA_TUI.png"
+  },
+  "heroTint": [
+    0.6196078431372549,
+    0.3843137254901961,
+    0.08627450980392157,
+    0.6196078431372549
+  ],
+  "heroSize": [
+    90,
+    90
+  ],
+  "layers": {
+    "canvas": {
+      "width": 747,
+      "headerFontSize": 58,
+      "bodyFontSize": 39,
+      "bodyCharacterSpacing": -2,
+      "headerCharacterSpacing": -1.5,
+      "keywordLineHeightEm": 1.6,
+      "activeClockPadding": 190,
+      "activePadding": 85,
+      "headerPadding": [
+        60,
+        48,
+        18,
+        23
+      ],
+      "activePrefabPadding": [
+        185,
+        60,
+        25,
+        25
+      ],
+      "passivePadding": [
+        30,
+        30,
+        35,
+        45
+      ],
+      "mainSpacing": -5,
+      "activeSpacing": 4
+    },
+    "main": {
+      "name": "Main_Background",
+      "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Main_Background",
+      "sprite": "Tooltip_Mask_TUI",
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "type": 1,
+      "multiplier": 1.0,
+      "preserveAspect": 0,
+      "rect": {
+        "m_AnchorMin": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_AnchorMax": {
+          "x": 1.0,
+          "y": 1.0
+        },
+        "m_AnchoredPosition": {
+          "x": -1.50006103515625,
+          "y": 0.0
+        },
+        "m_SizeDelta": {
+          "x": -29.0,
+          "y": 0.0
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "m_LocalRotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "m_LocalScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "source": {
+        "bundle": "tooltips_assets_all.bundle",
+        "image_path_id": "4952228457657501876"
+      },
+      "mask": "Tooltip_Mask_TUI",
+      "children": [
+        {
+          "name": "Main_Background",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Main_Background/Main_Background",
+          "sprite": "Tooltip_BG_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "type": 2,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_AnchorMax": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_AnchoredPosition": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_SizeDelta": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_Pivot": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "9217368266646784180"
+          }
+        },
+        {
+          "name": "Main_Tier_Overlay",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Main_Background/Main_Tier_Overlay",
+          "sprite": "Tooltip_Bronze_Gradient_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "type": 1,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_AnchorMax": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_AnchoredPosition": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_SizeDelta": {
+              "x": 0.0,
+              "y": 130.0
+            },
+            "m_Pivot": {
+              "x": 0.5,
+              "y": 1.0
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "-440813221825967948"
+          }
+        },
+        {
+          "name": "Main_Bloom_Overlay",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Main_Background/Main_Bloom_Overlay",
+          "sprite": "Tooltip_BG_Overlay_Bloom_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 0.3686274588108063
+          },
+          "type": 0,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "m_AnchorMax": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "m_AnchoredPosition": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_SizeDelta": {
+              "x": 1200.0,
+              "y": 900.0
+            },
+            "m_Pivot": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "-4557578823215118156"
+          }
+        },
+        {
+          "name": "Main_Shadow_Overlay_TL",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Main_Background/Main_Shadow_Overlay_TL",
+          "sprite": "Tooltip_BG_Overlay_Shadow_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 0.5686274766921997
+          },
+          "type": 0,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_AnchorMax": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_AnchoredPosition": {
+              "x": -104.72000122070312,
+              "y": -162.8000030517578
+            },
+            "m_SizeDelta": {
+              "x": 367.8399963378906,
+              "y": 899.969970703125
+            },
+            "m_Pivot": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.2819086015224457,
+              "w": 0.9594412446022034
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "-5079430470508115788"
+          }
+        },
+        {
+          "name": "Main_Shadow_Overlay_TR",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Main_Background/Main_Shadow_Overlay_TR",
+          "sprite": "Tooltip_BG_Overlay_Shadow_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 0.5686274766921997
+          },
+          "type": 0,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_AnchorMax": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_AnchoredPosition": {
+              "x": 44.880001068115234,
+              "y": -66.25
+            },
+            "m_SizeDelta": {
+              "x": 177.66000366210938,
+              "y": 541.7999877929688
+            },
+            "m_Pivot": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.9560078382492065,
+              "w": 0.29334133863449097
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "7544911880606943412"
+          }
+        },
+        {
+          "name": "Main_Shadow_Overlay_BL",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Main_Background/Main_Shadow_Overlay_BL",
+          "sprite": "Tooltip_BG_Overlay_Shadow_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 0.5686274766921997
+          },
+          "type": 0,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_AnchorMax": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_AnchoredPosition": {
+              "x": 116.0999984741211,
+              "y": -123.06999969482422
+            },
+            "m_SizeDelta": {
+              "x": 198.2100067138672,
+              "y": 807.0999755859375
+            },
+            "m_Pivot": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.36917415261268616,
+              "w": -0.9293602705001831
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "-3544243472116184908"
+          }
+        },
+        {
+          "name": "Main_Shadow_Overlay_BR",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Main_Background/Main_Shadow_Overlay_BR",
+          "sprite": "Tooltip_BG_Overlay_Shadow_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 0.5686274766921997
+          },
+          "type": 0,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 1.0,
+              "y": 0.0
+            },
+            "m_AnchorMax": {
+              "x": 1.0,
+              "y": 0.0
+            },
+            "m_AnchoredPosition": {
+              "x": -33.33001708984375,
+              "y": -49.93994140625
+            },
+            "m_SizeDelta": {
+              "x": 396.3800048828125,
+              "y": 1024.3399658203125
+            },
+            "m_Pivot": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.9570112228393555,
+              "w": -0.2900508940219879
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "9222075115231152308"
+          }
+        }
+      ]
+    },
+    "active": {
+      "name": "Active_Background",
+      "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Box_Active_Effect/Active_Background",
+      "sprite": "Tooltip_Mask_TUI",
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "type": 1,
+      "multiplier": 5.0,
+      "preserveAspect": 0,
+      "rect": {
+        "m_AnchorMin": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_AnchorMax": {
+          "x": 1.0,
+          "y": 1.0
+        },
+        "m_AnchoredPosition": {
+          "x": -0.280029296875,
+          "y": 0.0
+        },
+        "m_SizeDelta": {
+          "x": -31.600000381469727,
+          "y": 0.0
+        },
+        "m_Pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "m_LocalRotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "m_LocalScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "source": {
+        "bundle": "tooltips_assets_all.bundle",
+        "image_path_id": "-3098344102705920508"
+      },
+      "mask": "Tooltip_Mask_TUI",
+      "children": [
+        {
+          "name": "Active_Background",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Box_Active_Effect/Active_Background/Active_Background",
+          "sprite": "Tooltip_BG_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "type": 2,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_AnchorMax": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_AnchoredPosition": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_SizeDelta": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_Pivot": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "-3061917370637056508"
+          }
+        },
+        {
+          "name": "Active_Bloom_Overlay",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Box_Active_Effect/Active_Background/Active_Bloom_Overlay",
+          "sprite": "Tooltip_BG_Overlay_Bloom_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 0.4117647111415863
+          },
+          "type": 0,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "m_AnchorMax": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "m_AnchoredPosition": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_SizeDelta": {
+              "x": 1200.0,
+              "y": 900.0
+            },
+            "m_Pivot": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "-2583606078736923132"
+          }
+        },
+        {
+          "name": "Active_Shadow_Overlay_TL",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Box_Active_Effect/Active_Background/Active_Shadow_Overlay_TL",
+          "sprite": "Tooltip_BG_Overlay_Shadow_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 0.1764705926179886
+          },
+          "type": 0,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_AnchorMax": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_AnchoredPosition": {
+              "x": -63.0,
+              "y": -97.94000244140625
+            },
+            "m_SizeDelta": {
+              "x": 367.8399963378906,
+              "y": 745.72998046875
+            },
+            "m_Pivot": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.2819086015224457,
+              "w": 0.9594412446022034
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "-621798599891909116"
+          }
+        },
+        {
+          "name": "Active_Shadow_Overlay_TR",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Box_Active_Effect/Active_Background/Active_Shadow_Overlay_TR",
+          "sprite": "Tooltip_BG_Overlay_Shadow_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 0.1764705926179886
+          },
+          "type": 0,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_AnchorMax": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_AnchoredPosition": {
+              "x": 44.880001068115234,
+              "y": -66.25
+            },
+            "m_SizeDelta": {
+              "x": 177.66000366210938,
+              "y": 541.7999877929688
+            },
+            "m_Pivot": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.9560078382492065,
+              "w": 0.29334133863449097
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "-9178064877410089468"
+          }
+        },
+        {
+          "name": "Active_Shadow_Overlay_BL",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Box_Active_Effect/Active_Background/Active_Shadow_Overlay_BL",
+          "sprite": "Tooltip_BG_Overlay_Shadow_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 0.1764705926179886
+          },
+          "type": 0,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_AnchorMax": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "m_AnchoredPosition": {
+              "x": 34.279998779296875,
+              "y": -36.33000183105469
+            },
+            "m_SizeDelta": {
+              "x": 198.2100067138672,
+              "y": 568.6199951171875
+            },
+            "m_Pivot": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.36917415261268616,
+              "w": -0.9293602705001831
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "-2888740371324107260"
+          }
+        },
+        {
+          "name": "Active_Shadow_Overlay_BR",
+          "path": "Tooltip_P/ScalerOffset/Tooltip_Controller/Tooltip_Canvas/Tooltip_Main/Box_Active_Effect/Active_Background/Active_Shadow_Overlay_BR",
+          "sprite": "Tooltip_BG_Overlay_Shadow_TUI",
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 0.1764705926179886
+          },
+          "type": 0,
+          "multiplier": 1.0,
+          "preserveAspect": 0,
+          "rect": {
+            "m_AnchorMin": {
+              "x": 1.0,
+              "y": 0.0
+            },
+            "m_AnchorMax": {
+              "x": 1.0,
+              "y": 0.0
+            },
+            "m_AnchoredPosition": {
+              "x": -6.09002685546875,
+              "y": -9.1199951171875
+            },
+            "m_SizeDelta": {
+              "x": 396.3800048828125,
+              "y": 756.5700073242188
+            },
+            "m_Pivot": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "m_LocalRotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.9570112228393555,
+              "w": -0.2900508940219879
+            },
+            "m_LocalScale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "source": {
+            "bundle": "tooltips_assets_all.bundle",
+            "image_path_id": "-3742881558547429884"
+          }
+        }
+      ]
+    }
+  },
+  "source": {
+    "typography_path_id": 2548818832376771393,
+    "translation_file": "translations/zh-CN.bytes",
+    "translation_sha256": "2f6f3fd7b174b73c656ad04cc7f26aa2d1b4f9ce560611c4294b87b24b535f1e"
+  },
+  "cjkBodyFaceInfo": {
+    "m_FaceIndex": 0,
+    "m_FamilyName": "Noto Sans SC",
+    "m_StyleName": "Bold",
+    "m_PointSize": 43.0,
+    "m_Scale": 1.0,
+    "m_UnitsPerEM": 1000,
+    "m_LineHeight": 62.263999938964844,
+    "m_AscentLine": 49.880001068115234,
+    "m_CapLine": 32.0,
+    "m_MeanLine": 25.0,
+    "m_Baseline": 0.0,
+    "m_DescentLine": -12.383999824523926,
+    "m_SuperscriptOffset": 49.880001068115234,
+    "m_SuperscriptSize": 0.5,
+    "m_SubscriptOffset": -12.383999824523926,
+    "m_SubscriptSize": 0.5,
+    "m_UnderlineOffset": -6.450000286102295,
+    "m_UnderlineThickness": 2.1500000953674316,
+    "m_StrikethroughOffset": 10.0,
+    "m_StrikethroughThickness": 2.1500000953674316,
+    "m_TabWidth": 10.0
+  },
+  "cjkTitleFaceInfo": {
+    "m_FaceIndex": 0,
+    "m_FamilyName": "Noto Serif SC",
+    "m_StyleName": "SemiBold",
+    "m_PointSize": 48.0,
+    "m_Scale": 1.0,
+    "m_UnitsPerEM": 1000,
+    "m_LineHeight": 68.97599792480469,
+    "m_AscentLine": 55.24799728393555,
+    "m_CapLine": 36.0,
+    "m_MeanLine": 26.0,
+    "m_Baseline": 0.0,
+    "m_DescentLine": -13.727999687194824,
+    "m_SuperscriptOffset": 55.24799728393555,
+    "m_SuperscriptSize": 0.5,
+    "m_SubscriptOffset": -13.727999687194824,
+    "m_SubscriptSize": 0.5,
+    "m_UnderlineOffset": -4.799999713897705,
+    "m_UnderlineThickness": 2.3999998569488525,
+    "m_StrikethroughOffset": 10.399999618530273,
+    "m_StrikethroughThickness": 2.3999998569488525,
+    "m_TabWidth": 12.0
+  },
+  "layout": {
+    "width": 747,
+    "mainSpacing": -5,
+    "bodySize": 39,
+    "bodyLineHeightEm": 1.6,
+    "bodyLineSpacing": -35,
+    "active": {
+      "padding": [
+        190,
+        60,
+        25,
+        25
+      ],
+      "paddingNoClock": 85,
+      "spacing": 4,
+      "minHeight": 145,
+      "textMarginTop": -2,
+      "textMarginBottom": 9,
+      "characterSpacing": -2
+    },
+    "passive": {
+      "padding": [
+        30,
+        30,
+        35,
+        45
+      ],
+      "textMargin": [
+        20,
+        20
+      ],
+      "characterSpacing": -1
+    },
+    "header": {
+      "padding": [
+        60,
+        48,
+        18,
+        23
+      ],
+      "spacing": 20,
+      "fontSize": 58,
+      "fontSizeMin": 18,
+      "marginTop": 5
+    },
+    "tags": {
+      "width": 661.9299926757812,
+      "centerX": 369.3999938964844,
+      "fontSize": 28,
+      "padding": [
+        16,
+        16,
+        10,
+        10
+      ],
+      "spacing": 6,
+      "bottom": 8,
+      "color": "#98a8fe"
+    },
+    "clock": {
+      "width": 200,
+      "height": 180,
+      "centerX": 17.4,
+      "centerY": -2.5,
+      "discX": -8.1,
+      "discY": -0.7,
+      "numberSize": 70.43697,
+      "unitSize": 26.4552,
+      "characterSpacing": 3.2,
+      "safeWidth": 128,
+      "safeHeight": 85
+    },
+    "ammo": {
+      "frame": "Tooltip_Bronze_Ammo_TUI",
+      "icon": "Icon_Tooltip_Ammo_TUI",
+      "size": [
+        75,
+        120
+      ],
+      "anchor": [
+        -14,
+        75.5
+      ],
+      "padding": [
+        8,
+        5,
+        0,
+        5
+      ],
+      "iconSize": 62,
+      "numberSize": 50,
+      "numberColor": "#fe8e00",
+      "characterSpacing": 3,
+      "numberHeight": 49,
+      "sourceRoot": -8565954607892298236,
+      "sourceDefaultFrame": 1579551973146748266
+    }
+  },
+  "labels": {
+    "multicast": {
+      "template": "多重触发: {Multicast}",
+      "translation_key": "713ab8b5cbf40917fe4b80030ad2267f",
+      "source": "CardTooltipData.StaticTooltip_Multicast"
+    },
+    "questOr": {
+      "template": "或",
+      "translation_key": "1d00e7dce692e8dc3f6877f035e3a616",
+      "source": "TooltipQuestGroup._operatorOrText"
+    }
+  },
+  "content_hash": "168c47ae0c708565fd152a93a3d7018141779a4b91132a8094c17a580c174d25"
+}

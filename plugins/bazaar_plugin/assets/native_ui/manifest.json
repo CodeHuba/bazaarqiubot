@@ -1,0 +1,633 @@
+{
+  "version": "native-ui-6",
+  "content_hash": "168c47ae0c708565fd152a93a3d7018141779a4b91132a8094c17a580c174d25",
+  "sources": [
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/cardframes_assets_all.bundle",
+      "sha256": "02597db60e4e8e9f00bf9d0703aabd983e182e1f5785e4fbf3ce2757c012e592"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_assets_thebazaar_art_ui_icons_heros_rough_icon_flatrough_dra_tui.png.bundle",
+      "sha256": "58b82d37aa471548ab8d4d287c6520b6a44ca8ed979aa077bf459feb3e47a99e"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_icon_flatrough_doo_tui.bundle",
+      "sha256": "9df636dff9de708dc49c9f54304fe905118abca92fa4e90fffef9a7a554fc50a"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_icon_flatrough_jul_tui.bundle",
+      "sha256": "0a94c3feb86c6eca6d888f9127ec213769b38d5e2cf5313921c165d962636230"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_icon_flatrough_mak_tui.bundle",
+      "sha256": "87e71e3223e93760f3c9ddcc07ea2e21774b2c8b8f0bf92b38a745b562fba1e8"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_icon_flatrough_monster_tui.bundle",
+      "sha256": "5253aabeed6b84b4b6a80130c6148d3d23c805d0402f4d3469365c30dc7a3451"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_icon_flatrough_pyg_tui.bundle",
+      "sha256": "4018d1f517a426709ecb4cb2255874c2869a35bc5c5fe633002b3cd9c50acaa7"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_icon_flatrough_ste_tui.bundle",
+      "sha256": "7ccb9c0a049c49ddae205adf22a3fb0750a2a11f94cd36a7fe52f7edd356a84c"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_icon_flatrough_van_tui.bundle",
+      "sha256": "615b2f7100f0f99cf2248d03f090e83ded9543098d85a772788eba7211abaad7"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/fonts_assets_all.bundle",
+      "sha256": "5a5fb403320efb5512326e621c7622b0d4f0e30a90a28909d6348a0908cfe126"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/fonts_cn_assets_all.bundle",
+      "sha256": "7a4c4dbfd9b3b8e088b81d42d37ec911cc2477979bf0cd684c701ffbb227e95b"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/tooltips_assets_all.bundle",
+      "sha256": "21e268dfbc9741f218909f97e6d0b3a44c0650998965a779e0ddc290717d9360"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/ui_sprite_atlas_assets_all.bundle",
+      "sha256": "71dd90a6fd3b6d28e8342899ebce20ceb9cdb04d338fb77182ea2d11ffc044fd"
+    },
+    {
+      "file": "Managed/TheBazaarRuntime.dll",
+      "sha256": "20511963c4b866ba257a02795b3e9723f0ea4dcd5894748d2fe88c6f1693314d"
+    },
+    {
+      "file": "Managed/BazaarGameShared.dll",
+      "sha256": "cd927ef10859d01f5ee409b041fe08a659224086b2a48e28fb676a58af1964a4"
+    },
+    {
+      "file": "Managed/BazaarGameClient.dll",
+      "sha256": "9f52f3f21f39928a6bb0fd16a8d9972dbcf79a8c810e4e22adffdfbe1ae6d86c"
+    },
+    {
+      "file": "Managed/Unity.TextMeshPro.dll",
+      "sha256": "c955a9eaa6aa6542e4e6635e7853e83d01cd5cf5b416b596cc1514989aa809f0"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_assets_thebazaar_art_ui_icons_attributestooltips_icon_tooltip_ammo_tui.png.bundle",
+      "sha256": "55bcc542f92faa0403db9131ce1d297a042657d1c632bf9c0a95465551deaaf9"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_assets_thebazaar_art_ui_tooltip_quests_tooltip_quest_frame_tui.png.bundle",
+      "sha256": "b25747d14eec8792888329849faa931b67c791c210899f2b1315a1ca9e7dafa4"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/defaultlocalgroup_assets_assets_thebazaar_art_ui_tooltip_quests_tooltip_quest_lock.png.bundle",
+      "sha256": "7de1fab5178f2da64d65b0fbe3a4099f4e389ea3ee0687d46c6d3989860107b4"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/ui_sprite_atlas_assets_all.bundle",
+      "sha256": "6b89bbb3c9ba4b8ebb53ef5f4e5b7b616f766829707e720e2604645163c97960"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/tooltips_assets_all.bundle",
+      "sha256": "291664ea388152f800ec35844e0e843d381577e9d5aa55599390f507e3036cf7"
+    },
+    {
+      "file": "StreamingAssets/aa/StandaloneWindows64/fonts_assets_all.bundle",
+      "sha256": "a23d273d73031d2186cb68a5b9140414534e08202657aeeb094cccdc0bede4b8"
+    }
+  ],
+  "files": [
+    {
+      "file": "config.json",
+      "size": 126922,
+      "sha256": "f8a742009d4c698bea4243376e5064f4bdb18cfc435045cec0b2bfe6ceb549b8"
+    },
+    {
+      "file": "fonts/NotoSansSC-Bold.ttf",
+      "size": 10549812,
+      "sha256": "e414444c28bed174ec47f1d968fe8109ab935702022f4f082b2edde99607eb7d"
+    },
+    {
+      "file": "fonts/NotoSerifSC-SemiBold.ttf",
+      "size": 14807872,
+      "sha256": "73bb1df903dc81dc528153b40c5602e516005482723255f6767e72281e317821"
+    },
+    {
+      "file": "icons/Ammo.png",
+      "size": 1738,
+      "sha256": "ca57e3bbae771e5d2f02f5f894305cdb6351baa80f5e3db1f0ed383fba78c4b8"
+    },
+    {
+      "file": "icons/Burn.png",
+      "size": 2074,
+      "sha256": "13f857421e0e8bb5a8830bded2aaebb6c811f79772462441b16edecbf46bcedb"
+    },
+    {
+      "file": "icons/Charge.png",
+      "size": 1371,
+      "sha256": "a030a173ca4795d16a877223058f90f51a90bb69a13735bcffa0d4498d7e6c5a"
+    },
+    {
+      "file": "icons/Cooldown.png",
+      "size": 2420,
+      "sha256": "27cdeac59fdf5da897c17a2231824e1677676c35d2b7f2cbb5df515f82201e56"
+    },
+    {
+      "file": "icons/CritChance.png",
+      "size": 2452,
+      "sha256": "44a6681c4bf517a95cc20049bb4d7752cb71a46be02c20352fb3a2193f6a3264"
+    },
+    {
+      "file": "icons/CurrencyGem.png",
+      "size": 4848,
+      "sha256": "35e210a1dbfcf9b098a837e3bdca29f551d6e5f466591123cf7feeabc23db08c"
+    },
+    {
+      "file": "icons/Damage.png",
+      "size": 2067,
+      "sha256": "1415b79fcac79634bf6c1923d8d8da34d1ffbfc554137152f8c287868578a69d"
+    },
+    {
+      "file": "icons/Destroy.png",
+      "size": 1760,
+      "sha256": "b3c49460c75978a09ff0247faf6faa37ecd65ca7e29c605a2568c8796b58fc19"
+    },
+    {
+      "file": "icons/Fly.png",
+      "size": 1881,
+      "sha256": "2ce0b8f4bb4edc942f519956120d012bf9a8be38bbf9115253952c1c2e3b3918"
+    },
+    {
+      "file": "icons/Freeze.png",
+      "size": 2405,
+      "sha256": "9a969e7a72abf3d4003c2f05198b3f10051cf292fa8e32986c3e14d0d9af3d01"
+    },
+    {
+      "file": "icons/Fusion.png",
+      "size": 2172,
+      "sha256": "5ba0ae2bac4d9de48965010a2717e18193132c729fe54577521b70499d0cbd2e"
+    },
+    {
+      "file": "icons/Haste.png",
+      "size": 1943,
+      "sha256": "9cc79e87b06548af7b268f9944885e32da291452e4aa80c11443c3a03339849b"
+    },
+    {
+      "file": "icons/Health.png",
+      "size": 1130,
+      "sha256": "27041c385be75d47bc2c570328a3af7d320c97e28658689d3de04501502804cf"
+    },
+    {
+      "file": "icons/Income.png",
+      "size": 1992,
+      "sha256": "c4b457e661a7a591885220f70e6b2fa42b89840f950f958b112e0c73fb3feb30"
+    },
+    {
+      "file": "icons/Joy.png",
+      "size": 2839,
+      "sha256": "2ed4af43a186571e73a6d5041a86b65acec79474602f510a74940585e097e72a"
+    },
+    {
+      "file": "icons/Lifesteal.png",
+      "size": 2202,
+      "sha256": "9e5bb3a2ceed1f603196f3992b49ee0d5119debbe0f97d6469b29a35aa93d8f9"
+    },
+    {
+      "file": "icons/Multicast.png",
+      "size": 2270,
+      "sha256": "03073b958edbdbacfe8079838b6a8f4c5cd066a15ca6492f1cada199ac685785"
+    },
+    {
+      "file": "icons/Poison.png",
+      "size": 1908,
+      "sha256": "b23e1b039ab0bc6e9bd2e77f52c1c4791ceae08b03ec08dfa21aa6122405a351"
+    },
+    {
+      "file": "icons/Rage.png",
+      "size": 2126,
+      "sha256": "31b64ad804e15eec220535c6adef2cb3b4dff7b2f5e75c8cb9f1532476823e4f"
+    },
+    {
+      "file": "icons/Regeneration.png",
+      "size": 1296,
+      "sha256": "092f3f12de16fb577b85123f932b37e797a6dde77e6a82249344c6423ae6122a"
+    },
+    {
+      "file": "icons/Shield.png",
+      "size": 1455,
+      "sha256": "9ed5e5fc4e1e7bc7c0eb1cc4388ea5922bb0f3fe75a77c58a02a0665952d4744"
+    },
+    {
+      "file": "icons/Slow.png",
+      "size": 2180,
+      "sha256": "da59f836703d7210f07c13908a17f124108419626fd0b326b8dc674dd28eb83a"
+    },
+    {
+      "file": "icons/TempoSpend.png",
+      "size": 3237,
+      "sha256": "cc03e69bff1e7f9f767869bf0c00477b01b95840edae598a1975148331bdea12"
+    },
+    {
+      "file": "icons/Transform.png",
+      "size": 2327,
+      "sha256": "e9e6a68ba0e90ba1ce03ffafd6191d3123a2f4607c12ed89b4217330169ac060"
+    },
+    {
+      "file": "icons/Upgrade.png",
+      "size": 2070,
+      "sha256": "5a02f93e9ba3bb053d8df06c8fcfc6b968eca878987459bef9aa95ff993a2057"
+    },
+    {
+      "file": "number/BazaarNumbers_Regular_SDF.png",
+      "size": 60419,
+      "sha256": "d39d8a6145cd984b2cbdd992ca5a5bf0c2608ab556b26179e657dcdb7b1b70d6"
+    },
+    {
+      "file": "number/data.json",
+      "size": 23487,
+      "sha256": "1064a9fbebe469397fa6de4527bfa35223e1965a4f177d081504cc92bf58909e"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Bronze_Large_TUI.png",
+      "size": 64645,
+      "sha256": "10784fbe8d41559a2a625874a0dd9f4d164afe0812ad5bca6895589b9f8d9072"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Bronze_Medium_TUI.png",
+      "size": 39569,
+      "sha256": "81c1d5c2cba879e8eaf635c583d0e2fa8f521ed838650a34b5796b82c937b2ec"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Bronze_Skill_TUI.png",
+      "size": 59239,
+      "sha256": "af402b0eed7b15521070a2b02ba965fc01ae9c1cfac24ce9421e68df707a5094"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Bronze_Small_TUI.png",
+      "size": 30270,
+      "sha256": "24cedde1feee524e9d7e79f8edf13f97c118f699ab27c18c35ef88cb07214f32"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Diamond_Large_TUI.png",
+      "size": 102550,
+      "sha256": "fab0eee16af90d5b2ee683f64dd02fd8a8cc4aa855f32888527a6a31649a4ac2"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Diamond_Medium_TUI.png",
+      "size": 73510,
+      "sha256": "4fbc00a4a8ad2d56538a6da0bbbc938091b7b2b97ec684dfa351d082152fe633"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Diamond_Skill_TUI.png",
+      "size": 79607,
+      "sha256": "8129b7c466b7f6d643282b06d17795d376f42a69a10c16ccf8afdfe5297bb23d"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Diamond_Small_TUI.png",
+      "size": 54772,
+      "sha256": "867dd229ce4ed9810ff56eb195930da492073c4c3f3138d95c5fe2d935b4befe"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Gold_Large_TUI.png",
+      "size": 79104,
+      "sha256": "ee97af9759f85813a970ff9d6d702aa2264bf6d2b729869f40a9f5f0070200b1"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Gold_Medium_TUI.png",
+      "size": 52858,
+      "sha256": "c90a2643605799aead00c55f7aa081911e4a613bfa8c712293ee417f0d30da04"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Gold_Skill_TUI.png",
+      "size": 61419,
+      "sha256": "8150d90f0285527ff01e426a165d85346c4d5213d55bd30a6909d05f7e516038"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Gold_Small_TUI.png",
+      "size": 39457,
+      "sha256": "f080e869c73c5bef7d0a7625e62377820b3e5855b5f39be8dd81327373db69d6"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Legendary_Large_TUI.png",
+      "size": 98462,
+      "sha256": "b62ff9fe1e09542f2519ad96622e26f8a3858bf66a57c6f4926ccb32b6fccf5b"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Legendary_Medium_TUI.png",
+      "size": 75233,
+      "sha256": "4e6247304c8bbb48e2febf6b4d6453c95baee6c6f1b392697d5f9df89252924e"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Legendary_Skill_TUI.png",
+      "size": 115300,
+      "sha256": "ab0b2590bab74eea620ac40b9075ac8c5e7b35d46d97e5ecd6c34a0ccdd1bda3"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Legendary_Small_TUI.png",
+      "size": 53057,
+      "sha256": "d8303369d02b8fb6021914102bf5f934d35808cd25c98f4e94919682e13d4913"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Silver_Large_TUI.png",
+      "size": 69126,
+      "sha256": "0fb1eb95f68cd2ebd9b4a3f76b7eb44d2ad547db4820a4c5da89a4eddaea6eb4"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Silver_Medium_TUI.png",
+      "size": 45444,
+      "sha256": "fedb9a36b61ab18f2274c39718f6150fd7319ee896d0ee55e3068e00f882622d"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Silver_Skill_TUI.png",
+      "size": 67848,
+      "sha256": "8f56c61a5db05a78c82146c15d367ef97f1f5128b11506f4cac52ff2386becb0"
+    },
+    {
+      "file": "sprites/Card_PreviewFrame_Silver_Small_TUI.png",
+      "size": 34640,
+      "sha256": "67b777e5b0bbaf1feb1c660c898e861503d89a69a62428d29638948a58f6295d"
+    },
+    {
+      "file": "sprites/Icon_FlatRough_DOO_TUI.png",
+      "size": 14795,
+      "sha256": "975208a2751c68b0d065937a9ae7f3defbd246d76d1acb6ba96b64b97cf4eccc"
+    },
+    {
+      "file": "sprites/Icon_FlatRough_DRA_TUI.png",
+      "size": 12582,
+      "sha256": "884da5ce3bd700df11f1f6218bd6694f36f9da1351550640a91094051fc2a482"
+    },
+    {
+      "file": "sprites/Icon_FlatRough_JUL_TUI.png",
+      "size": 16718,
+      "sha256": "d595143fc9b0643c39bb9efbc9fb17faf6b4d9e4064bf54e887a0d7e2abcdab1"
+    },
+    {
+      "file": "sprites/Icon_FlatRough_KAR_TUI.png",
+      "size": 15774,
+      "sha256": "65f43afb3b7fb8b2f1802740d003b67db79cc190c8d7662e563b77b2e01af565"
+    },
+    {
+      "file": "sprites/Icon_FlatRough_MAK_TUI.png",
+      "size": 15301,
+      "sha256": "ec3054e97e9d620da4cae9afca9da6806ca240af35e95b3dc423b098f40e00d0"
+    },
+    {
+      "file": "sprites/Icon_FlatRough_Monster_TUI.png",
+      "size": 12725,
+      "sha256": "4c4f39369a6168229da15d8dc38af4901e83b2f8a0bcd1816f74671ee1bda498"
+    },
+    {
+      "file": "sprites/Icon_FlatRough_PYG_TUI.png",
+      "size": 13370,
+      "sha256": "37d30a5c432af03ccf8ea37760abe642ac486c386cab1315bd72bd7017fab6b8"
+    },
+    {
+      "file": "sprites/Icon_FlatRough_STE_TUI.png",
+      "size": 16602,
+      "sha256": "a1d45061df244b27e8440a0df6f7b1b9f995f1d8122e9012617f21cec57d5946"
+    },
+    {
+      "file": "sprites/Icon_FlatRough_VAN_TUI.png",
+      "size": 15469,
+      "sha256": "0dfd81c128558823677f8126d87d03ff03bd0d0172bea2d221e4b1066fa27160"
+    },
+    {
+      "file": "sprites/Icon_Tooltip_Ammo_TUI.png",
+      "size": 3606,
+      "sha256": "36d76cf2b6b4a3c71664bb8c7bd94b05139ecb1d1f4c35900541bdd40306dc2b"
+    },
+    {
+      "file": "sprites/Tooltip_Arrow_TUI.png",
+      "size": 1751,
+      "sha256": "fc73c7061010254f87baab343abf0a0ee97a76db6485cdf302045d95d15ff1ff"
+    },
+    {
+      "file": "sprites/Tooltip_BG_Overlay_Bloom_TUI.png",
+      "size": 141275,
+      "sha256": "8dedb9804f7a3e9494a4433734dd6df0695a80882a8a33478c16314e74c05c2b"
+    },
+    {
+      "file": "sprites/Tooltip_BG_Overlay_Shadow_TUI.png",
+      "size": 15115,
+      "sha256": "36b0baee7d204693d4e4ed23751fe646bc3050a9a03a0cc744c5001d233831db"
+    },
+    {
+      "file": "sprites/Tooltip_BG_TUI.png",
+      "size": 14109,
+      "sha256": "8ac371fbc1822e161aaa9bd2b547b5923de336e600ee04e72703b761dda54a7d"
+    },
+    {
+      "file": "sprites/Tooltip_Bronze_Ammo_TUI.png",
+      "size": 3629,
+      "sha256": "86ac674fa8907a32eafbe30fa391a79506a2f2df9769f90d5bbe24077f2d7562"
+    },
+    {
+      "file": "sprites/Tooltip_Bronze_Clock_TUI.png",
+      "size": 42320,
+      "sha256": "0abea4b92ba68ac4d18624390778b903701a3148e5ce810b544e5ddf44cedaa8"
+    },
+    {
+      "file": "sprites/Tooltip_Bronze_Divider_TUI.png",
+      "size": 3443,
+      "sha256": "50aa792adf676668b0a8ff9f39c3ec3816f2e8babee6e717258eee4ad5d83f0c"
+    },
+    {
+      "file": "sprites/Tooltip_Bronze_Frame_Active_TUI.png",
+      "size": 250523,
+      "sha256": "9fc1c439563e3014b0d1dbd084aa7326769d11b9a04d055fbb03385a58aad210"
+    },
+    {
+      "file": "sprites/Tooltip_Bronze_Frame_Main_TUI.png",
+      "size": 14075,
+      "sha256": "ccd5205b1e9a1e4bdddedb6c6bcc14b0ed92fa815e8a4b0529a5c00448fb88dc"
+    },
+    {
+      "file": "sprites/Tooltip_Bronze_Gradient_TUI.png",
+      "size": 73995,
+      "sha256": "de44a4aadd415d09e14ded70fd6591b5ed85c1b9fbf6d68b9d18657da1f6a7b3"
+    },
+    {
+      "file": "sprites/Tooltip_Bronze_Tag_TUI.png",
+      "size": 8501,
+      "sha256": "eb6222ce1283987a58d9d3c588a6b26fcf9c00d00f1148bc54c2014057744ea3"
+    },
+    {
+      "file": "sprites/Tooltip_Diamond_Clock_TUI.png",
+      "size": 49162,
+      "sha256": "6903fbed949b97a46fdbc810174d29968788a59d766b389642cd0cb053c32265"
+    },
+    {
+      "file": "sprites/Tooltip_Diamond_Divider_TUI.png",
+      "size": 3306,
+      "sha256": "04246ebfbbe0f0baeaf47eb33310fec168feaa3a55ae6cbd62d5b4a14b4a9d81"
+    },
+    {
+      "file": "sprites/Tooltip_Diamond_Frame_Active_TUI.png",
+      "size": 267233,
+      "sha256": "5077fa99831374f79b99658c8f9f99febb310d6085e41d508f2b2b11376ea68c"
+    },
+    {
+      "file": "sprites/Tooltip_Diamond_Frame_Main_TUI.png",
+      "size": 44085,
+      "sha256": "ef15b127e19ff82fd56e1fcdca69543a2e9e7aebf3c1c46f57f4c3bb89894731"
+    },
+    {
+      "file": "sprites/Tooltip_Diamond_Gradient_TUI.png",
+      "size": 95114,
+      "sha256": "73ec712a5c9f5708818077eb54d24fdaccd5da98d005e4b8916e60561548015b"
+    },
+    {
+      "file": "sprites/Tooltip_Diamond_Tag_TUI.png",
+      "size": 8370,
+      "sha256": "45f38c0f0dd63e4c99401dbe7d013314e0b31a5eb1ec27f1c01cc42312d89cea"
+    },
+    {
+      "file": "sprites/Tooltip_Gold_Clock_TUI.png",
+      "size": 43836,
+      "sha256": "4de17140235574fd61ca00c5907137e86c75be9967aaf0b5d923f48e4e9fb0bb"
+    },
+    {
+      "file": "sprites/Tooltip_Gold_Divider_TUI.png",
+      "size": 3391,
+      "sha256": "3b9092599992143820d5c254c6e4605be3e46a956691ca087f404c108fc2caa1"
+    },
+    {
+      "file": "sprites/Tooltip_Gold_Frame_Active_TUI.png",
+      "size": 232073,
+      "sha256": "d40553e30ad812a28930cee1b26ea25dc09f9b3c23dee0699509eacde448231a"
+    },
+    {
+      "file": "sprites/Tooltip_Gold_Frame_Main_TUI.png",
+      "size": 25176,
+      "sha256": "5a1e5a1f9b3a160b3959e0a264eaca6d2da491834ee557d0b027d4275e8c3b23"
+    },
+    {
+      "file": "sprites/Tooltip_Gold_Gradient_TUI.png",
+      "size": 97436,
+      "sha256": "abd5f1c89c9d85ebe61cc48f8bc7834f394399b96a9e72fe3f95f1d1288ade8a"
+    },
+    {
+      "file": "sprites/Tooltip_Gold_Tag_TUI.png",
+      "size": 8943,
+      "sha256": "83573b5817c6a3320f149d02299f2f4317b1e6d74c002e2c58305e5de3d518a1"
+    },
+    {
+      "file": "sprites/Tooltip_Legendary_Clock_TUI.png",
+      "size": 51008,
+      "sha256": "ad4d86ac57c6b914de658f09e8ab00d85606b3426419d898ea49798dd00df6f1"
+    },
+    {
+      "file": "sprites/Tooltip_Legendary_Frame_Active_TUI.png",
+      "size": 237550,
+      "sha256": "2f7f9018c2bc80747aa662b4f09c078e4735058b953a931e141ee85c8790b7e2"
+    },
+    {
+      "file": "sprites/Tooltip_Legendary_Frame_Main_TUI.png",
+      "size": 47798,
+      "sha256": "524ac63626e535e93b3caf6851eab50678427870573276cf1382f61da3098849"
+    },
+    {
+      "file": "sprites/Tooltip_Legendary_Gradient_TUI.png",
+      "size": 76497,
+      "sha256": "045f38db385fc296ee8d24f04b49864ed78bda1e6d5c0bf1b9be4b7c1a91ca15"
+    },
+    {
+      "file": "sprites/Tooltip_Legendary_Tag_TUI.png",
+      "size": 8144,
+      "sha256": "f70d348d2cecff8e9a16c9e4c055798dbae99896b6300cc7b8973f54038fcb51"
+    },
+    {
+      "file": "sprites/Tooltip_Mask_TUI.png",
+      "size": 1940,
+      "sha256": "66c17be9a4555455cc22bf6c0434524251a182e1035599d9a0fa3ac77334e211"
+    },
+    {
+      "file": "sprites/Tooltip_Silver_Clock_TUI.png",
+      "size": 40737,
+      "sha256": "e20eb3300823128f74f5858599f7564644e64aaa85e5d495d98f6f6b9797a120"
+    },
+    {
+      "file": "sprites/Tooltip_Silver_Divider_TUI.png",
+      "size": 3862,
+      "sha256": "0b332a15dbeecfa41314017ce6bd884107e1c3fdbcc910cf4e4e05541db109d4"
+    },
+    {
+      "file": "sprites/Tooltip_Silver_Frame_Active_TUI.png",
+      "size": 224736,
+      "sha256": "7c40f4b8d112658e3a242b83ff476fa8ef961a48dfcc97f1a9667a0929ae50c2"
+    },
+    {
+      "file": "sprites/Tooltip_Silver_Frame_Main_TUI.png",
+      "size": 24805,
+      "sha256": "b8973c8366f3119c5bf22d38fd0c571324fda0f5adbfecbf64ad5fb40852d178"
+    },
+    {
+      "file": "sprites/Tooltip_Silver_Gradient_TUI.png",
+      "size": 93916,
+      "sha256": "613d90152f3843dcb99239e14baf186eea1e9252bebfafd484147070564bcf9f"
+    },
+    {
+      "file": "sprites/Tooltip_Silver_Tag_TUI.png",
+      "size": 8431,
+      "sha256": "26d443f02e060f25b797ae1c151a16eaf83238daea8dae082e8545fbe7f0c808"
+    },
+    {
+      "file": "sprites/Tooltip_Quest_Divider_TUI.png",
+      "size": 1112,
+      "sha256": "35b9fef697d9c7d887211de68089b9ae10dbedcbc80bfbbc077a3785545f6865"
+    },
+    {
+      "file": "sprites/Tooltip_Quest_DividerOperator_TUI.png",
+      "size": 668,
+      "sha256": "a060a4ba5dd0ef46a6c25e1b8d1c03808dd3c2da5269d0a3fa7101db6f1fccfa"
+    },
+    {
+      "file": "sprites/Tooltip_Quest_DividerVertical_TUI.png",
+      "size": 639,
+      "sha256": "c22b0bb18a7ec58832f34ed624b2e7b82f2b3c8ac44bb961acdc403fd0899644"
+    },
+    {
+      "file": "sprites/Tooltip_Quest_Frame_TUI.png",
+      "size": 49503,
+      "sha256": "3a3074846b4955f032cbe149e44c67a7808be649ee17991763c490f47b8ebd0b"
+    },
+    {
+      "file": "sprites/Tooltip_Quest_Lock.png",
+      "size": 8593,
+      "sha256": "16f4b878bb6c031ba01e35308d0d619062ee87c1c53cca436895ee0f5586e48b"
+    },
+    {
+      "file": "sprites/Atlas_Common_BG_Center_TUI.png",
+      "size": 236413,
+      "sha256": "6b59dc7497ce30e741e2a89f74eea6928405da3f883a17140f3a9e63579b228c"
+    },
+    {
+      "file": "sprites/Atlas_Common_Divider_02_TUI.png",
+      "size": 5203,
+      "sha256": "a46e6763aefa19f47f816bc2f98c230b3651e7257a907db3abe0281ecfc15eb5"
+    },
+    {
+      "file": "sprites/Atlas_Page_Overlay_Darken_BlurredEdges_TUI.png",
+      "size": 140839,
+      "sha256": "fb2aa1282baa51a84a15fef2acf94f6349ceeaf71bcec7660aa82c9417ba6403"
+    },
+    {
+      "file": "sprites/Atlas_Cards_Item_Box_TUI.png",
+      "size": 65222,
+      "sha256": "1d082f9c1b34a8565488a410f9b13cb88778124ab8f413b3feb197882c505d54"
+    },
+    {
+      "file": "sprites/Tooltip_EnchantBox_01_TUI.png",
+      "size": 8089,
+      "sha256": "951e770daf4e22b031cd4c8990ad7ede03aefe99308064c8a8e602608687d481"
+    }
+  ],
+  "extraction": "UnityPy static sprite/font export; actual TMP glyphRect crop; unmodified source font files",
+  "evidence": [
+    "ev_0adceeb4ff75dc4c44d635e602b3b4a6d005bf5a4f930d9ddd1e87bee91e80ca",
+    "ev_df7c1a25169bb86250f608b1bd3b60cf0d9629f1c3672b11ad29eabdf194697b",
+    "ev_fad8bf03760a4b210b2eb6b2c0af736659e7e8f900d2f5d13d5ef16a84ab5c3a",
+    "ev_0be9cf6114ef826d6fa22df1f259063973c109499bfdf723b2abb926a7041673",
+    "ev_344d2836148589a78166791a5efc1b2018ee5fe5b0e86fe96a7ccbcb0a94617a"
+  ]
+}

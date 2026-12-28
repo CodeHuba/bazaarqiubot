@@ -2,20 +2,23 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from contextlib import closing
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import sqlite3
 import tempfile
 
 from . import gamedata_client as game
 from .card_preview import CardPreviewRepository, QUALITY_LABELS, _apply_self_auras
+from .dynamic_values import effect_display
 from .monster_data import SOURCES
 from .monster_image import Sheet, COLORS, TEXT, MUTED, LINE, GOLD, load_art, _font_path
 
 OUTPUT = Path(__file__).resolve().parents[2]/'data/charts/cards'
-VERSION = 'card-sheet-4'
+VERSION = 'card-sheet-13'
 ENCHANT_COLORS = {'Golden': GOLD, 'Heavy': '#b8aaa0', 'Icy': '#79d7ed', 'Turbo': '#9fdfb1',
                   'Shielded': '#8ab8f2', 'Restorative': '#89d4ba', 'Toxic': '#b6c97a', 'Fiery': '#f18a58',
                   'Shiny': '#f0d984', 'Deadly': '#e69ab4', 'Radiant': '#f5ddb0', 'Obsidian': '#b3a0df', 'Mossy': '#92c997'}
@@ -34,6 +37,35 @@ def resolve_option(value, choices, label):
     return matched
 
 
+def _selection_exclusion_effects(raw, database, quality, repo):
+    """Explain verified on-selection exclusions absent from official tooltip text."""
+    if raw.get('Type') != 'Skill':
+        return []
+    tier = (raw.get('Tiers') or {}).get('Diamond' if quality == 'Legendary' else quality, {})
+    active = tier.get('AbilityIds')
+    excluded = []
+    for key, ability in (raw.get('Abilities') or {}).items():
+        action = ability.get('Action') or {}
+        if (active is not None and key not in active
+                or (ability.get('Trigger') or {}).get('$type') != 'TTriggerOnCardSelected'
+                or action.get('$type') != 'TActionGameAddToExclusionSet'
+                or ability.get('Prerequisites')):
+            continue
+        excluded.extend(action.get('Ids') or [])
+    excluded = list(dict.fromkeys(excluded))
+    if not excluded:
+        return []
+    with closing(sqlite3.connect(Path(database).resolve().as_uri()+'?mode=ro', uri=True)) as db:
+        rows = db.execute('SELECT Data FROM cards WHERE Id IN ('+','.join('?' for _ in excluded)+')', excluded).fetchall()
+    names = {}
+    for row in rows:
+        card = json.loads(row[0])
+        names[card['Id']] = repo._translate((card.get('Localization') or {}).get('Title') or {'Text': card.get('InternalName', '')}, 'zh-CN')
+    return [{'text': '选择此技能后，'+names.get(identity, '指定遭遇（名称资料暂缺）')+'不再出现。',
+             'type': 'Passive', 'source': 'mechanic', 'condition': '机制说明（数据解析）', 'dynamic': False}
+            for identity in excluded]
+
+
 def build_document(raw, database, quality='', enchantment='', show_enchants=False, repository=None):
     repo = repository or CardPreviewRepository(database)
     default = repo.get(raw['Id'])
@@ -43,9 +75,10 @@ def build_document(raw, database, quality='', enchantment='', show_enchants=Fals
         raise ValueError('请用 -e 查看全部附魔，或用 --附魔 指定一种附魔。')
     def read_variant(q, enchant):
         variant = deepcopy(repo.get(raw['Id'], q, enchant))
+        variant['effects'].extend(_selection_exclusion_effects(raw, database, q, repo))
         attrs = game.build_tier_attrs(raw, q)
         attrs.update(((raw.get('Enchantments') or {}).get(enchant) or {}).get('Attributes') or {})
-        active_ids = (raw.get('Tiers') or {}).get(q, {}).get('AuraIds')
+        active_ids = (raw.get('Tiers') or {}).get('Diamond' if q == 'Legendary' else q, {}).get('AuraIds')
         auras = {key: aura for key, aura in (raw.get('Auras') or {}).items() if active_ids is None or key in active_ids}
         auras.update(((raw.get('Enchantments') or {}).get(enchant) or {}).get('Auras') or {})
         attrs, _ = _apply_self_auras(attrs, auras)
@@ -83,8 +116,8 @@ def build_document(raw, database, quality='', enchantment='', show_enchants=Fals
                 old_base = [e for e in base['effects'] if e['source'] != 'enchantment']
                 new_base = [e for e in selected['effects'] if e['source'] != 'enchantment']
                 # Compare complete effect lists; quests/conditional effects stay attached.
-                old_keys = {(e['text'], e.get('condition', ''), e.get('type')) for e in old_base}
-                changes = [e for e in new_base if (e['text'], e.get('condition', ''), e.get('type')) not in old_keys]
+                old_keys = {(effect_display(e), e.get('condition', ''), e.get('type')) for e in old_base}
+                changes = [e for e in new_base if (effect_display(e), e.get('condition', ''), e.get('type')) not in old_keys]
                 groups.append({'quality': base['quality'], 'effects': effects, 'changes': changes})
             enchants.append({**option, 'groups': groups,
                              'hiddenTags': [tag for tag in selected['hiddenTags'] if tag not in variants[0]['hiddenTags']]})
@@ -99,7 +132,7 @@ def build_document(raw, database, quality='', enchantment='', show_enchants=Fals
 
 
 def effect_text(effect):
-    return (effect.get('condition', '')+'：' if effect.get('condition') else '')+effect['text']
+    return (effect.get('condition', '')+'：' if effect.get('condition') else '')+effect_display(effect)
 
 
 def hero_label(document):
@@ -110,22 +143,18 @@ def format_document_text(document):
     lines = [document['name']]
     if document['type'] == 'Skill':
         lines.append('适用英雄：'+hero_label(document))
+        lines.append('、'.join(document.get('tags') or []) or '无')
     lines.append('隐藏标签：'+('、'.join(document.get('hiddenTags') or []) or '无'))
     for variant in document['variants']:
         lines.append('［'+variant['qualityLabel']+'］')
         lines.extend(effect_text(e) for e in variant['effects'])
+    if document['enchants'] and len(document['variants']) > 1:
+        lines.append('\n附魔数值顺序：'+' / '.join(v['qualityLabel'] for v in document['variants']))
     for enchant in document['enchants']:
         lines.append('\n附魔：'+enchant['label'])
         if enchant.get('hiddenTags'):
             lines.append('新增隐藏标签：'+'、'.join(enchant['hiddenTags']))
-        seen = set()
-        for group in enchant['groups']:
-            contents = [effect_text(e) for e in group['effects']]+['原有效果变更：'+effect_text(e) for e in group['changes']]
-            for content in contents:
-                key = (group['quality'], content)
-                if key not in seen:
-                    lines.append(QUALITY_LABELS.get(group['quality'], '')+'：'+content)
-                    seen.add(key)
+        lines.extend(''.join(text for text, _ in chunks) for chunks in _enchant_rows(enchant))
     return '\n'.join(lines)
 
 
@@ -164,16 +193,46 @@ def _segments(effects, qualities):
     return result
 
 
+def _enchant_rows(enchant):
+    """Share equivalent wording while keeping quality values and conditions intact."""
+    groups = enchant['groups']
+    qualities = [g['quality'] for g in groups]
+    rows = []
+    for key in ('effects', 'changes'):
+        effects = [g[key] for g in groups]
+        aligned = len({len(group) for group in effects}) == 1
+        columns = list(zip(*effects)) if aligned else []
+        pending = []
+        if aligned:
+            for corresponding in columns:
+                merged = _segments([[effect] for effect in corresponding], qualities)
+                if merged is not None:
+                    pending.append(merged[0][1])
+                else:
+                    pending.extend([(QUALITY_LABELS.get(quality, quality)+'：'+effect_text(effect), TEXT)]
+                                   for quality, effect in zip(qualities, corresponding))
+        else:
+            pending.extend([(QUALITY_LABELS.get(group['quality'], group['quality'])+'：'+effect_text(effect), TEXT)]
+                           for group in groups for effect in group[key])
+        for chunks in pending:
+            if key == 'changes':
+                chunks = [('原有效果变更：', '#9fdfb1')]+[(text, '#9fdfb1' if color == TEXT else color) for text, color in chunks]
+            rows.append(chunks)
+    return rows
+
+
 def _wrap_chunks(sheet, chunks, width=1130, size=29):
     lines, current, used = [], [], 0
     for text, color in chunks:
         for char in text:
-            char_width = sheet.draw.textlength(char, font=sheet.font(size))
-            if char == '\n' or used+char_width > width:
+            if char == '\n':
                 lines.append(current)
                 current, used = [], 0
-                if char == '\n':
-                    continue
+                continue
+            char_width = sheet.draw.textlength(char, font=sheet.font(size))
+            if used+char_width > width:
+                lines.append(current)
+                current, used = [], 0
             if current and current[-1][1] == color:
                 current[-1] = (current[-1][0]+char, color)
             else:
@@ -186,6 +245,9 @@ def _wrap_chunks(sheet, chunks, width=1130, size=29):
 def _blocks(document):
     measure = Sheet(10)
     blocks = []
+    if document['type'] == 'Skill':
+        normal = _wrap_chunks(measure, [(' · '.join(document.get('tags') or []) or '无', TEXT)], 1240, 27)
+        blocks.append({'kind': 'normal_tags', 'lines': normal, 'height': 38+len(normal)*40, 'title': '技能标签'})
     tag_rows, row, used = [], [], 0
     for tag in document.get('hiddenTags') or ['无']:
         width = measure.draw.textlength(tag, font=measure.font(24, True))+32
@@ -214,26 +276,20 @@ def _blocks(document):
                 effect_rows.append((effect.get('type'), variant['qualityLabel'], [(effect_text(effect), TEXT)]))
     for kind, quality_label, chunks in effect_rows:
         lines = _wrap_chunks(measure, chunks, 1120, 29)
+        note_start = next((i for i, line in enumerate(lines) if ''.join(t for t, _ in line).startswith('计算说明：')), len(lines))
         # Even a single unusually long tooltip may span pages, without truncation.
         for start in range(0, len(lines), 32):
             part = lines[start:start+32]
             blocks.append({'kind': 'effect', 'effect_type': kind, 'quality_label': quality_label,
-                           'lines': part, 'height': 42+len(part)*40,
+                           'lines': part, 'note_start': max(0, note_start-start), 'height': 42+len(part)*40,
                            'title': '技能效果' if document['type'] == 'Skill' else '卡牌效果'})
     if not effect_rows:
         blocks.append({'kind': 'effect', 'effect_type': 'Passive', 'quality_label': '',
                        'lines': [[('暂无效果资料', MUTED)]], 'height': 92, 'title': '卡牌效果'})
     for enchant in document['enchants']:
-        groups = enchant['groups']
-        signature = lambda g: json.dumps([g['effects'], g['changes']], ensure_ascii=False, sort_keys=True)
-        same = len({signature(g) for g in groups}) == 1
         lines = []
-        for group in (groups[:1] if same else groups):
-            prefix = '' if same else QUALITY_LABELS.get(group['quality'], '')+'：'
-            for effect in group['effects']:
-                lines.extend(_wrap_chunks(measure, [(prefix+effect_text(effect), TEXT)], 990, 28))
-            for effect in group['changes']:
-                lines.extend(_wrap_chunks(measure, [('原有效果变更：'+prefix+effect_text(effect), '#9fdfb1')], 990, 27))
+        for chunks in _enchant_rows(enchant):
+            lines.extend(_wrap_chunks(measure, chunks, 990, 28))
         if not lines:
             lines = [[('暂无附魔效果资料', MUTED)]]
         if enchant.get('hiddenTags'):

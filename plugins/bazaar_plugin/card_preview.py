@@ -12,11 +12,12 @@ from collections import OrderedDict
 from pathlib import Path
 
 from . import gamedata_client as game
+from .dynamic_values import explain
 
 QUALITIES = ("Bronze", "Silver", "Gold", "Diamond", "Legendary")
 QUALITY_LABELS = dict(zip(QUALITIES, ("青铜", "白银", "黄金", "钻石", "传奇")))
 ROOT = Path(__file__).resolve().parents[2]
-PARSER_VERSION = "card-preview-3"
+PARSER_VERSION = "card-preview-5-native-ui-3"
 
 
 def _fingerprint(path: Path | None) -> str:
@@ -123,12 +124,17 @@ def _apply_self_auras(attrs: dict, auras: dict) -> tuple[dict, list[str]]:
     return result, sorted(unknown)
 
 
-def _effect(tip, source, abilities, auras, attrs, language, translate):
+def _effect(tip, source, abilities, auras, attrs, language, translate, explanation_definitions=None):
+    from .native_styles import number_styles
     template = translate(tip.get("Content") or {}, language)
     if not template:
         return None
     text = game.render_tooltip(template, abilities, auras, attrs, strict_static=True)
     dynamic = bool(re.search(r"\{[^{}]+\}", text))
+    explanation = {}
+    if dynamic and language == 'zh-CN':
+        original_abilities, original_auras, active_auras, base_attrs = explanation_definitions or (abilities, auras, {}, {})
+        explanation = explain(_plain(text), original_abilities, original_auras, attrs, translate, active_auras, base_attrs)
     text = re.sub(r"\{[^{}]+\}", "〔动态数值〕", _plain(text))
     condition = tip.get("TooltipCondition")
     conditions = {"Chilled": "冰冻时", "Heated": "灼热时", "Enraged": "狂怒时"}
@@ -136,16 +142,24 @@ def _effect(tip, source, abilities, auras, attrs, language, translate):
     if tip.get("Prerequisites"):
         condition_text = (condition_text + " · " if condition_text else "") + "满足条件时生效"
     return {"text": text, "type": tip.get("TooltipType") or "Passive", "source": source,
-            "condition": condition_text, "dynamic": dynamic}
+            "nativeNumberStyles": number_styles(template, abilities, auras, attrs, _plain),
+            "condition": condition_text, "dynamic": dynamic, **explanation}
 
 
-def build_preview(raw: dict, quality: str, enchantment: str, language: str, translate, image: dict, version: str) -> dict:
+def build_preview(raw: dict, quality: str, enchantment: str, language: str, translate, image: dict, version: str,
+                  *, instance_quality: bool = False) -> dict:
     tiers = raw.get("Tiers") or {}
-    available = [name for name in QUALITIES if name in tiers]
+    starting = raw.get('StartingTier')
+    if starting == 'Legendary':
+        available = ['Legendary'] if 'Diamond' in tiers else []
+    else:
+        minimum = QUALITIES.index(starting) if starting in QUALITIES else 0
+        available = [name for name in QUALITIES[minimum:4] if name in tiers]
     if not available:
         raise LookupError("该卡牌没有可展示的品质数据")
     quality = quality or (raw.get("StartingTier") if raw.get("StartingTier") in available else available[0])
-    if quality not in available:
+    instance_template = 'Diamond' if quality == 'Legendary' else quality
+    if quality not in available and not (instance_quality and instance_template in tiers):
         raise ValueError("该卡牌不存在所选品质")
     enchants = raw.get("Enchantments") or {}
     if enchantment and enchantment not in enchants:
@@ -153,13 +167,13 @@ def build_preview(raw: dict, quality: str, enchantment: str, language: str, tran
     enchant = enchants.get(enchantment) or {}
     attrs = game.build_tier_attrs(raw, quality)
     attrs.update(enchant.get("Attributes") or {})
-    tier = tiers[quality]
+    tier = tiers['Diamond' if quality == 'Legendary' else quality]
     abilities = {**(raw.get("Abilities") or {}), **(enchant.get("Abilities") or {})}
     base_auras = raw.get("Auras") or {}
     active_ids = tier.get("AuraIds")
     auras = {key: value for key, value in base_auras.items() if active_ids is None or key in active_ids}
     auras.update(enchant.get("Auras") or {})
-    attrs, unknown_attrs = _apply_self_auras(attrs, auras)
+    base_attrs = dict(attrs)
     # Resolve tooltip tokens against all definitions, but only apply active auras above.
     all_auras = {**base_auras, **(enchant.get("Auras") or {})}
     effects = []
@@ -167,6 +181,19 @@ def build_preview(raw: dict, quality: str, enchantment: str, language: str, tran
     ids = tier.get("TooltipIds")
     selected = tooltips if ids is None else [tooltips[i] for i in ids if isinstance(i, int) and 0 <= i < len(tooltips)]
     selected = [(tip, "base") for tip in selected] + [(tip, "enchantment") for tip in (enchant.get("Localization") or {}).get("Tooltips", [])]
+    # Show base seconds alongside the game's separate conditional doubling line.
+    # Leave all other contextual effects unresolved until their conditions are known.
+    if any("double charge" in ((tip.get("Content") or {}).get("Text") or "").casefold()
+           for tip, _ in selected):
+        def conditional_double(aura):
+            action = aura.get("Action") or {}
+            value = action.get("Value") or {}
+            return (aura.get("Prerequisites") and action.get("$type") == "TAuraActionCardModifyAttribute"
+                    and action.get("AttributeType") == "ChargeAmount" and isinstance(value, dict)
+                    and action.get("Operation") == "Multiply" and value.get("$type") == "TFixedValue"
+                    and value.get("Value") == 2 and (action.get("Target") or {}).get("$type") == "TTargetCardSelf")
+        auras = {key: aura for key, aura in auras.items() if not conditional_double(aura)}
+    attrs, unknown_attrs = _apply_self_auras(attrs, auras)
     for tip, source in selected:
         # Missing attributes affected by contextual auras must not resolve to their default zero.
         blocked_abilities = dict(abilities)
@@ -176,23 +203,38 @@ def build_preview(raw: dict, quality: str, enchantment: str, language: str, tran
                 for key, definition in list(definitions.items()):
                     action = definition.get("Action") or {}
                     attribute = game.ACTION_ATTR_MAP.get(action.get("$type"))
+                    # The total depends on live card count, but its per-card operand
+                    # is separately addressable. Strict rendering still guards the total.
+                    value = action.get("Value")
+                    if isinstance(value, dict) and value.get("$type") == "TReferenceValueCardCount":
+                        continue
                     if attribute in unknown_attrs or any(f'"{name}"' in json.dumps(action) for name in unknown_attrs):
                         definitions[key] = {**definition, "Action": {"$type": "TReferenceValuePreviewContext"}}
-        effect = _effect(tip, source, blocked_abilities, blocked_auras, attrs, language, translate)
+        effect = _effect(tip, source, blocked_abilities, blocked_auras, attrs, language, translate,
+                         (abilities, all_auras, auras, base_attrs))
         if effect:
             effects.append(effect)
     quest_index = 0
-    for group in raw.get("Quests") or []:
-        for entry in group.get("Entries") or []:
+    for group_id, group in enumerate(raw.get("Quests") or []):
+        for entry_id, entry in enumerate(group.get("Entries") or []):
             quest_index += 1
+            quest = {"group": group_id, "entry": entry_id, "target": entry.get("Target"),
+                     "icon": entry.get("IconKeyOverride")}
             goal_tips = (entry.get("Localization") or {}).get("Tooltips") or []
             if not goal_tips:
                 effects.append({"text": "此任务的具体目标请以游戏内说明为准。", "type": "Passive", "source": "quest",
+                                "quest": {**quest, "role": "goal"},
                                 "condition": f"任务 {quest_index} 目标", "dynamic": True})
             reward = entry.get("Reward") or {}
             reward_attrs = {**attrs, **game._get_quest_reward_attributes(reward, quality)}
             reward_abilities = {**abilities, **(reward.get("Abilities") or {})}
             reward_auras = {**all_auras, **(reward.get("Auras") or {})}
+            # Dog's second tooltip references q3, but its own cooldown aura is q2.
+            # Scope the alias to this reward so the third (Multicast) aura stays intact.
+            if (raw.get("Id") == "6965d291-610d-46b7-a10d-83578b0e1981"
+                    and entry.get("AttributeType") == "Quest_2" and "q3" not in reward_auras
+                    and (reward.get("Auras") or {}).get("q2", {}).get("Action", {}).get("AttributeType") == "FlatCooldownReduction"):
+                reward_auras["q3"] = reward_auras["q2"]
             for label, tips, effect_attrs in (
                 ("目标", goal_tips, attrs),
                 ("奖励", (reward.get("Localization") or {}).get("Tooltips") or [], reward_attrs),
@@ -202,7 +244,12 @@ def build_preview(raw: dict, quality: str, enchantment: str, language: str, tran
                                      reward_auras if label == "奖励" else all_auras,
                                      effect_attrs, language, translate)
                     if effect:
-                        effect["condition"] = f"任务 {quest_index} {label}" + (" · 满足条件时生效" if entry.get("Prerequisites") else "")
+                        condition = effect["condition"]
+                        if (entry.get("Prerequisites") or group.get("Prerequisites")) and not condition:
+                            condition = "满足条件时生效"
+                        effect["quest"] = {**quest, "role": "goal" if label == "目标" else "reward",
+                                           "condition": condition}
+                        effect["condition"] = f"任务 {quest_index} {label}" + (" · "+condition if condition else "")
                         effects.append(effect)
     loc = raw.get("Localization") or {}
     name_en = (loc.get("Title") or {}).get("Text") or raw.get("InternalName") or raw.get("Id")

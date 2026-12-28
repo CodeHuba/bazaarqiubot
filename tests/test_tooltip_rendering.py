@@ -71,6 +71,30 @@ def test_render_tooltip_formats_milliseconds_as_seconds():
     module = load_gamedata_module()
     abilities = {"Slow": {"Action": {"$type": "TActionCardSlow"}}}
     assert module.render_tooltip("减速 {ability.Slow}", abilities, {}, {"SlowAmount": 1500}) == "减速 1.5"
+    assert module.render_tooltip("{ChargeAmount}秒", {}, {}, {"ChargeAmount": 500}) == "0.5秒"
+
+
+def test_duration_modifiers_use_the_target_unit_without_converting_counts_or_multipliers():
+    module = load_gamedata_module()
+    modifier = {"ModifyMode": "Multiply", "Value": {"$type": "TFixedValue", "Value": 1000}}
+    base = {"$type": "TReferenceValueCardCount", "Modifier": modifier}
+    action = {"$type": "TAuraActionCardModifyAttribute", "AttributeType": "FlatCooldownReduction",
+              "Operation": "Add", "Value": base}
+    actions = {"0": {"Action": action}}
+    for strict in (False, True):
+        assert module.render_tooltip("每件缩短{aura.0.mod}秒", {}, actions, {},
+                                     strict_static=strict) == "每件缩短1秒"
+    assert module.render_tooltip("{aura.0}", {}, actions, {}, strict_static=True) == "{aura.0}"
+    modifier["Value"] = {"$type": "TReferenceValueCardAttribute", "AttributeType": "Custom_0"}
+    attrs = {"Custom_0": 1500}
+    assert module.render_tooltip("{aura.0.mod}秒", {}, actions, attrs, strict_static=True) == "1.5秒"
+    assert module.render_tooltip("{aura.0.mod}", {}, actions, {}, strict_static=True) == "{aura.0.mod}"
+    action["AttributeType"] = "DamageAmount"
+    assert module.render_tooltip("{aura.0.mod}伤害", {}, actions, attrs, strict_static=True) == "1500伤害"
+    action.update({"$type": "TActionCardModifyAttribute", "AttributeType": "ChargeAmount"})
+    base.update({"$type": "TReferenceValueCardAttribute", "AttributeType": "ChargeAmount"})
+    attrs.update({"ChargeAmount": 1000, "Custom_0": 2})
+    assert module.render_tooltip("{ability.0.mod}倍", actions, {}, attrs, strict_static=True) == "2倍"
 
 
 def test_ability_targets_defaults_to_zero_like_game_client():

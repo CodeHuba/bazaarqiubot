@@ -1,0 +1,1141 @@
+{
+  "glyphs": [
+    {
+      "m_Index": 3,
+      "m_Metrics": {
+        "m_Width": 0.0,
+        "m_Height": 0.0,
+        "m_HorizontalBearingX": 0.0,
+        "m_HorizontalBearingY": 0.0,
+        "m_HorizontalAdvance": 16.203125
+      },
+      "m_GlyphRect": {
+        "m_X": 0,
+        "m_Y": 0,
+        "m_Width": 0,
+        "m_Height": 0
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 4,
+      "m_Metrics": {
+        "m_Width": 38.640625,
+        "m_Height": 44.453125,
+        "m_HorizontalBearingX": 1.625,
+        "m_HorizontalBearingY": 43.5,
+        "m_HorizontalAdvance": 42.0
+      },
+      "m_GlyphRect": {
+        "m_X": 130,
+        "m_Y": 31,
+        "m_Width": 40,
+        "m_Height": 45
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 5,
+      "m_Metrics": {
+        "m_Width": 15.0,
+        "m_Height": 50.8125,
+        "m_HorizontalBearingX": 1.265625,
+        "m_HorizontalBearingY": 44.875,
+        "m_HorizontalAdvance": 17.765625
+      },
+      "m_GlyphRect": {
+        "m_X": 124,
+        "m_Y": 143,
+        "m_Width": 16,
+        "m_Height": 51
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 6,
+      "m_Metrics": {
+        "m_Width": 15.0,
+        "m_Height": 50.8125,
+        "m_HorizontalBearingX": 2.28125,
+        "m_HorizontalBearingY": 44.875,
+        "m_HorizontalAdvance": 20.21875
+      },
+      "m_GlyphRect": {
+        "m_X": 201,
+        "m_Y": 137,
+        "m_Width": 16,
+        "m_Height": 51
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 7,
+      "m_Metrics": {
+        "m_Width": 23.640625,
+        "m_Height": 22.3125,
+        "m_HorizontalBearingX": 0.65625,
+        "m_HorizontalBearingY": 32.15625,
+        "m_HorizontalAdvance": 26.34375
+      },
+      "m_GlyphRect": {
+        "m_X": 31,
+        "m_Y": 452,
+        "m_Width": 25,
+        "m_Height": 24
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 8,
+      "m_Metrics": {
+        "m_Width": 5.28125,
+        "m_Height": 7.859375,
+        "m_HorizontalBearingX": 0.953125,
+        "m_HorizontalBearingY": 5.09375,
+        "m_HorizontalAdvance": 7.203125
+      },
+      "m_GlyphRect": {
+        "m_X": 201,
+        "m_Y": 464,
+        "m_Width": 7,
+        "m_Height": 9
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 9,
+      "m_Metrics": {
+        "m_Width": 23.640625,
+        "m_Height": 5.28125,
+        "m_HorizontalBearingX": 0.65625,
+        "m_HorizontalBearingY": 23.640625,
+        "m_HorizontalAdvance": 26.34375
+      },
+      "m_GlyphRect": {
+        "m_X": 456,
+        "m_Y": 126,
+        "m_Width": 25,
+        "m_Height": 6
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 10,
+      "m_Metrics": {
+        "m_Width": 5.28125,
+        "m_Height": 5.28125,
+        "m_HorizontalBearingX": 0.953125,
+        "m_HorizontalBearingY": 5.28125,
+        "m_HorizontalAdvance": 7.203125
+      },
+      "m_GlyphRect": {
+        "m_X": 269,
+        "m_Y": 464,
+        "m_Width": 7,
+        "m_Height": 6
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 11,
+      "m_Metrics": {
+        "m_Width": 36.296875,
+        "m_Height": 50.640625,
+        "m_HorizontalBearingX": 2.765625,
+        "m_HorizontalBearingY": 44.875,
+        "m_HorizontalAdvance": 41.515625
+      },
+      "m_GlyphRect": {
+        "m_X": 31,
+        "m_Y": 31,
+        "m_Width": 38,
+        "m_Height": 51
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 12,
+      "m_Metrics": {
+        "m_Width": 26.234375,
+        "m_Height": 42.0,
+        "m_HorizontalBearingX": 2.453125,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 31.5625
+      },
+      "m_GlyphRect": {
+        "m_X": 123,
+        "m_Y": 255,
+        "m_Width": 27,
+        "m_Height": 42
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 13,
+      "m_Metrics": {
+        "m_Width": 11.8125,
+        "m_Height": 42.0,
+        "m_HorizontalBearingX": 1.6875,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 16.734375
+      },
+      "m_GlyphRect": {
+        "m_X": 300,
+        "m_Y": 332,
+        "m_Width": 13,
+        "m_Height": 42
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 14,
+      "m_Metrics": {
+        "m_Width": 29.515625,
+        "m_Height": 42.0,
+        "m_HorizontalBearingX": 1.6875,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 32.8125
+      },
+      "m_GlyphRect": {
+        "m_X": 31,
+        "m_Y": 246,
+        "m_Width": 31,
+        "m_Height": 42
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 15,
+      "m_Metrics": {
+        "m_Width": 26.9375,
+        "m_Height": 42.0,
+        "m_HorizontalBearingX": 1.625,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 30.953125
+      },
+      "m_GlyphRect": {
+        "m_X": 122,
+        "m_Y": 358,
+        "m_Width": 28,
+        "m_Height": 42
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 16,
+      "m_Metrics": {
+        "m_Width": 28.984375,
+        "m_Height": 42.0,
+        "m_HorizontalBearingX": 1.140625,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 31.203125
+      },
+      "m_GlyphRect": {
+        "m_X": 31,
+        "m_Y": 349,
+        "m_Width": 30,
+        "m_Height": 42
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 17,
+      "m_Metrics": {
+        "m_Width": 26.21875,
+        "m_Height": 42.0,
+        "m_HorizontalBearingX": 1.984375,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 30.953125
+      },
+      "m_GlyphRect": {
+        "m_X": 278,
+        "m_Y": 126,
+        "m_Width": 28,
+        "m_Height": 42
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 18,
+      "m_Metrics": {
+        "m_Width": 26.21875,
+        "m_Height": 42.0,
+        "m_HorizontalBearingX": 1.921875,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 30.125
+      },
+      "m_GlyphRect": {
+        "m_X": 367,
+        "m_Y": 126,
+        "m_Width": 28,
+        "m_Height": 42
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 19,
+      "m_Metrics": {
+        "m_Width": 30.78125,
+        "m_Height": 42.0,
+        "m_HorizontalBearingX": 1.3125,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 33.421875
+      },
+      "m_GlyphRect": {
+        "m_X": 31,
+        "m_Y": 143,
+        "m_Width": 32,
+        "m_Height": 42
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 20,
+      "m_Metrics": {
+        "m_Width": 26.890625,
+        "m_Height": 42.0,
+        "m_HorizontalBearingX": 2.453125,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 31.734375
+      },
+      "m_GlyphRect": {
+        "m_X": 211,
+        "m_Y": 361,
+        "m_Width": 28,
+        "m_Height": 42
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 21,
+      "m_Metrics": {
+        "m_Width": 26.21875,
+        "m_Height": 42.0,
+        "m_HorizontalBearingX": 2.578125,
+        "m_HorizontalBearingY": 42.0,
+        "m_HorizontalAdvance": 31.375
+      },
+      "m_GlyphRect": {
+        "m_X": 287,
+        "m_Y": 229,
+        "m_Width": 27,
+        "m_Height": 42
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 22,
+      "m_Metrics": {
+        "m_Width": 5.28125,
+        "m_Height": 21.0,
+        "m_HorizontalBearingX": 0.953125,
+        "m_HorizontalBearingY": 21.0,
+        "m_HorizontalAdvance": 7.203125
+      },
+      "m_GlyphRect": {
+        "m_X": 442,
+        "m_Y": 341,
+        "m_Width": 7,
+        "m_Height": 21
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 23,
+      "m_Metrics": {
+        "m_Width": 5.28125,
+        "m_Height": 23.578125,
+        "m_HorizontalBearingX": 0.953125,
+        "m_HorizontalBearingY": 21.0,
+        "m_HorizontalAdvance": 7.203125
+      },
+      "m_GlyphRect": {
+        "m_X": 374,
+        "m_Y": 341,
+        "m_Width": 7,
+        "m_Height": 24
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 24,
+      "m_Metrics": {
+        "m_Width": 22.328125,
+        "m_Height": 17.03125,
+        "m_HorizontalBearingX": 1.3125,
+        "m_HorizontalBearingY": 29.515625,
+        "m_HorizontalAdvance": 26.34375
+      },
+      "m_GlyphRect": {
+        "m_X": 117,
+        "m_Y": 461,
+        "m_Width": 23,
+        "m_Height": 18
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 25,
+      "m_Metrics": {
+        "m_Width": 29.890625,
+        "m_Height": 33.421875,
+        "m_HorizontalBearingX": 2.09375,
+        "m_HorizontalBearingY": 36.65625,
+        "m_HorizontalAdvance": 33.84375
+      },
+      "m_GlyphRect": {
+        "m_X": 451,
+        "m_Y": 229,
+        "m_Width": 30,
+        "m_Height": 34
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 26,
+      "m_Metrics": {
+        "m_Width": 32.46875,
+        "m_Height": 33.359375,
+        "m_HorizontalBearingX": 1.796875,
+        "m_HorizontalBearingY": 36.546875,
+        "m_HorizontalAdvance": 36.0
+      },
+      "m_GlyphRect": {
+        "m_X": 333,
+        "m_Y": 31,
+        "m_Width": 34,
+        "m_Height": 34
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 27,
+      "m_Metrics": {
+        "m_Width": 39.953125,
+        "m_Height": 33.359375,
+        "m_HorizontalBearingX": 0.90625,
+        "m_HorizontalBearingY": 36.546875,
+        "m_HorizontalAdvance": 42.125
+      },
+      "m_GlyphRect": {
+        "m_X": 231,
+        "m_Y": 31,
+        "m_Width": 41,
+        "m_Height": 34
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 28,
+      "m_Metrics": {
+        "m_Width": 31.5,
+        "m_Height": 33.421875,
+        "m_HorizontalBearingX": 2.046875,
+        "m_HorizontalBearingY": 36.71875,
+        "m_HorizontalAdvance": 35.28125
+      },
+      "m_GlyphRect": {
+        "m_X": 428,
+        "m_Y": 31,
+        "m_Width": 32,
+        "m_Height": 34
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 29,
+      "m_Metrics": {
+        "m_Width": 13.921875,
+        "m_Height": 50.75,
+        "m_HorizontalBearingX": 1.140625,
+        "m_HorizontalBearingY": 44.875,
+        "m_HorizontalAdvance": 16.4375
+      },
+      "m_GlyphRect": {
+        "m_X": 211,
+        "m_Y": 249,
+        "m_Width": 15,
+        "m_Height": 51
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    },
+    {
+      "m_Index": 30,
+      "m_Metrics": {
+        "m_Width": 13.921875,
+        "m_Height": 50.75,
+        "m_HorizontalBearingX": 1.140625,
+        "m_HorizontalBearingY": 44.875,
+        "m_HorizontalAdvance": 16.3125
+      },
+      "m_GlyphRect": {
+        "m_X": 375,
+        "m_Y": 229,
+        "m_Width": 15,
+        "m_Height": 51
+      },
+      "m_Scale": 1.0,
+      "m_AtlasIndex": 0,
+      "m_ClassDefinitionType": 0
+    }
+  ],
+  "characters": [
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 32,
+      "m_GlyphIndex": 3,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 37,
+      "m_GlyphIndex": 4,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 40,
+      "m_GlyphIndex": 5,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 41,
+      "m_GlyphIndex": 6,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 43,
+      "m_GlyphIndex": 7,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 44,
+      "m_GlyphIndex": 8,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 45,
+      "m_GlyphIndex": 9,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 46,
+      "m_GlyphIndex": 10,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 47,
+      "m_GlyphIndex": 11,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 48,
+      "m_GlyphIndex": 12,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 49,
+      "m_GlyphIndex": 13,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 50,
+      "m_GlyphIndex": 14,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 51,
+      "m_GlyphIndex": 15,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 52,
+      "m_GlyphIndex": 16,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 53,
+      "m_GlyphIndex": 17,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 54,
+      "m_GlyphIndex": 18,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 55,
+      "m_GlyphIndex": 19,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 56,
+      "m_GlyphIndex": 20,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 57,
+      "m_GlyphIndex": 21,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 58,
+      "m_GlyphIndex": 22,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 59,
+      "m_GlyphIndex": 23,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 61,
+      "m_GlyphIndex": 24,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 66,
+      "m_GlyphIndex": 25,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 75,
+      "m_GlyphIndex": 26,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 77,
+      "m_GlyphIndex": 27,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 84,
+      "m_GlyphIndex": 28,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 91,
+      "m_GlyphIndex": 29,
+      "m_Scale": 1.0
+    },
+    {
+      "m_ElementType": 1,
+      "m_Unicode": 93,
+      "m_GlyphIndex": 30,
+      "m_Scale": 1.0
+    }
+  ],
+  "face": {
+    "m_FaceIndex": 0,
+    "m_FamilyName": "Bazaar Numbers",
+    "m_StyleName": "Regular",
+    "m_PointSize": 60.0,
+    "m_Scale": 1.0,
+    "m_UnitsPerEM": 1000,
+    "m_LineHeight": 66.0,
+    "m_AscentLine": 45.0,
+    "m_CapLine": 0.0,
+    "m_MeanLine": 0.0,
+    "m_Baseline": 0.0,
+    "m_DescentLine": -15.000000953674316,
+    "m_SuperscriptOffset": 45.0,
+    "m_SuperscriptSize": 0.5,
+    "m_SubscriptOffset": -15.000000953674316,
+    "m_SubscriptSize": 0.5,
+    "m_UnderlineOffset": -7.500000476837158,
+    "m_UnderlineThickness": 3.0,
+    "m_StrikethroughOffset": 0.0,
+    "m_StrikethroughThickness": 3.0,
+    "m_TabWidth": 16.0
+  },
+  "material": {
+    "m_Name": "BazaarNumbers_Regular_SDF_OutlineTooltip_M",
+    "m_Shader": {
+      "m_FileID": 10,
+      "m_PathID": 683148379888368288
+    },
+    "m_ValidKeywords": [
+      "UNDERLAY_ON"
+    ],
+    "m_InvalidKeywords": [],
+    "m_LightmapFlags": 4,
+    "m_EnableInstancingVariants": false,
+    "m_DoubleSidedGI": false,
+    "m_CustomRenderQueue": -1,
+    "stringTagMap": [],
+    "disabledShaderPasses": [],
+    "m_SavedProperties": {
+      "m_TexEnvs": [
+        [
+          "_BumpMap",
+          {
+            "m_Texture": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_Offset": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          }
+        ],
+        [
+          "_Cube",
+          {
+            "m_Texture": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_Offset": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          }
+        ],
+        [
+          "_FaceTex",
+          {
+            "m_Texture": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_Offset": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          }
+        ],
+        [
+          "_MainTex",
+          {
+            "m_Texture": {
+              "m_FileID": 3,
+              "m_PathID": 1332800278658541877
+            },
+            "m_Scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_Offset": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          }
+        ],
+        [
+          "_OutlineTex",
+          {
+            "m_Texture": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "m_Offset": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          }
+        ]
+      ],
+      "m_Ints": [],
+      "m_Floats": [
+        [
+          "_Ambient",
+          0.5
+        ],
+        [
+          "_Bevel",
+          0.5
+        ],
+        [
+          "_BevelClamp",
+          0.0
+        ],
+        [
+          "_BevelOffset",
+          0.0
+        ],
+        [
+          "_BevelRoundness",
+          0.0
+        ],
+        [
+          "_BevelWidth",
+          0.0
+        ],
+        [
+          "_BumpFace",
+          0.0
+        ],
+        [
+          "_BumpOutline",
+          0.0
+        ],
+        [
+          "_ColorMask",
+          15.0
+        ],
+        [
+          "_CullMode",
+          0.0
+        ],
+        [
+          "_Diffuse",
+          0.5
+        ],
+        [
+          "_FaceDilate",
+          0.05999999865889549
+        ],
+        [
+          "_FaceUVSpeedX",
+          0.0
+        ],
+        [
+          "_FaceUVSpeedY",
+          0.0
+        ],
+        [
+          "_GlowInner",
+          0.05000000074505806
+        ],
+        [
+          "_GlowOffset",
+          0.0
+        ],
+        [
+          "_GlowOuter",
+          0.05000000074505806
+        ],
+        [
+          "_GlowPower",
+          0.75
+        ],
+        [
+          "_GradientScale",
+          31.0
+        ],
+        [
+          "_LightAngle",
+          3.1415998935699463
+        ],
+        [
+          "_MaskSoftnessX",
+          0.0
+        ],
+        [
+          "_MaskSoftnessY",
+          0.0
+        ],
+        [
+          "_OutlineSoftness",
+          0.0
+        ],
+        [
+          "_OutlineUVSpeedX",
+          0.0
+        ],
+        [
+          "_OutlineUVSpeedY",
+          0.0
+        ],
+        [
+          "_OutlineWidth",
+          0.03700000047683716
+        ],
+        [
+          "_PerspectiveFilter",
+          0.875
+        ],
+        [
+          "_Reflectivity",
+          10.0
+        ],
+        [
+          "_ScaleRatioA",
+          0.9677419066429138
+        ],
+        [
+          "_ScaleRatioB",
+          0.8854839205741882
+        ],
+        [
+          "_ScaleRatioC",
+          0.8854839205741882
+        ],
+        [
+          "_ScaleX",
+          1.0
+        ],
+        [
+          "_ScaleY",
+          1.0
+        ],
+        [
+          "_ShaderFlags",
+          0.0
+        ],
+        [
+          "_Sharpness",
+          0.0
+        ],
+        [
+          "_SpecularPower",
+          2.0
+        ],
+        [
+          "_Stencil",
+          0.0
+        ],
+        [
+          "_StencilComp",
+          8.0
+        ],
+        [
+          "_StencilOp",
+          0.0
+        ],
+        [
+          "_StencilReadMask",
+          255.0
+        ],
+        [
+          "_StencilWriteMask",
+          255.0
+        ],
+        [
+          "_TextureHeight",
+          512.0
+        ],
+        [
+          "_TextureWidth",
+          512.0
+        ],
+        [
+          "_UnderlayDilate",
+          0.008999999612569809
+        ],
+        [
+          "_UnderlayOffsetX",
+          0.10499999672174454
+        ],
+        [
+          "_UnderlayOffsetY",
+          -0.12099999934434891
+        ],
+        [
+          "_UnderlaySoftness",
+          0.0
+        ],
+        [
+          "_VertexOffsetX",
+          0.0
+        ],
+        [
+          "_VertexOffsetY",
+          0.0
+        ],
+        [
+          "_WeightBold",
+          0.10000000149011612
+        ],
+        [
+          "_WeightNormal",
+          0.0
+        ]
+      ],
+      "m_Colors": [
+        [
+          "_ClipRect",
+          {
+            "r": -32767.0,
+            "g": -32767.0,
+            "b": 32767.0,
+            "a": 32767.0
+          }
+        ],
+        [
+          "_EnvMatrixRotation",
+          {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        ],
+        [
+          "_FaceColor",
+          {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        ],
+        [
+          "_GlowColor",
+          {
+            "r": 0.0,
+            "g": 1.0,
+            "b": 0.0,
+            "a": 0.5
+          }
+        ],
+        [
+          "_MaskCoord",
+          {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 32767.0,
+            "a": 32767.0
+          }
+        ],
+        [
+          "_OutlineColor",
+          {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
+          }
+        ],
+        [
+          "_ReflectFaceColor",
+          {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
+          }
+        ],
+        [
+          "_ReflectOutlineColor",
+          {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 1.0
+          }
+        ],
+        [
+          "_SpecularColor",
+          {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        ],
+        [
+          "_UnderlayColor",
+          {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.8745098114013672
+          }
+        ]
+      ]
+    },
+    "m_BuildTextureStacks": []
+  },
+  "source": {
+    "bundle": "fonts_assets_all.bundle",
+    "font_path_id": -2438212282589189835,
+    "material_bundle": "tooltips_assets_all.bundle",
+    "material_path_id": 1860050802063975187
+  }
+}
